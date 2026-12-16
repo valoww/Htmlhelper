@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : organiser ses fichiers — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : organiser ses fichiers — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -146,12 +158,38 @@
 &lt;/html&gt;</code></pre>
       </div>
       <p><strong>Point important :</strong> les chemins sont relatifs au fichier HTML. Si le CSS est dans un sous-dossier, on écrit <code>href="css/style.css"</code>. Une page HTML ne s'ouvre pas besoin d'un serveur pour un site statique : un double-clic sur <code>index.html</code> suffit, mais on peut aussi lancer <code>python3 -m http.server</code> dans le dossier puis ouvrir <code>http://localhost:8000</code>.</p>
+      <h3 class="detail-title">🧭 Les chemins relatifs : ./, ../ et /</h3>
+      <p>Un chemin se lit depuis le fichier actuel : <code>style.css</code> (même dossier), <code>css/style.css</code> (sous-dossier), <code>../style.css</code> (dossier parent — c'est ce que ce site utilise dans <code>pages/</code>), <code>/favicon.svg</code> (depuis la racine du site, à réserver aux liens).</p>
+      <p>Règle d'or : tant que votre site marche en double-cliquant sur index.html, vos chemins sont bons. S'il marche en local mais pas en ligne, cherchez une majuscule fautive : les serveurs distinguent <code>Logo.png</code> de <code>logo.png</code>.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>site/
+├── index.html        → &lt;img src="img/a.png"&gt;
+├── style.css
+└── pages/
+    └── article.html  → &lt;img src="../img/a.png"&gt;</code></pre>
+      </div>
+      <h3 class="detail-title">🔤 Nommer ses fichiers sans surprise</h3>
+      <p>Tout en minuscules, sans espace ni accent, avec des tirets : <code>ma-page.html</code> et non <code>Ma Page.html</code>. Les espaces deviennent <code>%20</code> dans les URL et cassent les liens partagés.</p>
+      <p>Structure conseillée pour un premier site : <code>index.html</code> à la racine, un dossier <code>pages/</code> pour les autres pages, et éventuellement <code>img/</code> pour les images.</p>
+      <h3 class="detail-title">🧭 Les chemins relatifs : ./, ../ et /</h3>
+      <p>Un chemin se lit depuis le fichier actuel : <code>style.css</code> (même dossier), <code>css/style.css</code> (sous-dossier), <code>../style.css</code> (dossier parent — c'est ce que ce site utilise dans <code>pages/</code>), <code>/favicon.svg</code> (depuis la racine du site, à réserver aux liens).</p>
+      <p>Règle d'or : tant que votre site marche en double-cliquant sur index.html, vos chemins sont bons. S'il marche en local mais pas en ligne, cherchez une majuscule fautive : les serveurs distinguent <code>Logo.png</code> de <code>logo.png</code>.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>site/
+├── index.html        → &lt;img src="img/a.png"&gt;
+├── style.css
+└── pages/
+    └── article.html  → &lt;img src="../img/a.png"&gt;</code></pre>
+      </div>
+      <h3 class="detail-title">🔤 Nommer ses fichiers sans surprise</h3>
+      <p>Tout en minuscules, sans espace ni accent, avec des tirets : <code>ma-page.html</code> et non <code>Ma Page.html</code>. Les espaces deviennent <code>%20</code> dans les URL et cassent les liens partagés.</p>
+      <p>Structure conseillée pour un premier site : <code>index.html</code> à la racine, un dossier <code>pages/</code> pour les autres pages, et éventuellement <code>img/</code> pour les images.</p>
       <p class="doc-info">guide/fichiers.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="g-js.html">← Guide : le JavaScript, ou comment rendre interactif</a>
 

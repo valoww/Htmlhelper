@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : la structure d'une page HTML — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : la structure d'une page HTML — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -137,12 +149,64 @@
 &lt;/html&gt;</code></pre>
       </div>
       <p><strong>À retenir :</strong> les balises vont généralement par paires (une ouvrante, une fermante : <code>&lt;p&gt;…&lt;/p&gt;</code>), et certaines sont auto-fermantes comme <code>&lt;img&gt;</code> ou <code>&lt;br&gt;</code>. L'imbrication doit être respectée : la dernière balise ouverte est la première fermée.</p>
+      <h3 class="detail-title">🗂️ Les balises de structure sémantique</h3>
+      <p>Au-delà du squelette, une page bien construite utilise des balises qui <em>signifient</em> quelque chose : <code>&lt;header&gt;</code> (en-tête), <code>&lt;nav&gt;</code> (menu), <code>&lt;main&gt;</code> (contenu principal, unique), <code>&lt;section&gt;</code> (groupe thématique avec titre), <code>&lt;article&gt;</code> (contenu autonome), <code>&lt;aside&gt;</code> (contenu annexe), <code>&lt;footer&gt;</code> (pied).</p>
+      <p>Pourquoi s'en priver ? Ces balises sont lues par Google (mieux référencé), par les lecteurs d'écran (navigation par repères) et par vous (code lisible). Une page 100 % en <code>&lt;div&gt;</code> fonctionne, mais c'est une page muette.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>&lt;main&gt;
+  &lt;header&gt;&lt;h1&gt;Mon blog&lt;/h1&gt;&lt;/header&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Un article&lt;/h2&gt;
+    &lt;p&gt;Son contenu, autonome : il a du sens seul.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;footer&gt;© 2025&lt;/footer&gt;
+&lt;/main&gt;</code></pre>
+      </div>
+      <h3 class="detail-title">🧩 Le head complet, ligne par ligne</h3>
+      <p>Le <code>&lt;head&gt;</code> ne contient rien de visible, mais tout ce qui compte : l'encodage (accents corrects), le viewport (site lisible sur mobile), le titre (onglet + Google), la description (résultats de recherche), le favicon et le CSS.</p>
+      <p>Copiez ce modèle une fois et adaptez-le à chaque page : c'est le réflexe des sites professionnels.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Le sujet de la page — Nom du site&lt;/title&gt;
+  &lt;meta name="description" content="Une phrase qui résume la page."&gt;
+  &lt;link rel="icon" href="favicon.svg"&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</code></pre>
+      </div>
+      <h3 class="detail-title">🗂️ Les balises de structure sémantique</h3>
+      <p>Au-delà du squelette, une page bien construite utilise des balises qui <em>signifient</em> quelque chose : <code>&lt;header&gt;</code> (en-tête), <code>&lt;nav&gt;</code> (menu), <code>&lt;main&gt;</code> (contenu principal, unique), <code>&lt;section&gt;</code> (groupe thématique avec titre), <code>&lt;article&gt;</code> (contenu autonome), <code>&lt;aside&gt;</code> (contenu annexe), <code>&lt;footer&gt;</code> (pied).</p>
+      <p>Pourquoi s'en priver ? Ces balises sont lues par Google (mieux référencé), par les lecteurs d'écran (navigation par repères) et par vous (code lisible). Une page 100 % en <code>&lt;div&gt;</code> fonctionne, mais c'est une page muette.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>&lt;main&gt;
+  &lt;header&gt;&lt;h1&gt;Mon blog&lt;/h1&gt;&lt;/header&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Un article&lt;/h2&gt;
+    &lt;p&gt;Son contenu, autonome : il a du sens seul.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;footer&gt;© 2025&lt;/footer&gt;
+&lt;/main&gt;</code></pre>
+      </div>
+      <h3 class="detail-title">🧩 Le head complet, ligne par ligne</h3>
+      <p>Le <code>&lt;head&gt;</code> ne contient rien de visible, mais tout ce qui compte : l'encodage (accents corrects), le viewport (site lisible sur mobile), le titre (onglet + Google), la description (résultats de recherche), le favicon et le CSS.</p>
+      <p>Copiez ce modèle une fois et adaptez-le à chaque page : c'est le réflexe des sites professionnels.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Le sujet de la page — Nom du site&lt;/title&gt;
+  &lt;meta name="description" content="Une phrase qui résume la page."&gt;
+  &lt;link rel="icon" href="favicon.svg"&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</code></pre>
+      </div>
       <p class="doc-info">guide/structure.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="constructeur.html">← 🛠️ Constructeur de page</a>
 

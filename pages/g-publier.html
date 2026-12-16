@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : publier sa page en ligne — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : publier sa page en ligne — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a class="active" href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -130,12 +142,23 @@
         <li>Attendez une à deux minutes : votre page est en ligne à l'adresse <code>https://votre-nom.github.io/mon-site/</code>.</li>
       </ol>
       <p><strong>À savoir :</strong> à chaque modification poussée sur la branche choisie, GitHub republie automatiquement la page. Le nom du fichier <code>index.html</code> est important : c'est lui qui s'affiche par défaut à la racine du site. Vous pouvez vérifier l'état du déploiement dans l'onglet <strong>Actions</strong> du dépôt.</p>
+      <h3 class="detail-title">🔄 Le cycle de mise à jour : modifier → commit → push</h3>
+      <p>Publier n'est pas un événement unique, c'est un cycle : modifiez vos fichiers, <code>git add</code> ce qui a changé, <code>git commit -m "description"</code> (un instantané daté), <code>git push</code> (envoi vers GitHub) — et GitHub Pages redéploie automatiquement en 1 à 2 minutes.</p>
+      <p>Le commit est votre machine à remonter le temps : chaque état du site est archivé avec sa date et son message. Une erreur ? Un <code>git revert</code> et tout revient.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>git add index.html style.css
+git commit -m "Ajoute la section tarifs"
+git push</code></pre>
+      </div>
+      <h3 class="detail-title">🩺 Diagnostiquer un problème après publication</h3>
+      <p>Trois cas classiques. <strong>404 sur la racine</strong> : le déploiement n'est pas terminé (patientez) ou il n'y a pas d'<code>index.html</code> à la racine de la branche servie. <strong>Page en ligne mais sans style</strong> : le chemin de <code>style.css</code> est faux (majuscule, dossier) — F12, onglet Réseau, le fichier est en rouge. <strong>Anciennes images</strong> : le cache, forcez le rechargement avec Ctrl+Shift+R.</p>
+      <p>L'onglet <em>Actions</em> du dépôt GitHub affiche chaque déploiement : en cas de doute, c'est là que la vérité se trouve.</p>
       <p class="doc-info">guide/publier.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="g-responsive.html">← Guide : le responsive (mobile &amp; ordinateur)</a>
 

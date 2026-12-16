@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : le JavaScript, ou comment rendre interactif — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : le JavaScript, ou comment rendre interactif — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -143,12 +155,60 @@
 &lt;/script&gt;</code></pre>
       </div>
       <p><strong>Quelques repères :</strong> <code>document.querySelector('.classe')</code> renvoie le premier élément correspondant, <code>querySelectorAll</code> les renvoie tous. Les événements les plus utilisés sont <code>click</code>, <code>input</code> (pendant la frappe) et <code>submit</code> (envoi d'un formulaire). Pour modifier du texte : <code>element.textContent</code> ; pour changer un style : <code>element.style.color = 'red'</code>.</p>
+      <h3 class="detail-title">🎯 Les événements à connaître</h3>
+      <p>Le JavaScript réagit à des <strong>événements</strong> : <code>click</code> (le plus courant), <code>input</code> (à chaque frappe dans un champ), <code>change</code> (quand un champ est validé), <code>submit</code> (formulaire envoyé), <code>scroll</code>, <code>keydown</code>, <code>mouseover</code>.</p>
+      <p>La syntaxe est toujours la même : <code>element.addEventListener("événement", fonction)</code>. La fonction reçoit un objet <code>event</code>, dont <code>preventDefault()</code> empêche le comportement par défaut (ex. recharger la page à l'envoi d'un formulaire).</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>champ.addEventListener("input", function () {
+  console.log("Nouvelle valeur :", champ.value);
+});
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  console.log("Formulaire intercepté");
+});</code></pre>
+      </div>
+      <h3 class="detail-title">✏️ Modifier la page : les 4 outils de base</h3>
+      <p><code>textContent</code> lit ou remplace le texte d'un élément ; <code>innerHTML</code> remplace son HTML (attention au contenu utilisateur : faille XSS) ; <code>classList.add/remove/toggle</code> joue avec les classes (et donc le style) ; <code>style.propriété</code> change un style direct.</p>
+      <p>Créer un élément : <code>document.createElement("li")</code>, le remplir, puis <code>parent.appendChild(li)</code>. Ces quatre gestes suffisent pour 90 % des interactions.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>titre.textContent = "Nouveau titre";
+paneau.classList.toggle("open");
+
+var li = document.createElement("li");
+li.textContent = "Nouvel élément";
+liste.appendChild(li);</code></pre>
+      </div>
+      <h3 class="detail-title">🎯 Les événements à connaître</h3>
+      <p>Le JavaScript réagit à des <strong>événements</strong> : <code>click</code> (le plus courant), <code>input</code> (à chaque frappe dans un champ), <code>change</code> (quand un champ est validé), <code>submit</code> (formulaire envoyé), <code>scroll</code>, <code>keydown</code>, <code>mouseover</code>.</p>
+      <p>La syntaxe est toujours la même : <code>element.addEventListener("événement", fonction)</code>. La fonction reçoit un objet <code>event</code>, dont <code>preventDefault()</code> empêche le comportement par défaut (ex. recharger la page à l'envoi d'un formulaire).</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>champ.addEventListener("input", function () {
+  console.log("Nouvelle valeur :", champ.value);
+});
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  console.log("Formulaire intercepté");
+});</code></pre>
+      </div>
+      <h3 class="detail-title">✏️ Modifier la page : les 4 outils de base</h3>
+      <p><code>textContent</code> lit ou remplace le texte d'un élément ; <code>innerHTML</code> remplace son HTML (attention au contenu utilisateur : faille XSS) ; <code>classList.add/remove/toggle</code> joue avec les classes (et donc le style) ; <code>style.propriété</code> change un style direct.</p>
+      <p>Créer un élément : <code>document.createElement("li")</code>, le remplir, puis <code>parent.appendChild(li)</code>. Ces quatre gestes suffisent pour 90 % des interactions.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>titre.textContent = "Nouveau titre";
+paneau.classList.toggle("open");
+
+var li = document.createElement("li");
+li.textContent = "Nouvel élément";
+liste.appendChild(li);</code></pre>
+      </div>
       <p class="doc-info">guide/javascript.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="g-css.html">← Guide : le CSS, ou comment styliser</a>
 

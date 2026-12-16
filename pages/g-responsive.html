@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : le responsive (mobile &amp; ordinateur) — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : le responsive (mobile &amp; ordinateur) — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a class="active" href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -154,12 +166,39 @@
 }</code></pre>
       </div>
       <p>Cette page utilise exactement ces techniques : la sidebar passe au-dessus du contenu sur mobile grâce à une media query à 860 px.</p>
+      <h3 class="detail-title">📏 Les unités relatives : rem, %, et les autres</h3>
+      <p><code>px</code> est fixe ; <code>rem</code> est relatif à la taille du texte de la page (les lecteurs peuvent l'agrandir — c'est accessible) ; <code>%</code> est relatif au parent ; <code>vw</code>/<code>vh</code> à l'écran entier. Pour le texte, préférez <code>rem</code> : un utilisateur qui grossit sa police grossit tout votre site.</p>
+      <p>Réflexe : largeurs en <code>%</code> ou <code>max-width</code>, textes et espacements en <code>rem</code>, exceptions plein écran en <code>vw/vh</code>.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>h1 { font-size: 2rem; }        /* suit la taille de base */
+.article { max-width: 42rem; margin: 0 auto; }  /* lisible partout */</code></pre>
+      </div>
+      <h3 class="detail-title">📱 Mobile-first : dans quel ordre écrire ?</h3>
+      <p>Écrivez d'abord le style du téléphone (le plus simple : une colonne), puis ajoutez des <code>@media (min-width: …)</code> pour les écrans plus grands. C'est le sens <em>mobile-first</em> : on part du plus contraint.</p>
+      <p>Deux ou trois points de rupture suffisent : 600 px (deux colonnes), 900 px (sidebar, grilles larges). Pas la peine d'en prévoir vingt : le contenu décide, pas les modèles de téléphones.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>/* téléphone : une colonne (par défaut) */
+.grille { display: grid; gap: 1rem; }
+
+/* tablette et plus */
+@media (min-width: 600px) {
+  .grille { grid-template-columns: 1fr 1fr; }
+}</code></pre>
+      </div>
+      <h3 class="detail-title">🖼️ Les images qui ne cassent pas le layout</h3>
+      <p>Trois attributs et une propriété règlent 100 % des problèmes d'images : <code>max-width: 100%</code> (ne jamais déborder), <code>height: auto</code> (garder les proportions), et les attributs <code>width</code>/<code>height</code> HTML (réserver la place avant le chargement — fini les sauts de page).</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>img { max-width: 100%; height: auto; }
+
+&lt;!-- et dans le HTML : --&gt;
+&lt;img src="photo.jpg" width="600" height="400" alt="…"&gt;</code></pre>
+      </div>
       <p class="doc-info">guide/responsive.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="g-fichiers.html">← Guide : organiser ses fichiers</a>
 

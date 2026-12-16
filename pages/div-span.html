@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Conteneurs div et span — HtmlHelper, documentation HTML, CSS et JavaScript.">
+<title>Conteneurs : div &amp; span — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="wiki-header">
+  <a class="logo" href="../index.html">
+    <span class="pad">🎮</span>
+    <span class="name">HtmlHelper<small>documentation wiki</small></span>
+  </a>
+  <div class="tools">
+    <input type="search" id="search" placeholder="Rechercher dans la documentation…" aria-label="Rechercher">
+    <a class="login" href="https://github.com/valoww/Htmlhelper" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="youarehere">
+  Vous êtes ici : <a href="../index.html">accueil</a> › <b>🧱 Bases</b> › <b>Conteneurs : div &amp; span</b>
+</div>
+
+<div class="wiki-body">
+
+  <aside class="sidebar">
+    <h3>🎓 Débuter</h3>
+    <ul>
+      <li><a href="parcours.html">Crée ton premier site</a></li>
+    </ul>
+    <h3>📝 Exercices</h3>
+    <ul>
+      <li><a href="exo-1.html">1. Ta première page</a></li>
+      <li><a href="exo-2.html">2. Enrichis ta page</a></li>
+      <li><a href="exo-3.html">3. Un peu de style</a></li>
+      <li><a href="exo-4.html">4. Bouton compteur</a></li>
+      <li><a href="exo-5.html">5. Mini formulaire</a></li>
+      <li><a href="quiz.html">Quiz rapide</a></li>
+    </ul>
+    <h3>🛠️ Outil</h3>
+    <ul>
+      <li><a href="constructeur.html">Constructeur de page</a></li>
+    </ul>
+    <h3>Guides</h3>
+    <ul>
+      <li><a href="g-structure.html">Structure d'une page HTML</a></li>
+      <li><a href="g-css.html">Le CSS : le style</a></li>
+      <li><a href="g-js.html">Le JavaScript : l'interactivité</a></li>
+      <li><a href="g-fichiers.html">Organiser ses fichiers</a></li>
+      <li><a href="g-responsive.html">Le responsive</a></li>
+      <li><a href="g-publier.html">Publier sa page</a></li>
+      <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a class="active" href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
+    </ul>
+    <h3>Composants</h3>
+    <ul>
+      <li><a href="boutons.html">Boutons</a></li>
+      <li><a href="badges.html">Badges &amp; étiquettes</a></li>
+      <li><a href="alertes.html">Alertes &amp; messages</a></li>
+      <li><a href="progression.html">Barres de progression</a></li>
+      <li><a href="details.html">Accordéon</a></li>
+      <li><a href="tooltip.html">Infobulle (tooltip)</a></li>
+      <li><a href="tabs.html">Onglets</a></li>
+      <li><a href="avatars.html">Avatars</a></li>
+      <li><a href="recherche.html">Barre de recherche</a></li>
+      <li><a href="etapes.html">Étapes (stepper)</a></li>
+      <li><a href="modal.html">Fenêtre modale</a></li>
+      <li><a href="todos.html">Liste de tâches</a></li>
+      <li><a href="profil.html">Profil utilisateur</a></li>
+    </ul>
+    <h3>Contenu</h3>
+    <ul>
+      <li><a href="texte.html">Texte &amp; titres</a></li>
+      <li><a href="listes.html">Listes</a></li>
+      <li><a href="definitions.html">Liste de définitions</a></li>
+      <li><a href="citations.html">Citations</a></li>
+      <li><a href="tableaux.html">Tableaux</a></li>
+      <li><a href="images.html">Images &amp; figures</a></li>
+      <li><a href="code.html">Bloc de code</a></li>
+      <li><a href="temoignages.html">Témoignages</a></li>
+      <li><a href="stats.html">Statistiques</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="astuce.html">Encadré astuce</a></li>
+      <li><a href="video.html">Vidéo intégrée</a></li>
+      <li><a href="sommaire.html">Sommaire d'article</a></li>
+      <li><a href="auteur.html">Signature d'auteur</a></li>
+    </ul>
+    <h3>Formulaires</h3>
+    <ul>
+      <li><a href="formulaires.html">Formulaires</a></li>
+      <li><a href="switch.html">Interrupteur (toggle)</a></li>
+      <li><a href="curseur.html">Curseur (range)</a></li>
+      <li><a href="champs-speciaux.html">Date, couleur, nombre</a></li>
+      <li><a href="radios.html">Boutons radio</a></li>
+      <li><a href="upload.html">Envoyer un fichier</a></li>
+    </ul>
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="navigation.html">Barre de navigation</a></li>
+      <li><a href="breadcrumb.html">Fil d'Ariane</a></li>
+      <li><a href="pagination.html">Pagination</a></li>
+      <li><a href="dropdown.html">Menu déroulant</a></li>
+      <li><a href="haut.html">Bouton retour en haut</a></li>
+    </ul>
+    <h3>Mise en page</h3>
+    <ul>
+      <li><a href="cartes.html">Cartes</a></li>
+      <li><a href="hero.html">Section héro</a></li>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="footer.html">Pied de page</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+<article class="bloc" id="div-span">
+
+  
+      <header><h2>Conteneurs : div &amp; span</h2><span class="cat">Bases</span></header>
+      <p class="desc">Les deux balises « boîtes » qui servent à grouper et styler quand aucune balise sémantique ne convient.</p>
+      <div class="demo">
+        <div style="border:1px solid #ddd; border-radius:8px; padding:.8rem; max-width:360px;">
+  <h3 style="margin:0 0 .3rem;">Carte construite avec &lt;div&gt;</h3>
+  <p style="margin:0;">Le <span style="background:#ffe9a8; padding:0 .2rem;">span surligné</span> reste dans le texte.</p>
+</div>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;div class="carte"&gt;
+  &lt;h3&gt;Titre de la carte&lt;/h3&gt;
+  &lt;p&gt;Le &lt;span class="surligne"&gt;span est en ligne&lt;/span&gt;, au fil du texte.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;div&gt;</b>Un conteneur de type bloc : il prend toute la largeur et empile les éléments les uns sous les autres.</li>
+          <li><b class="tag">&lt;span&gt;</b>Un conteneur en ligne : il s'intègre au milieu d'un texte, comme une phrase dans la phrase.</li>
+          <li><b class="tag">class="carte"</b>div et span n'ont aucun style par défaut : tout passe par vos classes et votre CSS.</li>
+          <li><b class="tag">sémantique</b>Avant de prendre une div, demandez-vous si <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code> ou <code>&lt;nav&gt;</code> n'est pas plus juste.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Le combo le plus fréquent : une div qui devient un cadre flex pour aligner deux éléments.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;div class="ligne"&gt;
+  &lt;span&gt;Nom :&lt;/span&gt; &lt;strong&gt;Alice&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.ligne { display: flex; gap: .5rem; align-items: center;
+  padding: .5rem .8rem; border: 1px solid #ddd; border-radius: 6px; }
+&lt;/style&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>div et span sont neutres : les lecteurs d'écran ne les annoncent pas — c'est voulu.</li>
+          <li>Un div cliquable n'est pas accessible : utilisez <code>&lt;button&gt;</code> ou <code>&lt;a&gt;</code>.</li>
+          <li>Ne sautez pas à la div trop vite : la balise sémantique apporte du sens gratuit.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Tout se joue en CSS : <code>display</code>, <code>padding</code>, <code>border</code>, <code>background</code>.</li>
+          <li>Une div devient une rangée avec <code>display:flex</code>, une grille avec <code>display:grid</code>.</li>
+        </ul>
+      </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;div et span&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 480px; margin: 2rem auto; }
+  .carte { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+  .carte h3 { margin: 0 0 .4rem; }
+  .prix { color: #2b6da0; font-weight: bold; }
+  .nouveau { background: #e6f2e6; color: #2e732e; padding: .1rem .4rem;
+             border-radius: 999px; font-size: .8rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="carte"&gt;
+    &lt;h3&gt;Clavier mécanique &lt;span class="nouveau"&gt;Nouveau&lt;/span&gt;&lt;/h3&gt;
+    &lt;p&gt;Switches silencieux, format compact.&lt;/p&gt;
+    &lt;p&gt;&lt;span class="prix"&gt;89 €&lt;/span&gt; — livré en 48 h.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    document.querySelector(".carte").addEventListener("click", function () {
+      console.log("Carte cliquée :", this.querySelector("h3").textContent.trim());
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> encadrez votre contenu avec <code>&lt;div class="…"&gt;</code> ou <code>&lt;span class="…"&gt;</code>.</li>
+          <li><strong>CSS :</strong> décrivez ces classes dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun JS nécessaire, sauf si la div devient interactive (préférez alors un bouton).</li>
+        </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Construire la structure visuelle d'une page (colonnes, cartes, cadres).</li>
+          <li>Styler quelques mots au milieu d'un paragraphe (span).</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>div = bloc (une boîte), span = en ligne (des mots). C'est toute la différence.</li>
+          <li>Nommez vos classes par le rôle : .carte, .prix, .en-tete — pas .div1.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Une div qui remplace un titre ou un bouton : perte de sens et d'accessibilité.</li>
+          <li>Imbriquer dix divs là où une seule suffirait (« divitis »).</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="classes-id.html">Classes & id</a> · <a href="cartes.html">Cartes</a> · <a href="texte.html">Texte & titres</a></p>
+      </div>
+      <p class="doc-info">bloc/div-span.txt · Dernière modification : 2025/01/01 par valoww</p>
+    
+
+  </article>
+
+      <nav class="pager">
+
+    <a class="pg-prev" href="liens.html">← Liens (a)</a>
+
+    <a class="pg-mid" href="../index.html">↑ Tous les articles</a>
+
+    <a class="pg-next" href="classes-id.html">Classes &amp; id →</a>
+
+  </nav>
+
+  </main>
+</div>
+
+<footer class="wiki-footer">
+  <p>Sauf mention contraire, le contenu de cette documentation est libre de réutilisation.</p>
+  <p>div-span.html · Dernière modification : 2025/01/01 par valoww · Propulsé par HtmlHelper</p>
+</footer>
+
+<script src="../script.js" defer></script>
+
+</body>
+</html>

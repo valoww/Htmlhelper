@@ -13,7 +13,7 @@ Un **vrai site multi-pages** façon wiki (style DokuWiki / wiki Batocera) pour a
     ├── exo-*.html, quiz.html  ← 5 exercices interactifs + quiz
     ├── constructeur.html ← constructeur de page en glisser-déposer
     ├── g-*.html          ← 7 guides (HTML, CSS, JS, fichiers, responsive, publication, a11y)
-    └── *.html            ← 42 blocs, chacun sur sa page
+    └── *.html            ← 50 blocs, chacun sur sa page
 ```
 
 ## Contenu
@@ -22,7 +22,7 @@ Un **vrai site multi-pages** façon wiki (style DokuWiki / wiki Batocera) pour a
 - **📝 5 exercices interactifs** : éditeur de code intégré, exécution dans un aperçu live, vérification automatique + **quiz** à correction instantanée
 - **🛠️ Constructeur de page** : glissez-déposez des éléments, réordonnez-les, puis copiez le code HTML+CSS complet généré
 - **7 guides explicatifs** : structure d'une page HTML, le CSS, le JavaScript, l'organisation des fichiers, le responsive, la publication (GitHub Pages), l'accessibilité
-- **42 blocs**, chacun sur sa propre page avec : description, démo, code copiable, code expliqué balise par balise, variantes utiles, conseils d'accessibilité, personnalisation CSS, **exemple complet HTML+CSS+JS copiable en un clic** (fichier `essai.html` fonctionnel tel quel), encadré **« Comment l'intégrer »** (HTML / CSS / JS), cas d'usage, bonnes pratiques, erreurs fréquentes et articles liés
+- **50 blocs** (dont une catégorie « Bases » : icônes, favicon, liens, div/span, classes/id, commentaires, entités, balises meta), chacun sur sa propre page avec : description, démo, code copiable, code expliqué balise par balise, variantes utiles, conseils d'accessibilité, personnalisation CSS, **exemple complet HTML+CSS+JS copiable en un clic** (fichier `essai.html` fonctionnel tel quel), encadré **« Comment l'intégrer »** (HTML / CSS / JS), cas d'usage, bonnes pratiques, erreurs fréquentes et articles liés
 
 ## Fonctionnalités
 

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : le CSS, ou comment styliser — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : le CSS, ou comment styliser — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -160,12 +172,68 @@ p {
   background: var(--link);  /* …réutilisable partout */
 }</code></pre>
       </div>
+      <h3 class="detail-title">🎨 Les couleurs : hex, rgb et variables</h3>
+      <p>Trois façons d'écrire une couleur : <code>#2b6da0</code> (hexadécimal, le plus courant), <code>rgb(43, 109, 160)</code> (canal par canal), et les <strong>variables CSS</strong>, qui changent tout : définissez une couleur une fois en haut du fichier, utilisez-la partout, modifiez-la en un seul endroit.</p>
+      <p>Les variables vivent dans <code>:root</code> (la racine du document) et s'utilisent avec <code>var(--nom)</code>. Ce site entier en utilise : changez <code>--link</code> et tout le bleu du site suit.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>:root {
+  --link: #2b6da0;
+  --danger: #b3423a;
+}
+
+a { color: var(--link); }
+.erreur { border-color: var(--danger); }</code></pre>
+      </div>
+      <h3 class="detail-title">📦 Le modèle de boîte : la clé de tous les espacements</h3>
+      <p>Chaque élément HTML est une boîte à trois couches : le <strong>contenu</strong>, le <strong>padding</strong> (marge intérieure), la <strong>border</strong> (bordure), le <strong>margin</strong> (marge extérieure). Comprendre cet ordre, c'est comprendre 90 % des « pourquoi ça décale ? ».</p>
+      <p>Réflexe à copier en tête de chaque feuille de style : <code>* { box-sizing: border-box; }</code> — les largeurs incluent alors padding et bordure, et <code>width: 100%</code> veut enfin dire « toute la largeur », point.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>* { box-sizing: border-box; }
+
+.carte {
+  width: 300px;
+  padding: 1rem;    /* à l'intérieur */
+  border: 1px solid #ddd;
+  margin: 1rem 0;   /* à l'extérieur */
+}</code></pre>
+      </div>
+      <h3 class="detail-title">⚔️ La cascade : quelle règle gagne ?</h3>
+      <p>Quand deux règles ciblent le même élément, la plus <strong>spécifique</strong> gagne : un <code>id</code> bat une <code>class</code>, qui bat une balise. À spécificité égale, la dernière écrite gagne. C'est pour ça qu'on style par classe et pas par id : une classe se laisse surcharger sans lutte.</p>
+      <p>Astuce de débogage : F12 dans le navigateur, inspectez l'élément, le panneau Styles liste toutes les règles qui s'appliquent, barrées quand elles perdent.</p>
+      <h3 class="detail-title">🎨 Les couleurs : hex, rgb et variables</h3>
+      <p>Trois façons d'écrire une couleur : <code>#2b6da0</code> (hexadécimal, le plus courant), <code>rgb(43, 109, 160)</code> (canal par canal), et les <strong>variables CSS</strong>, qui changent tout : définissez une couleur une fois en haut du fichier, utilisez-la partout, modifiez-la en un seul endroit.</p>
+      <p>Les variables vivent dans <code>:root</code> (la racine du document) et s'utilisent avec <code>var(--nom)</code>. Ce site entier en utilise : changez <code>--link</code> et tout le bleu du site suit.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>:root {
+  --link: #2b6da0;
+  --danger: #b3423a;
+}
+
+a { color: var(--link); }
+.erreur { border-color: var(--danger); }</code></pre>
+      </div>
+      <h3 class="detail-title">📦 Le modèle de boîte : la clé de tous les espacements</h3>
+      <p>Chaque élément HTML est une boîte à trois couches : le <strong>contenu</strong>, le <strong>padding</strong> (marge intérieure), la <strong>border</strong> (bordure), le <strong>margin</strong> (marge extérieure). Comprendre cet ordre, c'est comprendre 90 % des « pourquoi ça décale ? ».</p>
+      <p>Réflexe à copier en tête de chaque feuille de style : <code>* { box-sizing: border-box; }</code> — les largeurs incluent alors padding et bordure, et <code>width: 100%</code> veut enfin dire « toute la largeur », point.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>* { box-sizing: border-box; }
+
+.carte {
+  width: 300px;
+  padding: 1rem;    /* à l'intérieur */
+  border: 1px solid #ddd;
+  margin: 1rem 0;   /* à l'extérieur */
+}</code></pre>
+      </div>
+      <h3 class="detail-title">⚔️ La cascade : quelle règle gagne ?</h3>
+      <p>Quand deux règles ciblent le même élément, la plus <strong>spécifique</strong> gagne : un <code>id</code> bat une <code>class</code>, qui bat une balise. À spécificité égale, la dernière écrite gagne. C'est pour ça qu'on style par classe et pas par id : une classe se laisse surcharger sans lutte.</p>
+      <p>Astuce de débogage : F12 dans le navigateur, inspectez l'élément, le panneau Styles liste toutes les règles qui s'appliquent, barrées quand elles perdent.</p>
       <p class="doc-info">guide/css.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="g-structure.html">← Guide : la structure d'une page HTML</a>
 

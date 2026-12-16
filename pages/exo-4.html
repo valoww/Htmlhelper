@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Exercice 4 : bouton compteur — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Exercice 4 : bouton compteur — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -158,12 +170,29 @@
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="demo-details">
+        <summary>💡 Indice pas à pas</summary>
+        <ul>
+          <li>Donnez un <code>id</code> au bouton et au compteur : <code>&lt;button id="mon-bouton"&gt;</code>.</li>
+          <li>En JS : <code>document.getElementById("mon-bouton")</code> récupère l'élément.</li>
+          <li>Attachez l'action : <code>.addEventListener("click", function () { … })</code>.</li>
+          <li>Gardez le total dans une variable (ex. <code>var n = 0;</code>), incrémentez avec <code>n++</code>, affichez avec <code>.textContent</code>.</li>
+        </ul>
+      </details>
+      <details class="demo-details">
+        <summary>💪 Défis bonus</summary>
+        <ul>
+          <li>Ajoutez un bouton « Remettre à zéro ».</li>
+          <li>Faites changer la couleur du compteur tous les 10 clics (<code>classList.toggle</code>).</li>
+          <li>Mémorisez le score entre deux visites avec <code>localStorage</code> (2 lignes, article <a href="todos.html">Liste de tâches</a>).</li>
+        </ul>
+      </details>
       <p class="doc-info">exercice/4-compteur.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="exo-3.html">← Exercice 3 : un peu de style</a>
 

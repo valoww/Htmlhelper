@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guide : l'accessibilité de base — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>Guide : l'accessibilité de base — HtmlHelper</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -53,6 +54,17 @@
       <li><a href="g-responsive.html">Le responsive</a></li>
       <li><a href="g-publier.html">Publier sa page</a></li>
       <li><a class="active" href="g-accessibilite.html">L'accessibilité</a></li>
+    </ul>
+    <h3>🧱 Bases</h3>
+    <ul>
+      <li><a href="icones.html">Icônes</a></li>
+      <li><a href="favicon.html">Favicon : l'icône de l'onglet</a></li>
+      <li><a href="liens.html">Liens (a)</a></li>
+      <li><a href="div-span.html">Conteneurs : div &amp; span</a></li>
+      <li><a href="classes-id.html">Classes &amp; id</a></li>
+      <li><a href="commentaires.html">Commentaires</a></li>
+      <li><a href="entites.html">Entités &amp; caractères spéciaux</a></li>
+      <li><a href="meta.html">Balises meta &amp; SEO</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -142,12 +154,38 @@
 &lt;a href="/rapport-2025.pdf"&gt;cliquez ici&lt;/a&gt;</code></pre>
       </div>
       <p>Les balises sémantiques (<code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) aident aussi : elles donnent une structure que les lecteurs d'écran reconnaissent. Cette page les utilise partout, et ses blocs en tiennent compte.</p>
+      <h3 class="detail-title">🌗 Le contraste : le défaut le plus fréquent</h3>
+      <p>Du gris clair sur fond blanc, du blanc sur un jaune pâle : le texte à faible contraste est le premier problème d'accessibilité du web — et il touche tout le monde, pas seulement les malvoyants (lumière du soleil, écran de téléphone au rayon…).</p>
+      <p>La règle WCAG : contraste d'au moins 4,5:1 pour le texte normal, 3:1 pour les grands titres. Vous n'avez pas besoin de le calculer à la main : l'inspecteur de Firefox (et plusieurs outils en ligne gratuits) affiche le ratio et valide ou invalide.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>/* ✅ contraste 7:1 */
+texte { color: #333; background: #fff; }
+
+/* ❌ contraste 1,8:1 */
+texte { color: #ccc; background: #fff; }</code></pre>
+      </div>
+      <h3 class="detail-title">⌨️ Le clavier d'abord</h3>
+      <p>Testez votre page sans souris : Tab avance, Entrée active. Tout doit rester atteignable et <strong>visible</strong> : ne retirez jamais <code>outline</code> sur <code>:focus</code> sans le remplacer (bordure colorée, halo). Un lien « passer au contenu » en début de page évite de tabuler à travers tout le menu à chaque page.</p>
+      <p>Les vrais <code>&lt;button&gt;</code> et <code>&lt;a href&gt;</code> gèrent tout ça gratuitement. Chaque div cliquable, elle, casse la Tabulation, l'Entrée et les lecteurs d'écran à la fois.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>a:focus { outline: 3px solid #2b6da0; outline-offset: 2px; }</code></pre>
+      </div>
+      <h3 class="detail-title">🏷️ aria : quand le HTML ne suffit plus</h3>
+      <p>Les attributs ARIA complètent le HTML quand une information n'existe que visuellement : <code>aria-label</code> (nommer un bouton à icône seule), <code>aria-hidden="true"</code> (masquer une déco), <code>aria-current="page"</code> (page active du menu), <code>role="alert"</code> (annoncer un message dynamique).</p>
+      <p>Ordre de priorité : d'abord la bonne balise HTML (un <code>&lt;button&gt;</code> vaut mille <code>role</code>), puis ARIA pour le reste.</p>
+      <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+        <pre><code>&lt;button aria-label="Fermer la fenêtre"&gt;✕&lt;/button&gt;
+&lt;a href="#" aria-current="page"&gt;Accueil&lt;/a&gt;</code></pre>
+      </div>
+      <h3 class="detail-title">🧪 Le test en 5 minutes</h3>
+      <p>1) Débranchez la souris et parcourez la page au clavier. 2) Augmentez le zoom à 200 % : rien ne doit se chevaucher. 3) Coupez le CSS (F12) : l'ordre de lecture doit rester logique. 4) Faites lire un titre par la synthèse vocale de votre téléphone.</p>
+      <p>Si ces quatre tests passent, votre page est déjà devant la majorité du web.</p>
       <p class="doc-info">guide/accessibilite.txt · Dernière modification : 2025/01/01 par valoww</p>
     
 
   </article>
 
-  <nav class="pager">
+    <nav class="pager">
 
     <a class="pg-prev" href="g-publier.html">← Guide : publier sa page en ligne</a>
 
