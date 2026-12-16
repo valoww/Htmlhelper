@@ -238,6 +238,59 @@
 
   .no-result { display: none; color: var(--muted); font-style: italic; padding: 1rem 0; }
 
+  /* ===== Nouveaux composants ===== */
+  .searchbar { display: flex; gap: .4rem; max-width: 380px; }
+  .searchbar input { flex: 1; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 3px; font: inherit; background: #fff; }
+  .searchbar input:focus { outline: none; border-color: var(--link); }
+
+  .steps { display: flex; gap: .4rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+  .steps li { display: flex; align-items: center; gap: .45rem; padding: .3rem .85rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+  .steps li .n { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #eee; color: #555; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex: none; }
+  .steps li.done { color: var(--ink-soft); border-color: #c0ddc0; }
+  .steps li.done .n { background: #3a8f3a; color: #fff; }
+  .steps li.current { border-color: var(--link); color: var(--link); font-weight: 600; }
+  .steps li.current .n { background: var(--link); color: #fff; }
+
+  dialog.demo-dialog { border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem 1.4rem; max-width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  dialog.demo-dialog::backdrop { background: rgba(0,0,0,.4); }
+  dialog.demo-dialog h3 { margin: 0 0 .4rem; }
+  dialog.demo-dialog p { margin: 0 0 1rem; font-size: .93rem; }
+
+  .todos { list-style: none; padding: 0; margin: 0; }
+  .todos li { padding: .35rem 0; border-bottom: 1px dotted var(--border-soft); }
+  .todos li:last-child { border-bottom: none; }
+  .todos input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+  .profile { display: flex; align-items: center; gap: 1rem; max-width: 400px; border: 1px solid var(--border); border-radius: 3px; padding: 1rem; background: #fff; }
+  .profile .avatar-big { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--link); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+  .profile .p-name { font-weight: 700; }
+  .profile .p-role { font-size: .82rem; color: var(--muted); }
+
+  .tip-box { border: 1px solid #ecd9ab; background: #fdf6e3; color: #8a6d1a; border-radius: 3px; padding: .8rem 1rem; font-size: .95rem; }
+
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .price { border: 1px solid var(--border); border-radius: 3px; padding: 1.1rem; text-align: center; background: #fff; }
+  .price.featured { border-color: var(--link); box-shadow: 0 0 0 2px #dce8f2; }
+  .price .amount { font-size: 1.6rem; font-weight: 800; color: var(--link-dark); }
+  .price ul { list-style: none; padding: 0; margin: .8rem 0; font-size: .85rem; color: var(--muted); }
+  .price li { padding: .15rem 0; }
+
+  .toc { border: 1px solid var(--border-soft); background: var(--bg-soft); border-radius: 3px; padding: .8rem 1.2rem; max-width: 360px; font-size: .92rem; }
+  .toc strong { display: block; margin-bottom: .3rem; }
+  .toc ol { margin: 0; padding-left: 1.2rem; }
+
+  .byline { display: flex; gap: .8rem; align-items: center; border-top: 1px dotted var(--border); padding-top: .8rem; max-width: 440px; font-size: .9rem; }
+  .byline .avatar-sm { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #7a4fb2; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+  .byline .b-role { color: var(--muted); font-size: .8rem; }
+
+  .dropdown { position: relative; display: inline-block; }
+  .dropdown .menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--border); border-radius: 3px; min-width: 170px; box-shadow: 0 6px 16px rgba(0,0,0,.12); z-index: 20; padding: .3rem 0; }
+  .dropdown:hover .menu, .dropdown:focus-within .menu { display: block; }
+  .dropdown .menu a { display: block; padding: .4rem 1rem; font-size: .9rem; }
+  .dropdown .menu a:hover { background: var(--bg-soft); text-decoration: none; }
+
+  .demo-video { width: 100%; max-width: 480px; aspect-ratio: 16/9; border: none; border-radius: 3px; display: block; }
+
   /* ===== Constructeur de page ===== */
   .builder { display: flex; gap: 1.4rem; align-items: flex-start; }
   .mb-palette { width: 225px; flex: none; display: flex; flex-direction: column; gap: .35rem; }
@@ -279,6 +332,15 @@
   }
   .mb-tools button:hover { border-color: var(--link); color: var(--link); }
   .mb-actions { margin-top: 1.1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .mb-steps {
+    margin: 0 0 1.1rem;
+    padding: .6rem 1rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    font-size: .92rem;
+  }
+  .mb-hint { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
   @media (max-width: 860px) {
     .builder { flex-direction: column; }
     .mb-palette { width: 100%; flex-direction: row; flex-wrap: wrap; }
@@ -480,6 +542,8 @@
       <li><a href="#g-js">Le JavaScript : l'interactivité</a></li>
       <li><a href="#g-fichiers">Organiser ses fichiers</a></li>
       <li><a href="#g-responsive">Le responsive</a></li>
+      <li><a href="#g-publier">Publier sa page</a></li>
+      <li><a href="#g-accessibilite">L'accessibilité</a></li>
     </ul>
     <h3>Composants</h3>
     <ul>
@@ -491,11 +555,17 @@
       <li><a href="#tooltip">Infobulle (tooltip)</a></li>
       <li><a href="#tabs">Onglets</a></li>
       <li><a href="#avatars">Avatars</a></li>
+      <li><a href="#recherche">Barre de recherche</a></li>
+      <li><a href="#etapes">Étapes (stepper)</a></li>
+      <li><a href="#modal">Fenêtre modale</a></li>
+      <li><a href="#todos">Liste de tâches</a></li>
+      <li><a href="#profil">Profil utilisateur</a></li>
     </ul>
     <h3>Contenu</h3>
     <ul>
       <li><a href="#texte">Texte &amp; titres</a></li>
       <li><a href="#listes">Listes</a></li>
+      <li><a href="#definitions">Liste de définitions</a></li>
       <li><a href="#citations">Citations</a></li>
       <li><a href="#tableaux">Tableaux</a></li>
       <li><a href="#images">Images &amp; figures</a></li>
@@ -503,22 +573,33 @@
       <li><a href="#temoignages">Témoignages</a></li>
       <li><a href="#stats">Statistiques</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#astuce">Encadré astuce</a></li>
+      <li><a href="#video">Vidéo intégrée</a></li>
+      <li><a href="#sommaire">Sommaire d'article</a></li>
+      <li><a href="#auteur">Signature d'auteur</a></li>
     </ul>
     <h3>Formulaires</h3>
     <ul>
       <li><a href="#formulaires">Formulaires</a></li>
       <li><a href="#switch">Interrupteur (toggle)</a></li>
+      <li><a href="#curseur">Curseur (range)</a></li>
+      <li><a href="#champs-speciaux">Date, couleur, nombre</a></li>
+      <li><a href="#radios">Boutons radio</a></li>
+      <li><a href="#upload">Envoyer un fichier</a></li>
     </ul>
     <h3>Navigation</h3>
     <ul>
       <li><a href="#navigation">Barre de navigation</a></li>
       <li><a href="#breadcrumb">Fil d'Ariane</a></li>
       <li><a href="#pagination">Pagination</a></li>
+      <li><a href="#dropdown">Menu déroulant</a></li>
+      <li><a href="#haut">Bouton retour en haut</a></li>
     </ul>
     <h3>Mise en page</h3>
     <ul>
       <li><a href="#cartes">Cartes</a></li>
       <li><a href="#hero">Section héro</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#footer">Pied de page</a></li>
     </ul>
   </aside>
@@ -526,26 +607,28 @@
   <main class="content">
 
     <h1 class="page-title">Bienvenue dans la documentation HtmlHelper</h1>
-    <p class="page-intro">Deux façons d'apprendre ici : les <a href="#g-structure"><strong>guides</strong></a> qui expliquent comment fonctionne le HTML, le CSS et le JavaScript, puis les <strong>25 blocs</strong> prêts à copier, classés par catégories. Utilisez le menu à gauche (en haut sur mobile) ou la recherche en haut à droite. Chaque page montre la démo puis le code.</p>
+    <p class="page-intro">Trois façons d'apprendre et de créer ici : le <a href="#constructeur"><strong>constructeur</strong></a> pour assembler votre page en glisser-déposer, les <a href="#g-structure"><strong>guides</strong></a> qui expliquent le HTML, le CSS et le JavaScript, et <strong>42 blocs</strong> prêts à copier, classés par catégories. Utilisez le menu à gauche (en haut sur mobile) ou la recherche en haut à droite.</p>
 
     <p class="no-result" id="no-result">Aucun bloc ne correspond à votre recherche.</p>
 
     <article class="bloc" id="constructeur">
       <header><h2>🛠️ Constructeur de page</h2><span class="cat">Outil</span></header>
-      <p class="desc">Glissez des éléments de la palette vers la zone de composition (ou cliquez dessus), organisez votre page, puis copiez tout le code généré.</p>
+      <p class="desc">Composez votre page en glissant des éléments, puis récupérez le code complet, prêt à coller dans un fichier <code>index.html</code>.</p>
+      <p class="mb-steps"><strong>1.</strong> Glissez (ou cliquez) un élément de la palette &nbsp;→&nbsp; <strong>2.</strong> Réordonnez avec ↑ ↓, supprimez avec ✕ &nbsp;→&nbsp; <strong>3.</strong> Cliquez sur « 📋 Copier tout le code » et collez dans un fichier <code>index.html</code>.</p>
       <div class="builder">
         <div class="mb-palette" id="mb-palette">
           <p class="demo-label" style="margin-bottom:.4rem;">Palette d'éléments</p>
         </div>
         <div class="mb-canvas" id="mb-canvas" aria-label="Zone de composition">
-          <p class="mb-empty" id="mb-empty">Glissez des éléments ici,<br>ou cliquez dans la palette pour les ajouter.</p>
+          <p class="mb-empty" id="mb-empty">👇 Glissez un élément ici depuis la palette de gauche,<br>ou cliquez simplement sur un élément de la palette pour l'ajouter.</p>
         </div>
       </div>
       <div class="mb-actions">
         <button class="btn btn-primary btn-sm" id="mb-copy">📋 Copier tout le code</button>
-        <button class="btn btn-sm" id="mb-preview">👁️ Aperçu du code</button>
+        <button class="btn btn-sm" id="mb-preview">👁️ Voir le code généré</button>
         <button class="btn btn-sm" id="mb-clear">🗑️ Vider la page</button>
       </div>
+      <p class="mb-hint">💡 Le code copié est une page HTML complète (squelette + CSS des éléments utilisés + vos blocs dans l'ordre) : collez-la dans un fichier <code>index.html</code> et ouvrez-la dans votre navigateur — elle fonctionne telle quelle.</p>
       <div class="code-wrap" id="mb-output-wrap" style="display:none; margin-top:1rem;">
         <span class="lang">html</span><button class="copy-btn" id="mb-copy2">Copier</button>
         <pre id="mb-output"><code></code></pre>
@@ -721,6 +804,50 @@ p {
       </div>
       <p>Cette page utilise exactement ces techniques : la sidebar passe au-dessus du contenu sur mobile grâce à une media query à 860 px.</p>
       <p class="doc-info">guide/responsive.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="g-publier">
+      <header><h2>Guide : publier sa page en ligne</h2><span class="cat">Guides</span></header>
+      <p class="desc">Mettre votre page en ligne gratuitement avec GitHub Pages, en quelques minutes.</p>
+      <p>Une page HTML statique se publie très facilement, sans serveur à gérer. La méthode la plus simple : <strong>GitHub Pages</strong>, gratuit pour les sites publics.</p>
+      <p><strong>Les étapes :</strong></p>
+      <ol>
+        <li>Créez un compte sur <a href="https://github.com" target="_blank" rel="noopener">github.com</a> si besoin ;</li>
+        <li>Cliquez sur <strong>« New repository »</strong>, nommez-le (ex. <code>mon-site</code>) et créez-le ;</li>
+        <li>Téléversez votre <code>index.html</code> (bouton <strong>« Add file » → « Upload files »</strong>) puis validez avec <strong>« Commit changes »</strong> ;</li>
+        <li>Allez dans <strong>Settings → Pages</strong>, choisissez <strong>Source : « Deploy from a branch »</strong>, branche <code>main</code>, dossier <code>/ (root)</code>, puis <strong>Save</strong> ;</li>
+        <li>Attendez une à deux minutes : votre page est en ligne à l'adresse <code>https://votre-nom.github.io/mon-site/</code>.</li>
+      </ol>
+      <p><strong>À savoir :</strong> à chaque modification poussée sur la branche choisie, GitHub republie automatiquement la page. Le nom du fichier <code>index.html</code> est important : c'est lui qui s'affiche par défaut à la racine du site. Vous pouvez vérifier l'état du déploiement dans l'onglet <strong>Actions</strong> du dépôt.</p>
+      <p class="doc-info">guide/publier.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="g-accessibilite">
+      <header><h2>Guide : l'accessibilité de base</h2><span class="cat">Guides</span></header>
+      <p class="desc">Quelques réflexes simples pour que votre page soit utilisable par tout le monde.</p>
+      <p>L'<strong>accessibilité</strong> (a11y) rend une page utilisable par les personnes qui naviguent au clavier, avec un lecteur d'écran ou en mode contrastes élevés. Quatre réflexes couvrent l'essentiel :</p>
+      <ul>
+        <li><strong>Toujours un <code>alt</code> sur les images</strong> : il décrit l'image pour les lecteurs d'écran ; si l'image est purement décorative, <code>alt=""</code> suffit ;</li>
+        <li><strong>Des liens qui ont du sens</strong> : « voir le rapport 2025 » plutôt que « cliquez ici » ;</li>
+        <li><strong>Associer labels et champs</strong> : chaque <code>&lt;input&gt;</code> a un <code>&lt;label for="id-du-champ"&gt;</code> — comme dans le bloc Formulaire ;</li>
+        <li><strong>Un bon contraste</strong> : texte gris trop clair sur fond blanc = illisible ; visez un contraste suffisant (au moins 4,5:1 pour du texte courant).</li>
+      </ul>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;!-- Bien : image décrite, label lié, lien explicite --&gt;
+&lt;img src="chat.jpg" alt="Un chat roux endormi sur un clavier"&gt;
+
+&lt;label for="email"&gt;Votre e-mail&lt;/label&gt;
+&lt;input type="email" id="email"&gt;
+
+&lt;a href="/rapport-2025.pdf"&gt;Télécharger le rapport 2025 (PDF)&lt;/a&gt;
+
+&lt;!-- Mal : alt absent, label absent, lien vague --&gt;
+&lt;img src="chat.jpg"&gt;
+&lt;input type="email"&gt;
+&lt;a href="/rapport-2025.pdf"&gt;cliquez ici&lt;/a&gt;</code></pre>
+      </div>
+      <p>Les balises sémantiques (<code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) aident aussi : elles donnent une structure que les lecteurs d'écran reconnaissent. Cette page les utilise partout, et ses blocs en tiennent compte.</p>
+      <p class="doc-info">guide/accessibilite.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
     <article class="bloc" id="boutons">
@@ -1411,6 +1538,432 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
       <p class="doc-info">bloc/pied-de-page.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
+    <article class="bloc" id="recherche">
+      <header><h2>Barre de recherche</h2><span class="cat">Composants</span></header>
+      <p class="desc">Un champ de recherche avec son bouton, prêt à recevoir un peu de JavaScript.</p>
+      <div class="demo">
+        <form class="searchbar" onsubmit="return false;">
+          <input type="search" placeholder="Rechercher…" aria-label="Rechercher">
+          <button class="btn btn-primary btn-sm">Chercher</button>
+        </form>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;form class="searchbar" action="/recherche"&gt;
+  &lt;input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher"&gt;
+  &lt;button type="submit"&gt;Chercher&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/barre-de-recherche.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="etapes">
+      <header><h2>Étapes (stepper)</h2><span class="cat">Composants</span></header>
+      <p class="desc">Montrer la progression d'un parcours : étapes terminées, en cours, à venir.</p>
+      <div class="demo">
+        <ol class="steps">
+          <li class="done"><span class="n">✓</span> Panier</li>
+          <li class="current"><span class="n">2</span> Livraison</li>
+          <li><span class="n">3</span> Paiement</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;ol class="steps"&gt;
+  &lt;li class="done"&gt;&lt;span class="n"&gt;✓&lt;/span&gt; Panier&lt;/li&gt;
+  &lt;li class="current"&gt;&lt;span class="n"&gt;2&lt;/span&gt; Livraison&lt;/li&gt;
+  &lt;li&gt;&lt;span class="n"&gt;3&lt;/span&gt; Paiement&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/etapes.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="modal">
+      <header><h2>Fenêtre modale</h2><span class="cat">Composants</span></header>
+      <p class="desc">Une fenêtre qui s'ouvre par-dessus la page, avec la balise native dialog.</p>
+      <div class="demo">
+        <button class="btn btn-primary btn-sm" data-open-dialog="demo-modal">Ouvrir la fenêtre</button>
+        <dialog class="demo-dialog" id="demo-modal">
+          <h3>Confirmation</h3>
+          <p>Voici une fenêtre modale créée avec la balise <code>&lt;dialog&gt;</code>, native et accessible.</p>
+          <button class="btn btn-sm" data-close-dialog>Fermer</button>
+        </dialog>
+      </div>
+      <div class="code-wrap"><span class="lang">html + js</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;button id="open-modal"&gt;Ouvrir la fenêtre&lt;/button&gt;
+
+&lt;dialog id="ma-modale"&gt;
+  &lt;h3&gt;Confirmation&lt;/h3&gt;
+  &lt;p&gt;Contenu de la fenêtre modale.&lt;/p&gt;
+  &lt;button id="close-modal"&gt;Fermer&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  document.getElementById('open-modal')
+    .addEventListener('click', () =&gt; document.getElementById('ma-modale').showModal());
+  document.getElementById('close-modal')
+    .addEventListener('click', () =&gt; document.getElementById('ma-modale').close());
+&lt;/script&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/modale.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="todos">
+      <header><h2>Liste de tâches</h2><span class="cat">Composants</span></header>
+      <p class="desc">Des cases à cocher qui barrent le texte quand la tâche est faite, en pur CSS.</p>
+      <div class="demo">
+        <ul class="todos">
+          <li><label><input type="checkbox" checked> <span>Rédiger le contenu</span></label></li>
+          <li><label><input type="checkbox" checked> <span>Revoir la mise en page</span></label></li>
+          <li><label><input type="checkbox"> <span>Corriger les fautes</span></label></li>
+          <li><label><input type="checkbox"> <span>Mettre en ligne</span></label></li>
+        </ul>
+      </div>
+      <div class="code-wrap"><span class="lang">html + css</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;ul class="todos"&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" checked&gt; &lt;span&gt;Rédiger le contenu&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; &lt;span&gt;Mettre en ligne&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;style&gt;
+  .todos { list-style: none; padding: 0; }
+  .todos input:checked + span { text-decoration: line-through; color: #888; }
+&lt;/style&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/liste-de-taches.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="profil">
+      <header><h2>Profil utilisateur</h2><span class="cat">Composants</span></header>
+      <p class="desc">Avatar, nom, rôle et actions : la carte de profil classique.</p>
+      <div class="demo">
+        <div class="profile">
+          <span class="avatar-big">AL</span>
+          <span style="flex:1;">
+            <span class="p-name">Alice Martin</span><br>
+            <span class="p-role">Développeuse front-end</span>
+          </span>
+          <button class="btn btn-sm">Suivre</button>
+        </div>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;div class="profile"&gt;
+  &lt;img class="avatar-big" src="alice.jpg" alt="Photo d'Alice"&gt;
+  &lt;div&gt;
+    &lt;div class="p-name"&gt;Alice Martin&lt;/div&gt;
+    &lt;div class="p-role"&gt;Développeuse front-end&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button&gt;Suivre&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/profil.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="astuce">
+      <header><h2>Encadré astuce</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Mettre en valeur une remarque, une astuce ou une note de côté avec aside.</p>
+      <div class="demo">
+        <aside class="tip-box">
+          💡 <strong>Astuce :</strong> enregistrez la page dans vos favoris avec <kbd>Ctrl</kbd> + <kbd>D</kbd> pour la retrouver vite.
+        </aside>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;aside class="tip-box"&gt;
+  💡 &lt;strong&gt;Astuce :&lt;/strong&gt; votre conseil utile ici.
+&lt;/aside&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/encadre-astuce.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="definitions">
+      <header><h2>Liste de définitions</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Un glossaire terme / définition avec les balises dl, dt et dd.</p>
+      <div class="demo">
+        <dl>
+          <dt><strong>Balise</strong></dt>
+          <dd>Un mot-clé entre chevrons qui structure le contenu HTML.</dd>
+          <dt><strong>Attribut</strong></dt>
+          <dd>Une information supplémentaire placée dans la balise ouvrante, comme <code>href</code> sur un lien.</dd>
+          <dt><strong>Sélecteur</strong></dt>
+          <dd>En CSS, ce qui désigne les éléments à styliser.</dd>
+        </dl>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;dl&gt;
+  &lt;dt&gt;&lt;strong&gt;Balise&lt;/strong&gt;&lt;/dt&gt;
+  &lt;dd&gt;Un mot-clé entre chevrons qui structure le contenu HTML.&lt;/dd&gt;
+  &lt;dt&gt;&lt;strong&gt;Attribut&lt;/strong&gt;&lt;/dt&gt;
+  &lt;dd&gt;Une information supplémentaire placée dans la balise ouvrante.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/liste-de-definitions.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="video">
+      <header><h2>Vidéo intégrée</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Intégrer une vidéo YouTube avec iframe, ou une vidéo hébergée avec video.</p>
+      <div class="demo">
+        <iframe class="demo-video" src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="Vidéo de démonstration" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;!-- Vidéo YouTube : remplacer l'identifiant après /embed/ --&gt;
+&lt;iframe width="560" height="315"
+  src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+  title="Titre de la vidéo" allowfullscreen loading="lazy"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Ou une vidéo hébergée (mp4) --&gt;
+&lt;video controls width="560"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  Votre navigateur ne gère pas la vidéo.
+&lt;/video&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/video.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="sommaire">
+      <header><h2>Sommaire d'article</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Une table des matières avec des liens d'ancrage vers les sections.</p>
+      <div class="demo">
+        <nav class="toc" aria-label="Sommaire">
+          <strong>Sur cette page</strong>
+          <ol>
+            <li><a href="#sommaire">Introduction</a></li>
+            <li><a href="#sommaire">Méthode</a></li>
+            <li><a href="#sommaire">Conclusion</a></li>
+          </ol>
+        </nav>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;nav class="toc" aria-label="Sommaire"&gt;
+  &lt;strong&gt;Sur cette page&lt;/strong&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#introduction"&gt;Introduction&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#methode"&gt;Méthode&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#conclusion"&gt;Conclusion&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- Chaque section cible porte le même id : --&gt;
+&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/sommaire.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="auteur">
+      <header><h2>Signature d'auteur</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Qui a écrit l'article, quand, et où le suivre — avec la balise time.</p>
+      <div class="demo">
+        <div class="byline">
+          <span class="avatar-sm">SD</span>
+          <span>
+            <strong>Sophie Durand</strong> · <span class="b-role">Rédactrice</span><br>
+            Publié le <time datetime="2025-01-01">1er janvier 2025</time> · 5 min de lecture
+          </span>
+        </div>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;div class="byline"&gt;
+  &lt;img class="avatar-sm" src="sophie.jpg" alt="Photo de Sophie"&gt;
+  &lt;div&gt;
+    &lt;strong&gt;Sophie Durand&lt;/strong&gt; · Rédactrice&lt;br&gt;
+    Publié le &lt;time datetime="2025-01-01"&gt;1er janvier 2025&lt;/time&gt;
+    · 5 min de lecture
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/signature-auteur.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="dropdown">
+      <header><h2>Menu déroulant</h2><span class="cat">Navigation</span></header>
+      <p class="desc">Un sous-menu qui s'ouvre au survol, sans une ligne de JavaScript.</p>
+      <div class="demo">
+        <nav class="dropdown">
+          <button class="btn btn-sm">Catégories ▾</button>
+          <div class="menu">
+            <a href="#dropdown">HTML</a>
+            <a href="#dropdown">CSS</a>
+            <a href="#dropdown">JavaScript</a>
+          </div>
+        </nav>
+      </div>
+      <div class="code-wrap"><span class="lang">html + css</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;nav class="dropdown"&gt;
+  &lt;button&gt;Catégories ▾&lt;/button&gt;
+  &lt;div class="menu"&gt;
+    &lt;a href="/html"&gt;HTML&lt;/a&gt;
+    &lt;a href="/css"&gt;CSS&lt;/a&gt;
+    &lt;a href="/js"&gt;JavaScript&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;style&gt;
+  .dropdown { position: relative; display: inline-block; }
+  .dropdown .menu { display: none; position: absolute;
+    background: #fff; border: 1px solid #ccc; min-width: 170px; }
+  .dropdown:hover .menu, .dropdown:focus-within .menu { display: block; }
+  .dropdown .menu a { display: block; padding: .4rem 1rem; }
+&lt;/style&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/menu-deroulant.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="haut">
+      <header><h2>Bouton retour en haut</h2><span class="cat">Navigation</span></header>
+      <p class="desc">Un bouton qui remonte en haut de la page en douceur, pratique sur les pages longues.</p>
+      <div class="demo">
+        <button class="btn btn-sm" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">↑ Retour en haut</button>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;a href="#top" class="btn-top"&gt;↑ Retour en haut&lt;/a&gt;
+
+&lt;!-- Avec un défilement doux en CSS pur : --&gt;
+&lt;style&gt;
+  html { scroll-behavior: smooth; }
+  .btn-top {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    padding: .5rem .9rem; background: #2b6da0; color: #fff;
+    border-radius: 6px; text-decoration: none;
+  }
+&lt;/style&gt;
+
+&lt;!-- Et quelque part en haut de la page : --&gt;
+&lt;body id="top"&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/retour-en-haut.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="curseur">
+      <header><h2>Curseur (range)</h2><span class="cat">Formulaires</span></header>
+      <p class="desc">Un curseur de valeur avec affichage en direct, en trois lignes de JavaScript.</p>
+      <div class="demo">
+        <label for="demo-range"><strong>Volume :</strong> <span id="demo-range-val">50</span> %</label>
+        <input type="range" id="demo-range" min="0" max="100" value="50" style="max-width:340px; width:100%;">
+      </div>
+      <div class="code-wrap"><span class="lang">html + js</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;label for="volume"&gt;Volume : &lt;span id="valeur"&gt;50&lt;/span&gt; %&lt;/label&gt;
+&lt;input type="range" id="volume" min="0" max="100" value="50"&gt;
+
+&lt;script&gt;
+  var curseur = document.getElementById('volume');
+  curseur.addEventListener('input', function () {
+    document.getElementById('valeur').textContent = curseur.value;
+  });
+&lt;/script&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/curseur.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="champs-speciaux">
+      <header><h2>Date, couleur, nombre</h2><span class="cat">Formulaires</span></header>
+      <p class="desc">Des champs spécialisés qui ouvrent le bon sélecteur, sans bibliothèque.</p>
+      <div class="demo">
+        <label for="demo-date">Date</label>
+        <input type="date" id="demo-date">
+        <label for="demo-couleur">Couleur</label>
+        <input type="color" id="demo-couleur" value="#2b6da0">
+        <label for="demo-nombre">Nombre</label>
+        <input type="number" id="demo-nombre" min="0" max="10" value="3" style="max-width:120px;">
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;label for="rendezvous"&gt;Date&lt;/label&gt;
+&lt;input type="date" id="rendezvous"&gt;
+
+&lt;label for="couleur"&gt;Couleur&lt;/label&gt;
+&lt;input type="color" id="couleur" value="#2b6da0"&gt;
+
+&lt;label for="quantite"&gt;Nombre&lt;/label&gt;
+&lt;input type="number" id="quantite" min="0" max="10" value="3"&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/champs-speciaux.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="radios">
+      <header><h2>Boutons radio</h2><span class="cat">Formulaires</span></header>
+      <p class="desc">Un choix unique parmi plusieurs options : même name obligatoire.</p>
+      <div class="demo">
+        <p style="margin:.2rem 0 .4rem;"><strong>Formule :</strong></p>
+        <label><input type="radio" name="demo-formule" value="decouverte" checked> Découverte — gratuit</label><br>
+        <label><input type="radio" name="demo-formule" value="standard"> Standard — 9 € / mois</label><br>
+        <label><input type="radio" name="demo-formule" value="pro"> Pro — 29 € / mois</label>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;p&gt;&lt;strong&gt;Formule :&lt;/strong&gt;&lt;/p&gt;
+&lt;label&gt;&lt;input type="radio" name="formule" value="decouverte" checked&gt;
+  Découverte — gratuit&lt;/label&gt;&lt;br&gt;
+&lt;label&gt;&lt;input type="radio" name="formule" value="standard"&gt;
+  Standard — 9 € / mois&lt;/label&gt;&lt;br&gt;
+&lt;label&gt;&lt;input type="radio" name="formule" value="pro"&gt;
+  Pro — 29 € / mois&lt;/label&gt;
+
+&lt;!-- Même attribut name = un seul choix possible --&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/boutons-radio.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="upload">
+      <header><h2>Envoyer un fichier</h2><span class="cat">Formulaires</span></header>
+      <p class="desc">Un champ d'upload, avec restriction de types de fichiers.</p>
+      <div class="demo">
+        <label for="demo-fichier"><strong>Envoyer une photo :</strong></label>
+        <input type="file" id="demo-fichier" accept="image/png, image/jpeg">
+        <p style="font-size:.85rem; color:var(--muted);">Seuls les fichiers PNG et JPEG sont acceptés.</p>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;form action="/upload" method="post" enctype="multipart/form-data"&gt;
+  &lt;label for="photo"&gt;Envoyer une photo :&lt;/label&gt;
+  &lt;input type="file" id="photo" name="photo" accept="image/png, image/jpeg"&gt;
+  &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- enctype="multipart/form-data" est obligatoire pour l'upload --&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/upload.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="tarifs">
+      <header><h2>Tarifs</h2><span class="cat">Mise en page</span></header>
+      <p class="desc">Trois offres côte à côte, celle du milieu mise en avant.</p>
+      <div class="demo">
+        <div class="pricing">
+          <div class="price">
+            <h3 style="margin:0;">Découverte</h3>
+            <div class="amount">0 €</div>
+            <ul><li>1 projet</li><li>Communauté</li></ul>
+            <button class="btn btn-sm">Choisir</button>
+          </div>
+          <div class="price featured">
+            <h3 style="margin:0;">Standard</h3>
+            <div class="amount">9 €<small style="font-size:.8rem; color:var(--muted);">/mois</small></div>
+            <ul><li>10 projets</li><li>Support par e-mail</li></ul>
+            <button class="btn btn-primary btn-sm">Choisir</button>
+          </div>
+          <div class="price">
+            <h3 style="margin:0;">Pro</h3>
+            <div class="amount">29 €<small style="font-size:.8rem; color:var(--muted);">/mois</small></div>
+            <ul><li>Projets illimités</li><li>Support prioritaire</li></ul>
+            <button class="btn btn-sm">Choisir</button>
+          </div>
+        </div>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;div class="pricing"&gt;
+  &lt;div class="price"&gt;
+    &lt;h3&gt;Découverte&lt;/h3&gt;
+    &lt;div class="amount"&gt;0 €&lt;/div&gt;
+    &lt;ul&gt;&lt;li&gt;1 projet&lt;/li&gt;&lt;li&gt;Communauté&lt;/li&gt;&lt;/ul&gt;
+    &lt;button&gt;Choisir&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="price featured"&gt;
+    &lt;h3&gt;Standard&lt;/h3&gt;
+    &lt;div class="amount"&gt;9 €/mois&lt;/div&gt;
+    &lt;ul&gt;&lt;li&gt;10 projets&lt;/li&gt;&lt;li&gt;Support e-mail&lt;/li&gt;&lt;/ul&gt;
+    &lt;button&gt;Choisir&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <p class="doc-info">bloc/tarifs.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
   </main>
 </div>
 
@@ -1443,6 +1996,28 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
       });
     });
   });
+
+  // Modales (balise dialog)
+  document.querySelectorAll('[data-open-dialog]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var d = document.getElementById(btn.dataset.openDialog);
+      if (d) d.showModal();
+    });
+  });
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.querySelectorAll('[data-close-dialog]').forEach(function (b) {
+      b.addEventListener('click', function () { d.close(); });
+    });
+  });
+
+  // Curseur du bloc « range »
+  var demoRange = document.getElementById('demo-range');
+  if (demoRange) {
+    var rangeVal = document.getElementById('demo-range-val');
+    demoRange.addEventListener('input', function () {
+      rangeVal.textContent = demoRange.value;
+    });
+  }
 
   // Démo du guide JavaScript : compteur de clics
   var compteurBtn = document.querySelector('#demo-count');
@@ -1520,7 +2095,19 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
       html: "<footer class=\"mb-footer\">\n  <p>© 2025 MonSite — <a href=\"#\">Mentions légales</a> — <a href=\"#\">Contact</a></p>\n</footer>" },
     { id: 'separation', ico: '➖', name: 'Séparateur',
       css: 'hr{border:none;border-top:1px solid #ddd;margin:1.6rem 0}',
-      html: '<hr>' }
+      html: '<hr>' },
+    { id: 'recherche-mb', ico: '🔎', name: 'Barre de recherche',
+      css: '.mb-search{display:flex;gap:.4rem;max-width:380px}.mb-search input{flex:1;padding:.5rem .8rem;border:1px solid #ccc;border-radius:5px;font:inherit}',
+      html: "<form class=\"mb-search\" onsubmit=\"return false\">\n  <input type=\"search\" placeholder=\"Rechercher…\" aria-label=\"Rechercher\">\n  <button class=\"mb-btn mb-btn-primary\" type=\"submit\">Chercher</button>\n</form>" },
+    { id: 'etapes-mb', ico: '🪜', name: 'Étapes (stepper)',
+      css: '.mb-steps{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:.9rem}.mb-steps li{display:flex;align-items:center;gap:.45rem;padding:.3rem .85rem;border:1px solid #ccc;border-radius:999px;color:#888}.mb-steps li .n{width:1.4rem;height:1.4rem;border-radius:50%;background:#eee;color:#555;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}.mb-steps li.current{border-color:#2b6da0;color:#2b6da0;font-weight:600}.mb-steps li.current .n{background:#2b6da0;color:#fff}',
+      html: "<ol class=\"mb-steps\">\n  <li><span class=\"n\">1</span> Panier</li>\n  <li class=\"current\"><span class=\"n\">2</span> Livraison</li>\n  <li><span class=\"n\">3</span> Paiement</li>\n</ol>" },
+    { id: 'tarifs-mb', ico: '💳', name: 'Tarifs',
+      css: '.mb-pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}.mb-price{border:1px solid #ddd;border-radius:8px;padding:1.1rem;text-align:center;background:#fff}.mb-price.featured{border-color:#2b6da0;box-shadow:0 0 0 2px #dce8f2}.mb-price .amount{font-size:1.6rem;font-weight:800;color:#1d507a}.mb-price ul{list-style:none;padding:0;margin:.8rem 0;font-size:.85rem;color:#888}.mb-price li{padding:.15rem 0}',
+      html: "<div class=\"mb-pricing\">\n  <div class=\"mb-price\">\n    <h3>Découverte</h3>\n    <div class=\"amount\">0 €</div>\n    <ul><li>1 projet</li><li>Communauté</li></ul>\n    <button class=\"mb-btn\">Choisir</button>\n  </div>\n  <div class=\"mb-price featured\">\n    <h3>Standard</h3>\n    <div class=\"amount\">9 €/mois</div>\n    <ul><li>10 projets</li><li>Support e-mail</li></ul>\n    <button class=\"mb-btn mb-btn-primary\">Choisir</button>\n  </div>\n</div>" },
+    { id: 'profil-mb', ico: '👤', name: 'Profil utilisateur',
+      css: '.mb-profile{display:flex;align-items:center;gap:1rem;max-width:400px;border:1px solid #ddd;border-radius:8px;padding:1rem;background:#fff}.mb-profile .av{width:3.2rem;height:3.2rem;border-radius:50%;background:#2b6da0;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}',
+      html: "<div class=\"mb-profile\">\n  <span class=\"av\">AL</span>\n  <span style=\"flex:1\">\n    <strong>Alice Martin</strong><br>\n    <span style=\"color:#888;font-size:.85rem\">Développeuse front-end</span>\n  </span>\n  <button class=\"mb-btn\">Suivre</button>\n</div>" }
   ];
 
   var builderState = [];
