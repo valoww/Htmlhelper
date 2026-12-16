@@ -367,6 +367,15 @@
   }
   .pg-preview.show { display: block; }
 
+  /* ===== Sections d'approfondissement des articles ===== */
+  .more { border-top: 1px dotted var(--border); margin-top: 1.1rem; padding-top: .9rem; }
+  .more .demo-label { margin-bottom: .25rem; margin-top: .9rem; }
+  .more .demo-label:first-child { margin-top: 0; }
+  .more ul { margin: 0 0 .2rem; padding-left: 1.3rem; }
+  .more li { margin: .15rem 0; font-size: .93rem; }
+  .see-also { margin: .2rem 0 0; font-size: .9rem; }
+  .see-also a { white-space: nowrap; }
+
   /* ===== Constructeur de page ===== */
   .builder { display: flex; gap: 1.4rem; align-items: flex-start; }
   .mb-palette { width: 225px; flex: none; display: flex; flex-direction: column; gap: .35rem; }
@@ -1279,6 +1288,27 @@ p {
           <li><strong>JS :</strong> aucun nécessaire — un <code>&lt;button type="button"&gt;</code> et un <code>&lt;a&gt;</code> fonctionnent sans script.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Action principale d'une page : envoyer, s'inscrire, commencer.</li>
+          <li>Actions secondaires ou tertiaires avec les variantes contour et fantôme.</li>
+          <li>Un lien important qu'on veut faire ressembler à un bouton.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un seul bouton <strong>primaire</strong> par zone visuelle : c'est lui qui guide l'œil.</li>
+          <li>Un verbe + un objet sur l'étiquette : « Envoyer le formulaire », pas « OK ».</li>
+          <li>Hors d'un formulaire, ajoutez <code>type="button"</code> pour éviter un envoi accidentel.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Utiliser un <code>&lt;div onclick&gt;</code> au lieu d'un <code>&lt;button&gt;</code> : pas de clavier, pas d'accessibilité.</li>
+          <li>Mettre tout en primaire : sans hiérarchie, plus rien ne se détache.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#formulaires">Formulaire</a> · <a href="#hero">Hero</a> · <a href="#badges">Badges</a></p>
+      </div>
       <p class="doc-info">bloc/boutons.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1317,6 +1347,26 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> les styles de la démo (<code>.lead</code>, <code>mark</code>, <code>kbd</code>) sont optionnels : copie seulement ceux qui te plaisent.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Pages de contenu : articles, à propos, mentions légales.</li>
+          <li>Structurer n'importe quel texte avec des niveaux de titres.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un seul <code>&lt;h1&gt;</code> par page : c'est le sujet principal.</li>
+          <li>Suivez la hiérarchie h1 → h2 → h3 sans sauter de niveau.</li>
+          <li>Utilisez <code>&lt;p&gt;</code> pour les paragraphes, pas des <code>&lt;br&gt;</code> répétés.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Choisir un titre pour sa taille visuelle plutôt que pour sa structure.</li>
+          <li>Sauter des niveaux (h1 puis h3) : les lecteurs d'écran s'y perdent.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#listes">Listes</a> · <a href="#citations">Citations</a> · <a href="#sommaire">Sommaire</a></p>
       </div>
       <p class="doc-info">bloc/texte.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1377,6 +1427,26 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Énumérations sans ordre (caractéristiques, options).</li>
+          <li>Étapes numérotées, instructions.</li>
+          <li>Checklists de validation.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li><code>&lt;ul&gt;</code> quand l'ordre n'importe pas, <code>&lt;ol&gt;</code> quand il compte.</li>
+          <li>Pour imbriquer, placez la sous-liste <em>à l'intérieur</em> du <code>&lt;li&gt;</code> parent.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Fabriquer une fausse liste avec des <code>&lt;br&gt;</code> ou des tirets tapés à la main.</li>
+          <li>Oublier de fermer un <code>&lt;li&gt;</code> : l'imbrication devient aléatoire.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#texte">Texte</a> · <a href="#todos">Todos</a> · <a href="#definitions">Definitions</a></p>
+      </div>
       <p class="doc-info">bloc/listes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1402,6 +1472,24 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie la règle <code>blockquote</code> de la démo (bordure + fond) dans <code>style.css</code>.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Citer une personnalité, un client, une devise.</li>
+          <li>Mettre en valeur un extrait dans un article.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Citez toujours la source dans le <code>&lt;footer&gt;</code>.</li>
+          <li>Pour une citation courte dans une phrase, utilisez <code>&lt;q&gt;</code> (guillemets automatiques).</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Détourner <code>&lt;blockquote&gt;</code> juste pour décaler du texte visuellement.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#texte">Texte</a> · <a href="#temoignages">Temoignages</a></p>
       </div>
       <p class="doc-info">bloc/citations.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1442,6 +1530,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> sans CSS un tableau s'affiche sans bordures : copie les règles <code>th</code>, <code>td</code> de la démo.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Données réellement tabulaires : prix, mesures, comparaisons.</li>
+          <li>Résumés chiffrés ou planning.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Séparez bien <code>&lt;thead&gt;</code> et <code>&lt;tbody&gt;</code>.</li>
+          <li>Ajoutez <code>scope="col"</code> sur les <code>&lt;th&gt;</code> pour l'accessibilité.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Utiliser un tableau pour faire de la mise en page (préférez flexbox ou grid).</li>
+          <li>Laisser un tableau très large déborder sur mobile : enveloppez-le dans un conteneur avec <code>overflow-x: auto</code>.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#pagination">Pagination</a> · <a href="#stats">Stats</a></p>
       </div>
       <p class="doc-info">bloc/tableaux.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1498,6 +1605,26 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> pour traiter l'envoi côté navigateur : <code>form.addEventListener('submit', …)</code> (voir <a href="#g-js">guide JS</a>). Sans JS, le navigateur envoie les données à l'URL <code>action</code>.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Page contact, inscription, connexion, commande.</li>
+          <li>Toute collecte d'information auprès du visiteur.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un <code>&lt;label&gt;</code> relié (for/id) à chaque champ : obligatoire pour l'accessibilité.</li>
+          <li>Utilisez le bon <code>type</code> : <code>email</code>, <code>tel</code>, <code>number</code> — le clavier mobile s'adapte.</li>
+          <li>Le <code>placeholder</code> est un exemple, pas un label.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des champs sans label : invisible pour un lecteur d'écran.</li>
+          <li>Ne signaler ni les champs obligatoires ni les erreurs.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#radios">Radios</a> · <a href="#upload">Upload</a> · <a href="#curseur">Curseur</a> · <a href="#g-accessibilite">Guide accessibilité</a></p>
+      </div>
       <p class="doc-info">bloc/formulaires.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1541,6 +1668,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Listes d'articles, de produits, de fonctionnalités.</li>
+          <li>Contenus équivalents à présenter en grille.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Chaque carte : une image ou icône, un titre, 1-2 lignes, une action.</li>
+          <li>Le <code>grid-template-columns: repeat(auto-fit, minmax(...))</code> rend la grille responsive sans media query.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Écrire un paragraphe entier dans chaque carte : on scrolle, on ne lit plus.</li>
+          <li>Des cartes de hauteurs inégales sans alignement : ajoutez <code>align-items: start</code> ou uniformisez.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#tarifs">Tarifs</a> · <a href="#profil">Profil</a> · <a href="#hero">Hero</a></p>
+      </div>
       <p class="doc-info">bloc/cartes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1571,6 +1717,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire ; un menu hamburger réactif demanderait un peu de JS.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>En-tête de site : c'est la première chose que voit le visiteur.</li>
+          <li>Regrouper l'accès aux pages principales.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Marque à gauche, liens à droite ; 5-6 liens maximum.</li>
+          <li>Marquez la page courante (classe <code>active</code> + <code>aria-current="page"</code>).</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Trop de liens : le menu devient une liste à dérouler.</li>
+          <li>Oublier le lien vers l'accueil.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#breadcrumb">Breadcrumb</a> · <a href="#dropdown">Dropdown</a> · <a href="#footer">Footer</a></p>
+      </div>
       <p class="doc-info">bloc/navigation.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1596,6 +1761,26 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> <code>img { max-width: 100% }</code> suffit à éviter que l'image ne dépasse sur mobile.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Illustrer un article, un produit, un propos.</li>
+          <li>Captures d'écran avec légende.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Toujours un <code>alt</code> qui décrit l'image utilement.</li>
+          <li>Ajoutez <code>width</code> et <code>height</code> pour éviter les sauts de mise en page au chargement.</li>
+          <li><code>loading="lazy"</code> sur les images sous la ligne de flottaison.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Un <code>alt</code> générique (« image », « photo ») n'apporte rien.</li>
+          <li>Publier des images non compressées de 4 Mo.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#cartes">Cartes</a> · <a href="#video">Video</a> · <a href="#g-accessibilite">Guide accessibilité</a></p>
       </div>
       <p class="doc-info">bloc/images.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1625,6 +1810,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Signaler un état : nouveau, actif, en revue, brouillon.</li>
+          <li>Compteurs discrets (notifications, tags).</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>1 à 2 mots maximum.</li>
+          <li>Restez cohérent : rouge = urgence, vert = ok, gris = neutre.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Aligner cinq couleurs de badges différentes sur une même page.</li>
+          <li>Un texte trop long transforme le badge en étiquette illisible.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#alertes">Alertes</a> · <a href="#etapes">Etapes</a></p>
+      </div>
       <p class="doc-info">bloc/badges.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1650,6 +1854,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie les règles <code>.alert</code> et ses variantes dans <code>style.css</code>.</li>
           <li><strong>JS :</strong> pour les rendre fermables : ajoute un bouton ✕ et <code>maDiv.remove()</code> au clic.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Confirmation d'action, message d'erreur, information système.</li>
+          <li>Prévenir avant une action irréversible.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un message = une alerte, avec icône + texte explicite.</li>
+          <li>Placez-les là où l'utilisateur regarde : en haut du formulaire ou de la page.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Tout en rouge : l'urgence perd son sens.</li>
+          <li>Un message vague (« Erreur ! ») sans piste de solution.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#badges">Badges</a> · <a href="#astuce">Astuce</a> · <a href="#modal">Modal</a></p>
       </div>
       <p class="doc-info">bloc/alertes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1680,6 +1903,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> seuls <code>progress</code>/<code>meter</code> fonctionnent sans CSS ; la barre <code>.bar</code> a besoin de ses règles.</li>
           <li><strong>JS :</strong> pour animer : <code>document.getElementById('dl').value = 80</code>, ou change la <code>width</code> du <code>&lt;span&gt;</code> de la barre personnalisée.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Téléchargement, upload, quota d'espace.</li>
+          <li>Avancement d'un traitement visible.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Affichez la valeur en texte à côté : « 65 % » aide plus qu'une barre seule.</li>
+          <li><code>&lt;meter&gt;</code> pour une valeur dans une plage connue, <code>&lt;progress&gt;</code> pour une tâche en cours.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Animer la barre sans valeur réelle derrière.</li>
+          <li>Oublier l'attribut <code>max</code> sur <code>&lt;progress&gt;</code>.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#etapes">Etapes</a> · <a href="#curseur">Curseur</a></p>
       </div>
       <p class="doc-info">bloc/progression.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1716,6 +1958,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun : c'est une balise native, l'ouverture/fermeture marche toute seule.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>FAQ, informations secondaires, contenus dépliables.</li>
+          <li>Rallonger une page sans l'alourdir visuellement.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un <code>&lt;summary&gt;</code> qui résume vraiment le contenu.</li>
+          <li><code>open</code> par défaut sur la question la plus fréquente.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Cacher du contenu essentiel dans un détail fermé : à l'impression ou sans JS, il disparaît.</li>
+          <li>Imbriquer des <code>&lt;details&gt;</code> dans des <code>&lt;details&gt;</code> : personne ne s'y retrouve.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#faq">Faq</a> · <a href="#tabs">Tabs</a></p>
+      </div>
       <p class="doc-info">bloc/details.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1743,6 +2004,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie le style <code>pre</code> de la démo (fond sombre, scroll horizontal).</li>
           <li><strong>JS :</strong> aucun ; pour la coloration syntaxique, une bibliothèque comme Prism.js le fait en une ligne.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Tutoriels, documentation, partage d'extraits.</li>
+          <li>Montrer du HTML/CSS/JS dans une page.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Échappez les chevrons : <code>&amp;lt;</code> pour <code>&lt;</code>, sinon le navigateur interprète le code.</li>
+          <li><code>white-space: pre</code> + <code>overflow-x: auto</code> conservent l'indentation sans casser la page.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Coller du code copié depuis un traitement de texte (guillemets typographiques cassés).</li>
+          <li>Oublier d'échapper : la page affiche le rendu au lieu du code.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#g-structure">Guide structure</a> · <a href="#tooltip">Tooltip</a></p>
       </div>
       <p class="doc-info">bloc/code.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1773,6 +2053,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.breadcrumb</code> pour espacer les séparateurs.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Sites à arborescence profonde : boutique, documentation, blog à catégories.</li>
+          <li>Toujours savoir d'où l'on vient.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Chemin complet, page courante en dernier <strong>sans lien</strong>.</li>
+          <li>Ajoutez <code>aria-label="Fil d'Ariane"</code> sur le nav.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Utiliser le fil d'Ariane comme menu principal.</li>
+          <li>Recopier l'URL entière au lieu du nom des pages.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#navigation">Navigation</a> · <a href="#sommaire">Sommaire</a></p>
       </div>
       <p class="doc-info">bloc/fil-dariane.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1805,6 +2104,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie les règles <code>.pagination</code> de la démo.</li>
           <li><strong>JS :</strong> les liens pointent vers <code>?page=2</code> (côté serveur) ; pour paginer une liste locale en JS, cache/affiche les éléments au clic.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Listes longues : résultats de recherche, catalogue, blog.</li>
+          <li>Répartir du contenu qui dépasserait plusieurs écrans.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Mettez en évidence la page active.</li>
+          <li><code>aria-label="Page précédente/suivante"</code> sur les chevrons.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Afficher 100 liens de pages d'un coup : utilisez des points de suspension.</li>
+          <li>Paginer moins de 10 éléments : inutile.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#tableaux">Tableaux</a> · <a href="#recherche">Recherche</a></p>
       </div>
       <p class="doc-info">bloc/pagination.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1860,6 +2178,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> pour réagir : <code>maCase.addEventListener('change', …)</code> et lis <code>maCase.checked</code>.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Réglages appliqués immédiatement : notifications, mode sombre.</li>
+          <li>Tout état binaire on/off.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Libellez clairement ce que l'interrupteur contrôle.</li>
+          <li>Appliquez le changement tout de suite : pas besoin de bouton « Enregistrer ».</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>L'utiliser pour un choix à valider plus tard : préférez une case à cocher + bouton.</li>
+          <li>Cacher la case sans garder un focus visible au clavier.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#radios">Radios</a> · <a href="#formulaires">Formulaire</a></p>
+      </div>
       <p class="doc-info">bloc/interrupteur.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1887,6 +2224,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.tooltip</code> et <code>.tooltip .tip</code> — l'affichage se fait au survol, en pur CSS.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Définir un terme de jargon, expliquer une icône.</li>
+          <li>Une précision courte sans alourdir la phrase.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Quelques mots suffisent : une infobulle n'est pas un paragraphe.</li>
+          <li>Doublez d'un attribut <code>title</code> ou d'un texte visible pour les mobiles (pas de survol au doigt).</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Cacher une information essentielle dans l'infobulle : invisible sur tactile.</li>
+          <li>Une infobulle qui demanderait un clic pour s'ouvrir.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#astuce">Astuce</a> · <a href="#g-accessibilite">Guide accessibilité</a></p>
       </div>
       <p class="doc-info">bloc/infobulle.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1939,6 +2295,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> <strong>obligatoire</strong> : colle le script fourni dans le code avant <code>&lt;/body&gt;</code> (ou dans <code>script.js</code>).</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Fiches produit, profils, panneaux de réglages.</li>
+          <li>Plusieurs contenus de même niveau dans un espace réduit.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>2 à 5 onglets maximum, libellés courts.</li>
+          <li>Un onglet actif clairement visible (soulignement, gras).</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Placer le contenu essentiel dans un onglet secondaire.</li>
+          <li>Oublier le JavaScript : sans lui, tous les panneaux s'affichent empilés.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#details">Details</a> · <a href="#navigation">Navigation</a></p>
+      </div>
       <p class="doc-info">bloc/onglets.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1986,6 +2361,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Page d'accueil, landing page, page tarif.</li>
+          <li>Preuve sociale pour un produit ou un service.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Nom, rôle et photo rendent un témoignage crédible.</li>
+          <li>Des étoiles seulement si elles correspondent à de vrais avis.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Inventer des témoignages : les visiteurs le sentent.</li>
+          <li>Cinq étoiles parfaites partout : peu crédible.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#citations">Citations</a> · <a href="#stats">Stats</a> · <a href="#profil">Profil</a></p>
+      </div>
       <p class="doc-info">bloc/temoignages.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2016,6 +2410,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.page-hero</code> dans <code>style.css</code> et adapte le dégradé à tes couleurs.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Page d'accueil, landing page, lancement de produit.</li>
+          <li>Annoncer en une phrase ce que fait le site.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un <code>&lt;h1&gt;</code> clair + une proposition de valeur + <strong>un seul</strong> appel à l'action principal.</li>
+          <li>Vérifiez le contraste du texte sur le fond coloré.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Trois boutons concurrents : le visiteur ne choisit plus rien.</li>
+          <li>Du texte blanc sur une image ou un dégradé trop clair.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#boutons">Boutons</a> · <a href="#stats">Stats</a> · <a href="#navigation">Navigation</a></p>
       </div>
       <p class="doc-info">bloc/section-hero.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2050,6 +2463,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.stats-grid</code> et <code>.stat</code> dans <code>style.css</code>.</li>
           <li><strong>JS :</strong> bonus : anime les chiffres avec <code>setInterval</code> et <code>textContent</code>.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Preuve sociale sur une page d'accueil.</li>
+          <li>Chiffres clés d'un projet, d'une association, d'un produit.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>3 à 4 chiffres maximum : au-delà, plus rien ne ressort.</li>
+          <li>Mettez l'unité et le contexte dans le label (« clients depuis 2020 »).</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des chiffres sans contexte : « 12 000 » ne dit rien seul.</li>
+          <li>Une grille de 10 statistiques qui noie l'information.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#hero">Hero</a> · <a href="#tarifs">Tarifs</a> · <a href="#tableaux">Tableaux</a></p>
       </div>
       <p class="doc-info">bloc/statistiques.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2091,6 +2523,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Pages d'aide, support, avant-vente.</li>
+          <li>Répondre une fois pour toutes aux questions récurrentes.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Formulez les questions comme le ferait un utilisateur (« Comment… ? », « Puis-je… ? »).</li>
+          <li>Regroupez par thème s'il y a plus de 8 questions.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des réponses évasives (« contactez-nous ») qui n'apportent rien.</li>
+          <li>Doubler l'information déjà présente ailleurs : tenez une seule version à jour.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#details">Details</a> · <a href="#astuce">Astuce</a></p>
+      </div>
       <p class="doc-info">bloc/faq.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2127,6 +2578,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Listes de participants, commentaires, auteurs.</li>
+          <li>Montrer un groupe de manière compacte.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Pas de photo ? Des initiales sur fond coloré fonctionnent très bien.</li>
+          <li>La superposition avec bordure blanche évite l'effet « taches collées ».</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des images de tailles différentes sans <code>object-fit: cover</code> : visages déformés.</li>
+          <li>Oublier l'<code>alt</code> sur les avatars en image.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#profil">Profil</a> · <a href="#temoignages">Temoignages</a></p>
+      </div>
       <p class="doc-info">bloc/avatars.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2154,6 +2624,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Présent sur toutes les pages d'un site.</li>
+          <li>Liens légaux, contact, réseaux sociaux.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Mentions légales, contact, lien vers le haut de page : le trio de base.</li>
+          <li>Mettez l'année du copyright à jour automatiquement ou pensez-y chaque janvier.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Un footer plus long que la page elle-même.</li>
+          <li>Des liens morts que personne ne vérifie.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#navigation">Navigation</a> · <a href="#breadcrumb">Breadcrumb</a></p>
+      </div>
       <p class="doc-info">bloc/pied-de-page.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2179,6 +2668,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.searchbar</code> pour aligner champ et bouton.</li>
           <li><strong>JS :</strong> pour filtrer une liste côté navigateur : <code>input.addEventListener('input', …)</code> (c'est ce que fait la recherche de cette page) ; sinon <code>action="/recherche"</code> + <code>name="q"</code> côté serveur.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>En-tête de site, catalogue, documentation.</li>
+          <li>Toute collection qui dépasse quelques dizaines d'éléments.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un <code>placeholder</code> explicite (« Rechercher un tuto… »).</li>
+          <li><code>type="search"</code> donne la croix d'effacement native.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Un champ sans <code>aria-label</code> ni label : invisible au lecteur d'écran.</li>
+          <li>Aucun message quand il n'y a aucun résultat.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#pagination">Pagination</a> · <a href="#navigation">Navigation</a> · <a href="#g-js">Guide JavaScript</a></p>
       </div>
       <p class="doc-info">bloc/barre-de-recherche.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2207,6 +2715,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.steps</code> et ses états <code>done</code> / <code>current</code>.</li>
           <li><strong>JS :</strong> pour faire avancer le stepper : change les classes des <code>&lt;li&gt;</code> en JS.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Tunnel d'achat, inscription en plusieurs temps, installation.</li>
+          <li>Montrer où l'on en est dans un parcours.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Trois états distincts : terminé (✓), en cours, à venir.</li>
+          <li>3 à 5 étapes maximum ; sinon regroupez.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Huit étapes affichées d'un coup : décourageant.</li>
+          <li>Ne pas distinguer l'étape en cours de celles à venir.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#progression">Progression</a> · <a href="#badges">Badges</a></p>
       </div>
       <p class="doc-info">bloc/etapes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2246,6 +2773,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> <strong>obligatoire</strong> : <code>showModal()</code> à l'ouverture et <code>close()</code> pour fermer — script fourni dans le code.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Confirmer une action destructrice (suppression).</li>
+          <li>Formulaire court ou détail sans quitter la page.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Un seul objectif par modale.</li>
+          <li>La balise native <code>&lt;dialog&gt;</code> gère Échap et le focus pour vous.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Ouvrir une modale depuis une modale.</li>
+          <li>Y cacher une information indispensable au reste de la page.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#alertes">Alertes</a> · <a href="#formulaires">Formulaire</a> · <a href="#g-js">Guide JavaScript</a></p>
+      </div>
       <p class="doc-info">bloc/modale.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2278,6 +2824,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.todos</code> — la règle <code>:checked + span</code> fait le barré.</li>
           <li><strong>JS :</strong> pour mémoriser les cases : <code>localStorage</code> au <code>change</code> (bonus avancé).</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Checklists personnelles, suivi de projet léger.</li>
+          <li>Listes de vérification avant publication.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Commencez chaque tâche par un verbe à l'infinitif.</li>
+          <li>Barrez plutôt que supprimer : on garde la trace de ce qui est fait.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Faire disparaître la tâche cochée : frustrant.</li>
+          <li>Rien n'est sauvegardé : au rechargement, tout disparaît (voir <code>localStorage</code>).</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#listes">Listes</a> · <a href="#switch">Switch</a> · <a href="#g-js">Guide JavaScript</a></p>
       </div>
       <p class="doc-info">bloc/liste-de-taches.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2313,6 +2878,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> le bouton « Suivre » : <code>addEventListener('click')</code> pour basculer son texte.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Page équipe, commentaires, espace membre.</li>
+          <li>Identifier un utilisateur avec une action possible.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Photo (ou initiales) + nom + rôle : le trio minimal.</li>
+          <li>Une seule action claire (« Suivre », « Voir le profil »).</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Afficher des informations personnelles inutiles (e-mail public).</li>
+          <li>Une photo sans <code>alt</code>.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#avatars">Avatars</a> · <a href="#cartes">Cartes</a></p>
+      </div>
       <p class="doc-info">bloc/profil.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2336,6 +2920,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.tip-box</code> (fond crème, bordure dorée) dans <code>style.css</code>.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Conseil, remarque, note de côté dans un article.</li>
+          <li>Avertissement doux qui ne mérite pas une alerte rouge.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Commencez par un mot-clé en gras : « Astuce : », « Attention : ».</li>
+          <li>1 à 2 encadrés par page maximum, sinon plus rien ne ressort.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des encadrés plus nombreux que les paragraphes.</li>
+          <li>Y mettre une information critique : un encadré se lit en diagonale.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#alertes">Alertes</a> · <a href="#faq">Faq</a></p>
       </div>
       <p class="doc-info">bloc/encadre-astuce.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2369,6 +2972,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Glossaire, jargon technique, documentation d'API.</li>
+          <li>Paire terme / explication répétée.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li><code>&lt;dt&gt;</code> = le terme, <code>&lt;dd&gt;</code> = sa définition ; plusieurs <code>&lt;dd&gt;</code> possibles par terme.</li>
+          <li>Mettez le terme en gras pour un balayage rapide.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Utiliser <code>&lt;dl&gt;</code> pour du texte qui n'est pas un couple terme/définition.</li>
+          <li>Oublier le <code>&lt;dd&gt;</code> : la structure n'a plus de sens.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#listes">Listes</a> · <a href="#texte">Texte</a></p>
+      </div>
       <p class="doc-info">bloc/liste-de-definitions.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2398,6 +3020,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> <code>max-width: 100%</code> évite que la vidéo dépasse sur mobile.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Démonstrations produit, tutoriels, extraits d'événement.</li>
+          <li>Contenu qui se raconte mieux en mouvement.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Pas de lecture automatique avec le son.</li>
+          <li><code>loading="lazy"</code> sur l'iframe et un <code>title</code> descriptif.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>La vidéo qui démarre seule en pleine page : le visiteur quitte.</li>
+          <li>Aucune transcription ni texte alternatif pour le contenu.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#images">Images</a> · <a href="#g-accessibilite">Guide accessibilité</a></p>
       </div>
       <p class="doc-info">bloc/video.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2436,6 +3077,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun ; ajoute <code>html { scroll-behavior: smooth }</code> en CSS pour un défilement doux.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Articles longs, guides, documentation structurée.</li>
+          <li>Permettre d'aller directement à la bonne section.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Des ancres <code>#id</code> qui pointent vers des <code>id</code> réellement présents.</li>
+          <li>8 entrées maximum : au-delà, regroupez.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des liens vers des <code>id</code> inexistants (le clic ne fait rien).</li>
+          <li>Un sommaire plus long que l'article.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#texte">Texte</a> · <a href="#breadcrumb">Breadcrumb</a></p>
+      </div>
       <p class="doc-info">bloc/sommaire.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2468,6 +3128,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.byline</code> et <code>.avatar-sm</code> dans <code>style.css</code>.</li>
           <li><strong>JS :</strong> aucun nécessaire.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Blog, articles, actualités.</li>
+          <li>Donner crédit et date à un contenu.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Mettez la date ISO dans <code>datetime="2025-01-01"</code> et le texte lisible dans la balise.</li>
+          <li>Nom + rôle suffisent ; la photo est un plus.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Une date ambiguë (« 01/02/03 ») : jour ou mois ?</li>
+          <li>Aucune date : impossible de savoir si l'article est à jour.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#sommaire">Sommaire</a> · <a href="#temoignages">Temoignages</a></p>
       </div>
       <p class="doc-info">bloc/signature-auteur.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2511,6 +3190,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> aucun ; ajoute <code>focus-within</code> (déjà dans la démo) pour l'ouverture au clavier.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Catégories nombreuses dans une barre de navigation.</li>
+          <li>Menus secondaires sans encombrer l'en-tête.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>3 à 7 entrées dans le menu.</li>
+          <li><code>focus-within</code> (présent dans la démo) permet l'ouverture au clavier.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>L'ouverture au seul survol : sur mobile, il n'y a pas de survol.</li>
+          <li>Un sous-menu plus large que l'écran.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#navigation">Navigation</a> · <a href="#tabs">Tabs</a> · <a href="#g-accessibilite">Guide accessibilité</a></p>
+      </div>
       <p class="doc-info">bloc/menu-deroulant.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2544,6 +3242,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> optionnel : <code>window.scrollTo({ top: 0, behavior: 'smooth' })</code> au clic.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Pages longues : guides, tutoriels, catalogues.</li>
+          <li>Éviter le scroll manuel interminable sur mobile.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Faites-le apparaître après un écran de défilement (un peu de JS).</li>
+          <li>Position fixe, coin bas-droit, taille discrète.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Un bouton qui chevauche le contenu sur petit écran.</li>
+          <li>Le mettre sur une page qui tient en un écran.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#pagination">Pagination</a> · <a href="#g-js">Guide JavaScript</a></p>
+      </div>
       <p class="doc-info">bloc/retour-en-haut.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2572,6 +3289,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> ajuste <code>width</code>/<code>max-width</code> à ta mise en page.</li>
           <li><strong>JS :</strong> <strong>obligatoire</strong> pour l'affichage en direct : écoute <code>input</code> et mets à jour le texte — script fourni.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Volume, fourchette de prix, quantité, filtre.</li>
+          <li>Choix dans une plage continue.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Affichez la valeur en direct à côté du curseur.</li>
+          <li>Réglez <code>min</code>, <code>max</code> et <code>step</code> explicitement.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Une plage de 0 à 10 000 sans affichage de la valeur : inutilisable.</li>
+          <li>Un curseur sans label : on ne sait pas ce qu'on règle.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#champs-speciaux">Champs speciaux</a> · <a href="#formulaires">Formulaire</a></p>
       </div>
       <p class="doc-info">bloc/curseur.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2605,6 +3341,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> les sélecteurs natifs (calendrier, palette) suffisent ; lis la valeur avec <code>element.value</code>.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Réservation, rendez-vous, réglages de couleur ou de quantité.</li>
+          <li>Toute donnée typée : le bon <code>type</code> évite les erreurs de saisie.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Les sélecteurs natifs (calendrier, palette) sont gratuits et familiers.</li>
+          <li>Le bon <code>type</code> adapte aussi le clavier sur mobile.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Demander une date dans un champ texte libre : formats aléatoires garantis.</li>
+          <li>Styler le sélecteur natif au point de le rendre illisible.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#formulaires">Formulaire</a> · <a href="#curseur">Curseur</a></p>
+      </div>
       <p class="doc-info">bloc/champs-speciaux.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2636,6 +3391,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>JS :</strong> pour lire le choix : <code>document.querySelector('input[name="formule"]:checked').value</code>.</li>
         </ol>
       </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Choix unique : formule, mode de livraison, langue.</li>
+          <li>Quand une case à cocher ne suffit pas (plus de 2 options exclusives).</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Même attribut <code>name</code> pour tout le groupe.</li>
+          <li>Pré-cochez l'option la plus courante avec <code>checked</code>.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Des <code>name</code> différents : toutes les options deviennent sélectionnables en même temps.</li>
+          <li>Une option sans label : impossible de cliquer dessus autrement qu'à la millimètre.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#switch">Switch</a> · <a href="#champs-speciaux">Champs speciaux</a></p>
+      </div>
       <p class="doc-info">bloc/boutons-radio.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2663,6 +3437,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> le bouton natif se style mal : entoure-le d'un label stylé si besoin.</li>
           <li><strong>JS :</strong> pour prévisualiser : <code>element.files[0]</code> + <code>URL.createObjectURL()</code> ; le stockage, lui, se fait côté serveur.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Photo de profil, pièce jointe, import de fichier.</li>
+          <li>Tout envoi de fichier vers le serveur.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li><code>accept="image/png, image/jpeg"</code> filtre déjà les mauvais fichiers.</li>
+          <li>Indiquez la taille maximum acceptée à côté du champ.</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Oublier <code>enctype="multipart/form-data"</code> sur le formulaire : le fichier n'arrive jamais.</li>
+          <li>Aucun retour après la sélection : le visiteur ne sait pas si ça a marché.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#formulaires">Formulaire</a> · <a href="#g-js">Guide JavaScript</a></p>
       </div>
       <p class="doc-info">bloc/upload.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2715,6 +3508,25 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li><strong>CSS :</strong> copie <code>.pricing</code>, <code>.price</code> et <code>.featured</code> dans <code>style.css</code>.</li>
           <li><strong>JS :</strong> le bouton « Choisir » devient un lien vers l'inscription, ou un handler de clic.</li>
         </ol>
+      </div>
+      <div class="more">
+        <p class="demo-label">🧭 Quand l’utiliser</p>
+        <ul>
+          <li>Offres SaaS, services, abonnements.</li>
+          <li>Comparer des formules en un coup d'œil.</li>
+        </ul>
+        <p class="demo-label">✅ Bonnes pratiques</p>
+        <ul>
+          <li>Mettez en avant l'offre recommandée avec la classe <code>featured</code>.</li>
+          <li>Unité explicite : « 9 € / mois », « par utilisateur ».</li>
+        </ul>
+        <p class="demo-label">⚠️ Erreurs fréquentes</p>
+        <ul>
+          <li>Cinq offres côte à côte : le choix devient une équation.</li>
+          <li>Des coûts cachés découverts à l'étape du paiement.</li>
+        </ul>
+        <p class="demo-label">🧩 Articles liés</p>
+        <p class="see-also"><a href="#cartes">Cartes</a> · <a href="#stats">Stats</a> · <a href="#boutons">Boutons</a></p>
       </div>
       <p class="doc-info">bloc/tarifs.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
