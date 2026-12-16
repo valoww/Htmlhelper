@@ -8,8 +8,8 @@
 <style>
   :root {
     --ink: #111;
-    --ink-soft: #333;
-    --muted: #666;
+    --ink-soft: #2b2b2b;
+    --muted: #555;
     --link: #2b6da0;
     --link-dark: #1d507a;
     --border: #ccc;
@@ -24,8 +24,8 @@
     background: #fff;
     color: var(--ink);
     font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.7;
   }
   a { color: var(--link); text-decoration: none; }
   a:hover { color: var(--link-dark); text-decoration: underline; }
@@ -100,36 +100,41 @@
   aside.sidebar {
     width: 235px;
     flex: none;
-    font-size: .92rem;
+    font-size: .95rem;
+    line-height: 1.5;
     position: sticky;
     top: 1rem;
     max-height: calc(100vh - 2rem);
     overflow-y: auto;
   }
   aside.sidebar h3 {
-    font-size: .98rem;
-    margin: 1.1rem 0 .3rem;
-    padding-bottom: .15rem;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    margin: 1.4rem 0 .4rem;
+    padding-bottom: .2rem;
     border-bottom: 1px solid var(--border-soft);
   }
   aside.sidebar h3:first-child { margin-top: .2rem; }
   aside.sidebar ul { list-style: none; margin: 0; padding: 0; }
-  aside.sidebar li a { display: block; padding: .18rem 0 .18rem .8rem; }
+  aside.sidebar li a { display: block; padding: .28rem 0 .28rem .85rem; }
   aside.sidebar .hidden { display: none; }
-  main.content { flex: 1; min-width: 0; }
+  main.content { flex: 1; min-width: 0; max-width: 780px; }
 
   .page-title {
-    font-size: 1.9rem;
+    font-size: 2rem;
     letter-spacing: -.02em;
     margin: 0 0 .3rem;
     padding-bottom: .4rem;
     border-bottom: 2px solid var(--border);
   }
-  .page-intro { color: var(--muted); margin: .4rem 0 2rem; font-size: .95rem; }
+  .page-intro { color: var(--ink-soft); margin: .6rem 0 2.4rem; font-size: 1rem; max-width: 62ch; }
 
   /* ===== Articles façon pages wiki ===== */
   article.bloc {
-    margin: 0 0 2.6rem;
+    margin: 0 0 3.2rem;
     scroll-margin-top: 1rem;
   }
   article.bloc > header {
@@ -137,11 +142,12 @@
     align-items: baseline;
     gap: .6rem;
     border-bottom: 1px solid var(--border);
-    margin-bottom: .9rem;
+    padding-bottom: .35rem;
+    margin-bottom: .5rem;
   }
   article.bloc > header h2 {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     letter-spacing: -.01em;
     flex: 1;
   }
@@ -156,20 +162,26 @@
     border-radius: 3px;
     white-space: nowrap;
   }
+  .desc {
+    margin: 0 0 1.1rem;
+    color: var(--ink-soft);
+    font-size: .98rem;
+    max-width: 62ch;
+  }
   .demo {
     border: 1px solid var(--border-soft);
     border-radius: 3px;
-    padding: 1.1rem 1.3rem;
-    margin-bottom: .9rem;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
     background: #fff;
   }
   .demo-label {
-    font-size: .72rem;
+    font-size: .74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .07em;
     color: var(--muted);
-    margin: 0 0 .8rem;
+    margin: 0 0 .9rem;
   }
   .code-wrap { position: relative; }
   .code-wrap .lang {
@@ -197,18 +209,19 @@
     background: var(--code-bg);
     border: 1px solid var(--border-soft);
     border-radius: 3px;
-    color: var(--ink-soft);
-    padding: 2.1rem .9rem .8rem;
+    color: #1c2a36;
+    padding: 2.2rem 1.1rem .9rem;
     overflow-x: auto;
-    font-size: .82rem;
+    font-size: .87rem;
+    line-height: 1.55;
     margin: 0;
   }
   code { font-family: Consolas, "DejaVu Sans Mono", Monaco, monospace; }
   .doc-info {
-    margin-top: 1.4rem;
-    padding-top: .4rem;
+    margin-top: 1.5rem;
+    padding-top: .5rem;
     border-top: 1px dotted var(--border);
-    font-size: .78rem;
+    font-size: .8rem;
     color: var(--muted);
   }
 
@@ -460,6 +473,7 @@
 
     <article class="bloc" id="boutons">
       <header><h2>Boutons</h2><span class="cat">Composants</span></header>
+      <p class="desc">Sept variantes de boutons : couleurs d'action, contour, fantôme et petite taille.</p>
       <div class="demo">
         <p class="demo-label">Variantes et tailles</p>
         <button class="btn btn-primary">Primaire</button>
@@ -484,6 +498,7 @@
 
     <article class="bloc" id="texte">
       <header><h2>Texte &amp; titres</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Les niveaux de titres, le texte courant et les mises en forme de base.</p>
       <div class="demo">
         <h1>Titre de niveau 1</h1>
         <h2>Titre de niveau 2</h2>
@@ -514,6 +529,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="listes">
       <header><h2>Listes</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Listes à puces, numérotées, imbriquées et listes de définitions.</p>
       <div class="demo cols">
         <ul>
           <li>Premier élément</li>
@@ -564,6 +580,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="citations">
       <header><h2>Citations</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Une citation avec bordure et source, pour mettre en valeur un extrait.</p>
       <div class="demo">
         <blockquote class="demo-quote">
           Le meilleur moyen de prédire le futur, c'est de l'inventer.
@@ -581,6 +598,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="tableaux">
       <header><h2>Tableaux</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Un tableau avec en-tête grisé, bordures fines et lignes alternées.</p>
       <div class="demo">
         <div class="table-scroll">
           <table class="demo-table">
@@ -612,6 +630,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="formulaires">
       <header><h2>Formulaires</h2><span class="cat">Formulaires</span></header>
+      <p class="desc">Champs de saisie, liste déroulante, case à cocher et bouton d'envoi.</p>
       <div class="demo form-card">
         <form>
           <label for="nom">Nom</label>
@@ -658,6 +677,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="cartes">
       <header><h2>Cartes</h2><span class="cat">Mise en page</span></header>
+      <p class="desc">Des cartes avec image ou texte seul, disposées en grille automatique.</p>
       <div class="demo">
         <div class="card-grid">
           <div class="card">
@@ -692,6 +712,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="navigation">
       <header><h2>Barre de navigation</h2><span class="cat">Navigation</span></header>
+      <p class="desc">Une barre de menu sombre avec la marque à gauche et les liens à droite.</p>
       <div class="demo">
         <nav class="navbar-demo">
           <span class="brand">MonSite</span>
@@ -713,6 +734,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="images">
       <header><h2>Images &amp; figures</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Une image centrée avec sa légende, dans une balise figure.</p>
       <div class="demo">
         <figure class="demo-figure">
           <img src="https://placehold.co/400x200/dce8f2/1d507a?text=Figure" alt="Exemple de figure">
@@ -730,6 +752,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="badges">
       <header><h2>Badges &amp; étiquettes</h2><span class="cat">Composants</span></header>
+      <p class="desc">Des étiquettes courtes pour signaler un état : nouveau, actif, urgent…</p>
       <div class="demo">
         <span class="badge badge-blue">Nouveau</span>
         <span class="badge badge-green">Actif</span>
@@ -749,6 +772,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="alertes">
       <header><h2>Alertes &amp; messages</h2><span class="cat">Composants</span></header>
+      <p class="desc">Quatre messages contextuels : info, succès, avertissement et erreur.</p>
       <div class="demo">
         <div class="alert alert-info">ℹ️ <span>Info : une nouvelle version est disponible.</span></div>
         <div class="alert alert-success">✅ <span>Succès : vos modifications ont été enregistrées.</span></div>
@@ -766,6 +790,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="progression">
       <header><h2>Barres de progression</h2><span class="cat">Composants</span></header>
+      <p class="desc">Trois façons d'afficher une progression : balises natives ou barre CSS.</p>
       <div class="demo">
         <p>Téléchargement : <progress value="65" max="100"></progress> 65 %</p>
         <p>Utilisation disque : <meter value="0.7" high="0.85" optimum="0.2"></meter> 70 %</p>
@@ -787,6 +812,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="details">
       <header><h2>Accordéon (détails)</h2><span class="cat">Composants</span></header>
+      <p class="desc">Un bloc dépliable sans JavaScript, grâce aux balises details et summary.</p>
       <div class="demo">
         <details class="demo-details" open>
           <summary>Qu'est-ce que le HTML ?</summary>
@@ -813,6 +839,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="code">
       <header><h2>Bloc de code</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Afficher du code source dans la page, avec pre et code.</p>
       <div class="demo">
         <pre class="demo-code"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
@@ -832,6 +859,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="breadcrumb">
       <header><h2>Fil d'Ariane</h2><span class="cat">Navigation</span></header>
+      <p class="desc">Le chemin de navigation menant à la page courante.</p>
       <div class="demo">
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
           <a href="#breadcrumb">Accueil</a>
@@ -853,6 +881,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="pagination">
       <header><h2>Pagination</h2><span class="cat">Navigation</span></header>
+      <p class="desc">Des liens de pages numérotées, la page active en bleu.</p>
       <div class="demo">
         <ul class="pagination">
           <li><a href="#pagination" aria-label="Page précédente">‹</a></li>
@@ -876,6 +905,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="switch">
       <header><h2>Interrupteur (toggle)</h2><span class="cat">Formulaires</span></header>
+      <p class="desc">Un interrupteur on/off stylé à partir d'une simple case à cocher.</p>
       <div class="demo">
         <label class="switch">
           <input type="checkbox" checked>
@@ -901,6 +931,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="tooltip">
       <header><h2>Infobulle (tooltip)</h2><span class="cat">Composants</span></header>
+      <p class="desc">Une infobulle au survol, réalisée uniquement en CSS.</p>
       <div class="demo" style="text-align:center; padding:2.2rem 1.3rem;">
         Survolez ce <span class="tooltip">terme technique<span class="tip">Explication courte du terme</span></span> pour voir l'infobulle.
       </div>
@@ -920,6 +951,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="tabs">
       <header><h2>Onglets</h2><span class="cat">Composants</span></header>
+      <p class="desc">Trois panneaux à bascule, activés par quelques lignes de JavaScript.</p>
       <div class="demo">
         <div class="tabs" data-tabs>
           <div class="tab-list" role="tablist">
@@ -962,6 +994,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="temoignages">
       <header><h2>Témoignages</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Des avis clients avec étoiles et auteur, en grille responsive.</p>
       <div class="demo">
         <div class="testimonial-grid">
           <div class="testimonial">
@@ -1000,6 +1033,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="hero">
       <header><h2>Section héro</h2><span class="cat">Mise en page</span></header>
+      <p class="desc">Une bannière d'accroche colorée avec titre et boutons d'action.</p>
       <div class="demo">
         <section class="page-hero">
           <h3>Lancez votre projet dès aujourd'hui</h3>
@@ -1022,6 +1056,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="stats">
       <header><h2>Statistiques</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Des chiffres clés mis en avant dans une grille de cartes.</p>
       <div class="demo">
         <div class="stats-grid">
           <div class="stat"><div class="value">25</div><div class="label">Blocs disponibles</div></div>
@@ -1047,6 +1082,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="faq">
       <header><h2>FAQ</h2><span class="cat">Contenu</span></header>
+      <p class="desc">Des questions-réponses dépliables, comme sur une vraie page d'aide.</p>
       <div class="demo">
         <div class="faq-item">
           <details class="demo-details" style="border:none; padding:.4rem 0;">
@@ -1078,6 +1114,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="avatars">
       <header><h2>Avatars</h2><span class="cat">Composants</span></header>
+      <p class="desc">Une pile d'avatars avec initiales et un compteur « +7 ».</p>
       <div class="demo">
         <p class="demo-label">Pile d'avatars</p>
         <div class="avatar-row">
@@ -1105,6 +1142,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
     <article class="bloc" id="footer">
       <header><h2>Pied de page</h2><span class="cat">Mise en page</span></header>
+      <p class="desc">Un pied de page discret avec liens légaux et contact.</p>
       <div class="demo">
         <footer style="border-top:1px solid #ccc;padding-top:.8rem;text-align:center;color:#666;font-size:.9rem;">
           <p>© 2025 MonSite — <a href="#footer">Mentions légales</a> — <a href="#footer">Contact</a></p>
