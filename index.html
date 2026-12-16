@@ -3,290 +3,603 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HtmlHelper — bibliothèque de 25 blocs HTML prêts à copier : boutons, tableaux, formulaires, cartes, navigation et plus.">
 <title>HtmlHelper — Bibliothèque de blocs HTML</title>
 <style>
   :root {
-    --bg: #f6f7fb;
+    --bg: #f8fafc;
     --card: #ffffff;
-    --ink: #1e2430;
-    --muted: #6b7280;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
     --accent: #4f46e5;
+    --accent-dark: #4338ca;
     --accent-soft: #eef2ff;
-    --border: #e5e7eb;
+    --border: #e2e8f0;
     --code-bg: #0f172a;
     --code-ink: #e2e8f0;
     --radius: 12px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 12px rgba(15, 23, 42, .06);
+    --shadow-lg: 0 10px 30px rgba(15, 23, 42, .12);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--ink);
-    line-height: 1.6;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
-  .site-header {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    color: #fff;
-    padding: 3rem 1.5rem;
-    text-align: center;
-  }
-  .site-header h1 { margin: 0 0 .5rem; font-size: 2.2rem; }
-  .site-header p { margin: 0; opacity: .85; }
-  nav.sommaire {
-    max-width: 900px;
-    margin: 1.5rem auto;
-    padding: 1rem 1.5rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-  nav.sommaire h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
-  nav.sommaire ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+
+  /* ===== Navbar ===== */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem 1.5rem;
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
-  nav.sommaire a {
+  .navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+    color: var(--ink);
+    letter-spacing: -.02em;
+  }
+  .navbar .brand .logo {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .95rem;
+  }
+  .navbar nav { display: flex; gap: 1.25rem; }
+  .navbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 500;
+  }
+  .navbar nav a:hover { color: var(--accent); }
+  .navbar .gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 600;
+  }
+  .navbar .gh-link:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 700px) { .navbar nav { display: none; } }
+
+  /* ===== Hero ===== */
+  .hero {
+    background:
+      radial-gradient(600px 300px at 20% 0%, rgba(124, 58, 237, .18), transparent),
+      radial-gradient(600px 300px at 80% 10%, rgba(79, 70, 229, .15), transparent),
+      linear-gradient(180deg, #ffffff, var(--bg));
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+  }
+  .hero .eyebrow {
     display: inline-block;
-    padding: .35rem .8rem;
+    padding: .3rem .9rem;
     background: var(--accent-soft);
     color: var(--accent);
+    border: 1px solid #c7d2fe;
     border-radius: 999px;
-    text-decoration: none;
-    font-size: .9rem;
+    font-size: .82rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
   }
-  nav.sommaire a:hover { background: var(--accent); color: #fff; }
-  main { max-width: 900px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+  .hero h1 {
+    margin: 0 0 .6rem;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    letter-spacing: -.03em;
+    line-height: 1.15;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto 1.8rem;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+  .hero .search {
+    width: 100%;
+    max-width: 460px;
+    padding: .75rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: .95rem;
+    background: #fff;
+    box-shadow: var(--shadow);
+    outline: none;
+  }
+  .hero .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, .15); }
+
+  /* ===== Filtres ===== */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    padding: 0 1.5rem 1rem;
+  }
+  .filters button {
+    padding: .4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .filters button:hover { border-color: var(--accent); color: var(--accent); }
+  .filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+  .no-result {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 3rem 0;
+  }
+
+  /* ===== Articles ===== */
   article.bloc {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    margin: 2rem 0;
-    padding: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    margin: 1.75rem 0;
+    padding: 1.6rem;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 5.5rem;
   }
-  article.bloc > h2 {
-    margin: 0 0 1rem;
-    font-size: 1.3rem;
+  article.bloc:hover { box-shadow: var(--shadow-lg); }
+  article.bloc > header {
     display: flex;
     align-items: center;
-    gap: .5rem;
+    gap: .7rem;
+    margin-bottom: 1.1rem;
   }
-  article.bloc > h2 .num {
+  article.bloc > header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: -.01em;
+    flex: 1;
+  }
+  article.bloc .num {
     background: var(--accent);
     color: #fff;
-    font-size: .8rem;
-    width: 1.7rem;
-    height: 1.7rem;
-    border-radius: 50%;
+    font-size: .78rem;
+    font-weight: 700;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
   }
+  article.bloc .cat {
+    flex: none;
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
   .demo {
     border: 1px dashed var(--border);
-    border-radius: 8px;
-    padding: 1.25rem;
+    border-radius: 10px;
+    padding: 1.3rem;
     margin-bottom: 1rem;
-    background: #fafafa;
+    background: #fdfdfe;
+  }
+  .demo-label {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 0 0 .8rem;
   }
   .code-wrap { position: relative; }
+  .code-wrap .lang {
+    position: absolute;
+    top: .65rem;
+    left: 1rem;
+    font-size: .7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #94a3b8;
+  }
   .copy-btn {
     position: absolute;
-    top: .5rem;
+    top: .45rem;
     right: .5rem;
     background: #334155;
     color: #fff;
     border: none;
     border-radius: 6px;
     padding: .3rem .7rem;
-    font-size: .8rem;
+    font-size: .78rem;
+    font-weight: 500;
     cursor: pointer;
-    opacity: .8;
+    opacity: .85;
   }
   .copy-btn:hover { opacity: 1; }
   pre {
     background: var(--code-bg);
     color: var(--code-ink);
-    padding: 1rem;
-    padding-top: 2.4rem;
-    border-radius: 8px;
+    padding: 2.3rem 1rem 1rem;
+    border-radius: 10px;
     overflow-x: auto;
-    font-size: .85rem;
+    font-size: .84rem;
     margin: 0;
   }
-  code { font-family: Consolas, Monaco, monospace; }
+  code { font-family: "JetBrains Mono", Consolas, Monaco, monospace; }
+
   .site-footer {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 2.5rem 1.5rem;
+  }
+  .site-footer .inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .site-footer h3 { color: #fff; font-size: 1rem; margin: 0 0 .5rem; }
+  .site-footer a { color: #cbd5e1; text-decoration: none; }
+  .site-footer a:hover { color: #fff; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+  .site-footer .legal {
+    max-width: 920px;
+    margin: 1.5rem auto 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid #1e293b;
+    font-size: .82rem;
     text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    padding: 2rem 1rem;
-    border-top: 1px solid var(--border);
   }
 
-  /* ===== Démos : boutons ===== */
-  .btn { display: inline-block; padding: .6rem 1.2rem; border-radius: 8px; border: none; cursor: pointer; font-size: 1rem; margin: .25rem; }
+  /* ==========================================================
+     Styles des démos
+     ========================================================== */
+
+  /* Boutons */
+  .btn { display: inline-block; padding: .6rem 1.3rem; border-radius: 10px; border: none; cursor: pointer; font: inherit; font-size: .95rem; font-weight: 600; margin: .25rem; }
   .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
   .btn-success { background: #16a34a; color: #fff; }
   .btn-danger { background: #dc2626; color: #fff; }
-  .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); }
+  .btn-sm { padding: .35rem .8rem; font-size: .82rem; }
 
-  /* ===== Démos : texte ===== */
-  .demo h1, .demo h2, .demo h3 { margin: .3rem 0; }
+  /* Texte */
+  .demo h1, .demo h2, .demo h3 { margin: .3rem 0; letter-spacing: -.02em; }
   .lead { font-size: 1.15rem; color: var(--muted); }
-  mark { background: #fef08a; }
-  small, .small-demo { color: var(--muted); }
+  mark { background: #fef08a; border-radius: 3px; padding: 0 .15em; }
+  kbd { background: #f1f5f9; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: .05em .4em; font-size: .85em; }
 
-  /* ===== Démos : listes ===== */
-  .cols { display: flex; gap: 2rem; flex-wrap: wrap; }
+  /* Listes */
+  .cols { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .cols > * { margin: 0; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li::before { content: "✅ "; }
 
-  /* ===== Démos : citation ===== */
+  /* Citation */
   blockquote.demo-quote {
     margin: 0;
-    padding: .75rem 1.25rem;
+    padding: 1rem 1.4rem;
     border-left: 4px solid var(--accent);
     background: var(--accent-soft);
+    border-radius: 0 10px 10px 0;
     font-style: italic;
+    color: var(--ink-soft);
   }
+  blockquote.demo-quote footer { font-style: normal; font-weight: 600; margin-top: .5rem; color: var(--ink); }
 
-  /* ===== Démos : tableau ===== */
-  table.demo-table { border-collapse: collapse; width: 100%; }
-  table.demo-table th, table.demo-table td { border: 1px solid var(--border); padding: .5rem .75rem; text-align: left; }
-  table.demo-table thead { background: var(--accent-soft); }
-  table.demo-table tbody tr:nth-child(even) { background: #f9fafb; }
+  /* Tableau */
+  .table-scroll { overflow-x: auto; }
+  table.demo-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  table.demo-table th, table.demo-table td { border-bottom: 1px solid var(--border); padding: .6rem .8rem; text-align: left; }
+  table.demo-table thead th { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+  table.demo-table tbody tr:hover { background: #f8fafc; }
 
-  /* ===== Démos : formulaire ===== */
-  .demo label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+  /* Formulaire */
+  .form-card { max-width: 380px; }
+  .demo label { display: block; margin: .7rem 0 .25rem; font-weight: 600; font-size: .9rem; }
   .demo input[type="text"], .demo input[type="email"], .demo select, .demo textarea {
     width: 100%;
-    max-width: 340px;
-    padding: .5rem .75rem;
+    padding: .55rem .8rem;
     border: 1px solid var(--border);
     border-radius: 8px;
     font: inherit;
+    background: #fff;
   }
+  .demo input:focus, .demo select:focus, .demo textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
 
-  /* ===== Démos : cartes ===== */
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  /* Cartes */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
   .card {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
     background: #fff;
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .card img { width: 100%; height: 120px; object-fit: cover; display: block; background: #c7d2fe; }
-  .card-body { padding: .9rem 1rem; }
-  .card-body h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
-  .card-body p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .card img { width: 100%; height: 130px; object-fit: cover; display: block; background: #c7d2fe; }
+  .card-body { padding: 1rem 1.1rem; }
+  .card-body h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
+  .card-body p { margin: 0 0 .7rem; color: var(--muted); font-size: .9rem; }
+  .card-body .link { color: var(--accent); font-weight: 600; font-size: .88rem; text-decoration: none; }
+  .card-body .link:hover { text-decoration: underline; }
 
-  /* ===== Démos : navigation ===== */
-  .navbar { display: flex; align-items: center; gap: 1rem; background: #111827; padding: .75rem 1rem; border-radius: 8px; }
-  .navbar .brand { color: #fff; font-weight: 700; }
-  .navbar a { color: #cbd5e1; text-decoration: none; }
-  .navbar a:hover { color: #fff; }
+  /* Navigation */
+  .navbar-demo { display: flex; align-items: center; gap: 1.2rem; background: #0f172a; padding: .8rem 1.2rem; border-radius: 10px; }
+  .navbar-demo .brand { color: #fff; font-weight: 700; margin-right: auto; }
+  .navbar-demo a { color: #cbd5e1; text-decoration: none; font-size: .92rem; }
+  .navbar-demo a:hover, .navbar-demo a.active { color: #fff; }
 
-  /* ===== Démos : badges ===== */
-  .badge { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600; margin: .15rem; }
+  /* Images */
+  figure.demo-figure { margin: 0; text-align: center; }
+  figure.demo-figure img { max-width: 100%; border-radius: 10px; }
+  figure.demo-figure figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: .22rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 600; margin: .15rem; }
   .badge-blue { background: #dbeafe; color: #1d4ed8; }
   .badge-green { background: #dcfce7; color: #15803d; }
   .badge-red { background: #fee2e2; color: #b91c1c; }
-  .badge-gray { background: #e5e7eb; color: #374151; }
+  .badge-amber { background: #fef3c7; color: #b45309; }
+  .badge-gray { background: #e2e8f0; color: #334155; }
 
-  /* ===== Démos : alertes ===== */
-  .alert { padding: .8rem 1rem; border-radius: 8px; margin: .4rem 0; border: 1px solid transparent; }
+  /* Alertes */
+  .alert { display: flex; gap: .6rem; padding: .85rem 1.1rem; border-radius: 10px; margin: .5rem 0; border: 1px solid transparent; font-size: .93rem; }
   .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
   .alert-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
   .alert-error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .alert-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
 
-  /* ===== Démos : progression ===== */
-  progress { width: 100%; max-width: 340px; height: 14px; }
-  meter { width: 100%; max-width: 340px; height: 14px; }
+  /* Progression */
+  progress, meter { width: 100%; max-width: 360px; height: 14px; }
+  .bar { background: #e2e8f0; border-radius: 999px; height: 10px; max-width: 360px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #7c3aed); border-radius: 999px; }
 
-  /* ===== Démos : détails ===== */
+  /* Accordéon */
   details.demo-details {
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: .6rem 1rem;
-    margin: .4rem 0;
+    border-radius: 10px;
+    padding: .7rem 1.1rem;
+    margin: .5rem 0;
     background: #fff;
   }
+  details.demo-details[open] { border-color: #c7d2fe; }
   details.demo-details summary { cursor: pointer; font-weight: 600; }
 
+  /* Code */
+  .demo pre.demo-code {
+    background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px;
+    text-align: left; font-size: .84rem; margin: 0;
+  }
+
+  /* Fil d'Ariane */
+  .breadcrumb { font-size: .9rem; color: var(--muted); }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb .sep { margin: 0 .5rem; color: #cbd5e1; }
+
+  /* Pagination */
+  .pagination { display: flex; gap: .3rem; list-style: none; padding: 0; margin: 0; }
+  .pagination a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.2rem; height: 2.2rem; padding: 0 .5rem;
+    border: 1px solid var(--border); border-radius: 8px;
+    color: var(--ink-soft); text-decoration: none; font-size: .9rem; font-weight: 500;
+  }
+  .pagination a:hover { border-color: var(--accent); color: var(--accent); }
+  .pagination .active a { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Interrupteur */
+  .switch { position: relative; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; font-size: .95rem; }
+  .switch input { position: absolute; opacity: 0; }
+  .switch .track {
+    width: 44px; height: 24px; background: #cbd5e1; border-radius: 999px;
+    position: relative; transition: background .2s; flex: none;
+  }
+  .switch .track::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; background: #fff; border-radius: 50%;
+    transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track::after { transform: translateX(20px); }
+
+  /* Infobulle */
+  .tooltip { position: relative; display: inline-block; border-bottom: 1px dotted var(--muted); cursor: help; }
+  .tooltip .tip {
+    position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; font-size: .78rem; font-weight: 500;
+    padding: .35rem .7rem; border-radius: 7px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  .tooltip:hover .tip { opacity: 1; }
+
+  /* Onglets */
+  .tabs { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+  .tabs .tab-list { display: flex; background: #f1f5f9; border-bottom: 1px solid var(--border); }
+  .tabs .tab-list button {
+    flex: 1; padding: .6rem 1rem; border: none; background: none; cursor: pointer;
+    font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted);
+  }
+  .tabs .tab-list button.active { color: var(--accent); background: #fff; box-shadow: inset 0 -2px 0 var(--accent); }
+  .tabs .panel { display: none; padding: 1rem 1.2rem; font-size: .93rem; }
+  .tabs .panel.active { display: block; }
+
+  /* Témoignages */
+  .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .testimonial {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem;
+  }
+  .testimonial .stars { color: #f59e0b; letter-spacing: 2px; }
+  .testimonial p { font-size: .92rem; color: var(--ink-soft); margin: .6rem 0 1rem; }
+  .testimonial .author { display: flex; align-items: center; gap: .7rem; }
+  .testimonial .author .avatar {
+    width: 2.4rem; height: 2.4rem; border-radius: 50%; flex: none;
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    color: #fff; font-weight: 700; font-size: .85rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .testimonial .author .name { font-weight: 600; font-size: .9rem; }
+  .testimonial .author .role { font-size: .78rem; color: var(--muted); }
+
+  /* Héro de page */
+  .page-hero {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+  }
+  .page-hero h3 { margin: 0 0 .5rem; font-size: 1.6rem; letter-spacing: -.02em; }
+  .page-hero p { margin: 0 auto 1.3rem; max-width: 420px; opacity: .85; font-size: .98rem; }
+  .page-hero .btn-white { background: #fff; color: var(--accent); }
+  .page-hero .btn-border { background: transparent; border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+
+  /* Statistiques */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; text-align: center; }
+  .stat {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem .8rem;
+  }
+  .stat .value { font-size: 1.7rem; font-weight: 800; color: var(--accent); letter-spacing: -.03em; }
+  .stat .label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); padding: .3rem 0; }
+  .faq-item:last-child { border-bottom: none; }
+
+  /* Avatars */
+  .avatar-row { display: flex; align-items: center; }
+  .avatar-row .avatar {
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: .9rem;
+    border: 3px solid #fff; margin-left: -.7rem;
+  }
+  .avatar-row .avatar:first-child { margin-left: 0; }
+  .avatar-more { background: #e2e8f0 !important; color: var(--ink-soft) !important; font-size: .8rem !important; }
+  .a1 { background: #4f46e5; } .a2 { background: #0891b2; } .a3 { background: #16a34a; } .a4 { background: #d97706; }
+
   @media (max-width: 600px) {
-    .site-header h1 { font-size: 1.6rem; }
     main { padding: .5rem 1rem 3rem; }
-    article.bloc { padding: 1rem; }
+    article.bloc { padding: 1.1rem; }
+    .hero { padding: 3rem 1rem 2rem; }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <h1>🧩 HtmlHelper</h1>
-  <p>Une bibliothèque de blocs HTML prêts à copier : boutons, textes, tableaux, formulaires et plus.</p>
+<header class="navbar">
+  <a class="brand" href="#"><span class="logo">🧩</span> HtmlHelper</a>
+  <nav>
+    <a href="#boutons">Blocs</a>
+    <a href="#formulaires">Formulaires</a>
+    <a href="#navigation">Navigation</a>
+    <a href="#footer">À propos</a>
+  </nav>
+  <a class="gh-link" href="https://github.com/valoww/Htmlhelper" target="_blank" rel="noopener">★ GitHub</a>
 </header>
 
-<nav class="sommaire">
-  <h2>Sommaire</h2>
-  <ul>
-    <li><a href="#boutons">Boutons</a></li>
-    <li><a href="#texte">Texte &amp; titres</a></li>
-    <li><a href="#listes">Listes</a></li>
-    <li><a href="#citations">Citations</a></li>
-    <li><a href="#tableaux">Tableaux</a></li>
-    <li><a href="#formulaires">Formulaires</a></li>
-    <li><a href="#cartes">Cartes</a></li>
-    <li><a href="#navigation">Navigation</a></li>
-    <li><a href="#images">Images</a></li>
-    <li><a href="#badges">Badges</a></li>
-    <li><a href="#alertes">Alertes</a></li>
-    <li><a href="#progression">Progression</a></li>
-    <li><a href="#details">Accordéon</a></li>
-    <li><a href="#code">Code</a></li>
-    <li><a href="#footer">Pied de page</a></li>
-  </ul>
-</nav>
+<section class="hero">
+  <span class="eyebrow">25 blocs prêts à copier</span>
+  <h1>La bibliothèque de blocs <span>HTML</span></h1>
+  <p>Des composants HTML présentés en articles : démo visuelle, code source et copie en un clic. Zéro dépendance.</p>
+  <input class="search" type="search" id="search" placeholder="🔎 Rechercher un bloc (ex. « bouton », « tableau »…)" aria-label="Rechercher un bloc">
+</section>
+
+<div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie">
+  <button class="active" data-cat="all">Tous</button>
+  <button data-cat="mise-en-page">Mise en page</button>
+  <button data-cat="contenu">Contenu</button>
+  <button data-cat="formulaires">Formulaires</button>
+  <button data-cat="navigation">Navigation</button>
+  <button data-cat="composants">Composants</button>
+</div>
 
 <main>
 
-  <article class="bloc" id="boutons">
-    <h2><span class="num">1</span> Boutons</h2>
+  <p class="no-result" id="no-result">Aucun bloc ne correspond à votre recherche.</p>
+
+  <article class="bloc" id="boutons" data-cat="composants">
+    <header><span class="num">1</span><h2>Boutons</h2><span class="cat">Composants</span></header>
     <div class="demo">
+      <p class="demo-label">Variantes et tailles</p>
       <button class="btn btn-primary">Primaire</button>
       <button class="btn btn-success">Succès</button>
       <button class="btn btn-danger">Danger</button>
       <button class="btn btn-outline">Contour</button>
+      <button class="btn btn-ghost">Fantôme</button>
+      <button class="btn btn-primary btn-sm">Petit</button>
       <a class="btn btn-primary" href="#boutons">Lien-bouton</a>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;button class="btn btn-primary"&gt;Primaire&lt;/button&gt;
 &lt;button class="btn btn-success"&gt;Succès&lt;/button&gt;
 &lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
 &lt;button class="btn btn-outline"&gt;Contour&lt;/button&gt;
+&lt;button class="btn btn-ghost"&gt;Fantôme&lt;/button&gt;
+&lt;button class="btn btn-primary btn-sm"&gt;Petit&lt;/button&gt;
 &lt;a class="btn btn-primary" href="https://exemple.com"&gt;Lien-bouton&lt;/a&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="texte">
-    <h2><span class="num">2</span> Texte &amp; titres</h2>
+  <article class="bloc" id="texte" data-cat="contenu">
+    <header><span class="num">2</span><h2>Texte &amp; titres</h2><span class="cat">Contenu</span></header>
     <div class="demo">
       <h1>Titre de niveau 1</h1>
       <h2>Titre de niveau 2</h2>
       <h3>Titre de niveau 3</h3>
       <p class="lead">Paragraphe d'introduction un peu plus grand.</p>
-      <p>Un paragraphe avec du <strong>gras</strong>, de l'<em>italique</em>, un <mark>surlignage</mark>, du <code>code inline</code> et un <a href="#texte">lien</a>.</p>
+      <p>Du <strong>gras</strong>, de l'<em>italique</em>, un <mark>surlignage</mark>, du <code>code inline</code>, un raccourci <kbd>Ctrl</kbd> + <kbd>C</kbd> et un <a href="#texte">lien</a>.</p>
       <p><small>Texte secondaire en petit.</small></p>
       <hr>
       <p>Un texte après une séparation horizontale.</p>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;h1&gt;Titre de niveau 1&lt;/h1&gt;
 &lt;h2&gt;Titre de niveau 2&lt;/h2&gt;
 &lt;h3&gt;Titre de niveau 3&lt;/h3&gt;
@@ -294,7 +607,8 @@
 &lt;p class="lead"&gt;Paragraphe d'introduction un peu plus grand.&lt;/p&gt;
 
 &lt;p&gt;Du &lt;strong&gt;gras&lt;/strong&gt;, de l'&lt;em&gt;italique&lt;/em&gt;,
-un &lt;mark&gt;surlignage&lt;/mark&gt;, du &lt;code&gt;code inline&lt;/code&gt;
+un &lt;mark&gt;surlignage&lt;/mark&gt;, du &lt;code&gt;code inline&lt;/code&gt;,
+un raccourci &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt;
 et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
 &lt;p&gt;&lt;small&gt;Texte secondaire en petit.&lt;/small&gt;&lt;/p&gt;
@@ -302,8 +616,8 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="listes">
-    <h2><span class="num">3</span> Listes</h2>
+  <article class="bloc" id="listes" data-cat="contenu">
+    <header><span class="num">3</span><h2>Listes</h2><span class="cat">Contenu</span></header>
     <div class="demo cols">
       <ul>
         <li>Premier élément</li>
@@ -320,15 +634,13 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         <li>Étape deux</li>
         <li>Étape trois</li>
       </ol>
-      <dl>
-        <dt>HTML</dt>
-        <dd>Langage de structure des pages web.</dd>
-        <dt>CSS</dt>
-        <dd>Langage de style des pages web.</dd>
-      </dl>
+      <ul class="checklist">
+        <li>Maquette validée</li>
+        <li>Tests passés</li>
+        <li>Mise en production</li>
+      </ul>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;ul&gt;
   &lt;li&gt;Premier élément&lt;/li&gt;
   &lt;li&gt;Deuxième élément
@@ -345,25 +657,23 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;li&gt;Étape trois&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;dl&gt;
-  &lt;dt&gt;HTML&lt;/dt&gt;
-  &lt;dd&gt;Langage de structure des pages web.&lt;/dd&gt;
-  &lt;dt&gt;CSS&lt;/dt&gt;
-  &lt;dd&gt;Langage de style des pages web.&lt;/dd&gt;
-&lt;/dl&gt;</code></pre>
+&lt;ul class="checklist"&gt;
+  &lt;li&gt;Maquette validée&lt;/li&gt;
+  &lt;li&gt;Tests passés&lt;/li&gt;
+  &lt;li&gt;Mise en production&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="citations">
-    <h2><span class="num">4</span> Citations</h2>
+  <article class="bloc" id="citations" data-cat="contenu">
+    <header><span class="num">4</span><h2>Citations</h2><span class="cat">Contenu</span></header>
     <div class="demo">
       <blockquote class="demo-quote">
         Le meilleur moyen de prédire le futur, c'est de l'inventer.
         <footer>— Alan Kay</footer>
       </blockquote>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;blockquote&gt;
   Le meilleur moyen de prédire le futur, c'est de l'inventer.
   &lt;footer&gt;— Alan Kay&lt;/footer&gt;
@@ -371,22 +681,23 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="tableaux">
-    <h2><span class="num">5</span> Tableaux</h2>
+  <article class="bloc" id="tableaux" data-cat="contenu">
+    <header><span class="num">5</span><h2>Tableaux</h2><span class="cat">Contenu</span></header>
     <div class="demo">
-      <table class="demo-table">
-        <thead>
-          <tr><th>Balise</th><th>Rôle</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>&lt;article&gt;</td><td>Contenu autonome</td><td>Sémantique</td></tr>
-          <tr><td>&lt;section&gt;</td><td>Regroupement thématique</td><td>Sémantique</td></tr>
-          <tr><td>&lt;div&gt;</td><td>Conteneur générique</td><td>Neutre</td></tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="demo-table">
+          <thead>
+            <tr><th>Balise</th><th>Rôle</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>&lt;article&gt;</td><td>Contenu autonome</td><td>Sémantique</td></tr>
+            <tr><td>&lt;section&gt;</td><td>Regroupement thématique</td><td>Sémantique</td></tr>
+            <tr><td>&lt;div&gt;</td><td>Conteneur générique</td><td>Neutre</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;table&gt;
   &lt;thead&gt;
     &lt;tr&gt;&lt;th&gt;Balise&lt;/th&gt;&lt;th&gt;Rôle&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;/tr&gt;
@@ -400,9 +711,9 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="formulaires">
-    <h2><span class="num">6</span> Formulaires</h2>
-    <div class="demo">
+  <article class="bloc" id="formulaires" data-cat="formulaires">
+    <header><span class="num">6</span><h2>Formulaires</h2><span class="cat">Formulaires</span></header>
+    <div class="demo form-card">
       <form>
         <label for="nom">Nom</label>
         <input type="text" id="nom" name="nom" placeholder="Votre nom">
@@ -416,14 +727,11 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         </select>
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="3" placeholder="Votre message…"></textarea>
-        <p>
-          <label><input type="checkbox" name="ok"> J'accepte les conditions</label>
-        </p>
-        <button type="submit" class="btn btn-primary">Envoyer</button>
+        <label><input type="checkbox" name="ok"> J'accepte les conditions</label>
+        <p><button type="submit" class="btn btn-primary">Envoyer</button></p>
       </form>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;form action="/envoi" method="post"&gt;
   &lt;label for="nom"&gt;Nom&lt;/label&gt;
   &lt;input type="text" id="nom" name="nom" placeholder="Votre nom"&gt;
@@ -448,8 +756,8 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="cartes">
-    <h2><span class="num">7</span> Cartes</h2>
+  <article class="bloc" id="cartes" data-cat="mise-en-page">
+    <header><span class="num">7</span><h2>Cartes</h2><span class="cat">Mise en page</span></header>
     <div class="demo">
       <div class="card-grid">
         <div class="card">
@@ -457,59 +765,59 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <div class="card-body">
             <h3>Carte avec image</h3>
             <p>Une carte classique avec image, titre et description.</p>
+            <a class="link" href="#cartes">En savoir plus →</a>
           </div>
         </div>
         <div class="card">
           <div class="card-body">
             <h3>Carte simple</h3>
-            <p>Une carte sans image, juste du texte.</p>
+            <p>Une carte sans image, avec un lien d'action.</p>
+            <a class="link" href="#cartes">En savoir plus →</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;div class="card"&gt;
   &lt;img src="image.jpg" alt="Illustration"&gt;
   &lt;div class="card-body"&gt;
     &lt;h3&gt;Titre de la carte&lt;/h3&gt;
     &lt;p&gt;Description courte de la carte.&lt;/p&gt;
+    &lt;a class="link" href="/details"&gt;En savoir plus →&lt;/a&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="navigation">
-    <h2><span class="num">8</span> Barre de navigation</h2>
+  <article class="bloc" id="navigation" data-cat="navigation">
+    <header><span class="num">8</span><h2>Barre de navigation</h2><span class="cat">Navigation</span></header>
     <div class="demo">
-      <nav class="navbar">
+      <nav class="navbar-demo">
         <span class="brand">MonSite</span>
-        <a href="#navigation">Accueil</a>
+        <a href="#navigation" class="active">Accueil</a>
         <a href="#navigation">Articles</a>
         <a href="#navigation">Contact</a>
       </nav>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;nav&gt;
   &lt;span class="brand"&gt;MonSite&lt;/span&gt;
-  &lt;a href="/"&gt;Accueil&lt;/a&gt;
+  &lt;a href="/" class="active"&gt;Accueil&lt;/a&gt;
   &lt;a href="/articles"&gt;Articles&lt;/a&gt;
   &lt;a href="/contact"&gt;Contact&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="images">
-    <h2><span class="num">9</span> Images &amp; figures</h2>
+  <article class="bloc" id="images" data-cat="contenu">
+    <header><span class="num">9</span><h2>Images &amp; figures</h2><span class="cat">Contenu</span></header>
     <div class="demo">
-      <figure>
-        <img src="https://placehold.co/400x200/a5b4fc/1e1b4b?text=Figure" alt="Exemple de figure" style="border-radius:8px;">
+      <figure class="demo-figure">
+        <img src="https://placehold.co/400x200/a5b4fc/1e1b4b?text=Figure" alt="Exemple de figure">
         <figcaption>Une image avec sa légende, centrée.</figcaption>
       </figure>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;figure&gt;
   &lt;img src="image.jpg" alt="Description de l'image"&gt;
   &lt;figcaption&gt;Légende de l'image.&lt;/figcaption&gt;
@@ -517,56 +825,62 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="badges">
-    <h2><span class="num">10</span> Badges &amp; étiquettes</h2>
+  <article class="bloc" id="badges" data-cat="composants">
+    <header><span class="num">10</span><h2>Badges &amp; étiquettes</h2><span class="cat">Composants</span></header>
     <div class="demo">
       <span class="badge badge-blue">Nouveau</span>
       <span class="badge badge-green">Actif</span>
       <span class="badge badge-red">Urgent</span>
+      <span class="badge badge-amber">En revue</span>
       <span class="badge badge-gray">Brouillon</span>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;span class="badge badge-blue"&gt;Nouveau&lt;/span&gt;
 &lt;span class="badge badge-green"&gt;Actif&lt;/span&gt;
 &lt;span class="badge badge-red"&gt;Urgent&lt;/span&gt;
+&lt;span class="badge badge-amber"&gt;En revue&lt;/span&gt;
 &lt;span class="badge badge-gray"&gt;Brouillon&lt;/span&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="alertes">
-    <h2><span class="num">11</span> Alertes &amp; messages</h2>
+  <article class="bloc" id="alertes" data-cat="composants">
+    <header><span class="num">11</span><h2>Alertes &amp; messages</h2><span class="cat">Composants</span></header>
     <div class="demo">
-      <div class="alert alert-info">ℹ️ Info : une nouvelle version est disponible.</div>
-      <div class="alert alert-warn">⚠️ Attention : cette action est irréversible.</div>
-      <div class="alert alert-error">❌ Erreur : le fichier n'a pas pu être enregistré.</div>
+      <div class="alert alert-info">ℹ️ <span>Info : une nouvelle version est disponible.</span></div>
+      <div class="alert alert-success">✅ <span>Succès : vos modifications ont été enregistrées.</span></div>
+      <div class="alert alert-warn">⚠️ <span>Attention : cette action est irréversible.</span></div>
+      <div class="alert alert-error">❌ <span>Erreur : le fichier n'a pas pu être enregistré.</span></div>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;div class="alert alert-info"&gt;Info : une nouvelle version est disponible.&lt;/div&gt;
+&lt;div class="alert alert-success"&gt;Succès : vos modifications ont été enregistrées.&lt;/div&gt;
 &lt;div class="alert alert-warn"&gt;Attention : cette action est irréversible.&lt;/div&gt;
 &lt;div class="alert alert-error"&gt;Erreur : le fichier n'a pas pu être enregistré.&lt;/div&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="progression">
-    <h2><span class="num">12</span> Barres de progression</h2>
+  <article class="bloc" id="progression" data-cat="composants">
+    <header><span class="num">12</span><h2>Barres de progression</h2><span class="cat">Composants</span></header>
     <div class="demo">
       <p>Téléchargement : <progress value="65" max="100"></progress> 65 %</p>
       <p>Utilisation disque : <meter value="0.7" high="0.85" optimum="0.2"></meter> 70 %</p>
+      <p>Barre personnalisée :</p>
+      <div class="bar"><span style="width: 45%;"></span></div>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;label for="dl"&gt;Téléchargement&lt;/label&gt;
 &lt;progress id="dl" value="65" max="100"&gt;65 %&lt;/progress&gt;
 
 &lt;label for="disk"&gt;Utilisation disque&lt;/label&gt;
-&lt;meter id="disk" value="0.7" high="0.85" optimum="0.2"&gt;70 %&lt;/meter&gt;</code></pre>
+&lt;meter id="disk" value="0.7" high="0.85" optimum="0.2"&gt;70 %&lt;/meter&gt;
+
+&lt;!-- Barre personnalisée (CSS) --&gt;
+&lt;div class="bar"&gt;&lt;span style="width: 45%;"&gt;&lt;/span&gt;&lt;/div&gt;</code></pre>
     </div>
   </article>
 
-  <article class="bloc" id="details">
-    <h2><span class="num">13</span> Accordéon (détails)</h2>
+  <article class="bloc" id="details" data-cat="composants">
+    <header><span class="num">13</span><h2>Accordéon (détails)</h2><span class="cat">Composants</span></header>
     <div class="demo">
       <details class="demo-details" open>
         <summary>Qu'est-ce que le HTML ?</summary>
@@ -577,8 +891,7 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         <p>CSS décrit l'apparence : couleurs, mise en page, animations.</p>
       </details>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;details open&gt;
   &lt;summary&gt;Qu'est-ce que le HTML ?&lt;/summary&gt;
   &lt;p&gt;HTML est le langage qui structure le contenu des pages web.&lt;/p&gt;
@@ -591,17 +904,16 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="code">
-    <h2><span class="num">14</span> Bloc de code</h2>
+  <article class="bloc" id="code" data-cat="contenu">
+    <header><span class="num">14</span><h2>Bloc de code</h2><span class="cat">Contenu</span></header>
     <div class="demo">
-      <pre style="background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:8px;text-align:left;"><code>&lt;!DOCTYPE html&gt;
+      <pre class="demo-code"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;&lt;title&gt;Exemple&lt;/title&gt;&lt;/head&gt;
   &lt;body&gt;&lt;p&gt;Bonjour !&lt;/p&gt;&lt;/body&gt;
 &lt;/html&gt;</code></pre>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;pre&gt;&lt;code&gt;&amp;lt;!DOCTYPE html&amp;gt;
 &amp;lt;html lang="fr"&amp;gt;
   &amp;lt;head&amp;gt;&amp;lt;title&amp;gt;Exemple&amp;lt;/title&amp;gt;&amp;lt;/head&amp;gt;
@@ -610,31 +922,345 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     </div>
   </article>
 
-  <article class="bloc" id="footer">
-    <h2><span class="num">15</span> Pied de page</h2>
+  <article class="bloc" id="breadcrumb" data-cat="navigation">
+    <header><span class="num">15</span><h2>Fil d'Ariane</h2><span class="cat">Navigation</span></header>
     <div class="demo">
-      <footer style="border-top:1px solid #e5e7eb;padding-top:1rem;text-align:center;color:#6b7280;">
-        <p>© 2025 MonSite — <a href="#footer">Mentions légales</a> — <a href="#footer">Contact</a></p>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="#breadcrumb">Accueil</a>
+        <span class="sep">/</span>
+        <a href="#breadcrumb">Blog</a>
+        <span class="sep">/</span>
+        <span>Apprendre le HTML</span>
+      </nav>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;nav aria-label="Fil d'Ariane"&gt;
+  &lt;a href="/"&gt;Accueil&lt;/a&gt; /
+  &lt;a href="/blog"&gt;Blog&lt;/a&gt; /
+  &lt;span&gt;Apprendre le HTML&lt;/span&gt;
+&lt;/nav&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="pagination" data-cat="navigation">
+    <header><span class="num">16</span><h2>Pagination</h2><span class="cat">Navigation</span></header>
+    <div class="demo">
+      <ul class="pagination">
+        <li><a href="#pagination" aria-label="Page précédente">‹</a></li>
+        <li class="active"><a href="#pagination">1</a></li>
+        <li><a href="#pagination">2</a></li>
+        <li><a href="#pagination">3</a></li>
+        <li><a href="#pagination" aria-label="Page suivante">›</a></li>
+      </ul>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;ul class="pagination"&gt;
+  &lt;li&gt;&lt;a href="?page=0" aria-label="Page précédente"&gt;‹&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="active"&gt;&lt;a href="?page=1"&gt;1&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="?page=2"&gt;2&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="?page=3"&gt;3&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="?page=2" aria-label="Page suivante"&gt;›&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="switch" data-cat="formulaires">
+    <header><span class="num">17</span><h2>Interrupteur (toggle)</h2><span class="cat">Formulaires</span></header>
+    <div class="demo">
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="track"></span>
+        Notifications par e-mail
+      </label>
+      <br>
+      <label class="switch">
+        <input type="checkbox">
+        <span class="track"></span>
+        Mode sombre
+      </label>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;label class="switch"&gt;
+  &lt;input type="checkbox" checked&gt;
+  &lt;span class="track"&gt;&lt;/span&gt;
+  Notifications par e-mail
+&lt;/label&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="tooltip" data-cat="composants">
+    <header><span class="num">18</span><h2>Infobulle (tooltip)</h2><span class="cat">Composants</span></header>
+    <div class="demo" style="text-align:center; padding:2.2rem 1.3rem;">
+      Survolez ce <span class="tooltip">terme technique<span class="tip">Explication courte du terme</span></span> pour voir l'infobulle.
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;span class="tooltip"&gt;
+  terme technique
+  &lt;span class="tip"&gt;Explication courte du terme&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;!-- CSS : .tooltip { position: relative; } --&gt;
+&lt;!-- .tooltip .tip { position: absolute; bottom: 130%;
+     left: 50%; transform: translateX(-50%); opacity: 0; } --&gt;
+&lt;!-- .tooltip:hover .tip { opacity: 1; } --&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="tabs" data-cat="composants">
+    <header><span class="num">19</span><h2>Onglets</h2><span class="cat">Composants</span></header>
+    <div class="demo">
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist">
+          <button class="active" data-tab="t1">Aperçu</button>
+          <button data-tab="t2">Détails</button>
+          <button data-tab="t3">Avis</button>
+        </div>
+        <div class="panel active" data-panel="t1">Contenu du premier onglet.</div>
+        <div class="panel" data-panel="t2">Contenu du deuxième onglet.</div>
+        <div class="panel" data-panel="t3">Contenu du troisième onglet.</div>
+      </div>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;div class="tabs"&gt;
+  &lt;div class="tab-list" role="tablist"&gt;
+    &lt;button class="active" data-tab="t1"&gt;Aperçu&lt;/button&gt;
+    &lt;button data-tab="t2"&gt;Détails&lt;/button&gt;
+    &lt;button data-tab="t3"&gt;Avis&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="panel active" data-panel="t1"&gt;Contenu du premier onglet.&lt;/div&gt;
+  &lt;div class="panel" data-panel="t2"&gt;Contenu du deuxième onglet.&lt;/div&gt;
+  &lt;div class="panel" data-panel="t3"&gt;Contenu du troisième onglet.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelectorAll('.tabs').forEach(tabs =&gt; {
+    tabs.querySelectorAll('[data-tab]').forEach(btn =&gt; {
+      btn.addEventListener('click', () =&gt; {
+        tabs.querySelectorAll('[data-tab]').forEach(b =&gt; b.classList.remove('active'));
+        tabs.querySelectorAll('.panel').forEach(p =&gt; p.classList.remove('active'));
+        btn.classList.add('active');
+        tabs.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+      });
+    });
+  });
+&lt;/script&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="temoignages" data-cat="contenu">
+    <header><span class="num">20</span><h2>Témoignages</h2><span class="cat">Contenu</span></header>
+    <div class="demo">
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>« Une bibliothèque simple et efficace, tout ce dont j'avais besoin pour démarrer. »</p>
+          <div class="author">
+            <span class="avatar">CL</span>
+            <span><span class="name">Claire Lefèvre</span><br><span class="role">Développeuse front-end</span></span>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★☆</div>
+          <p>« Les exemples sont clairs et le bouton copier fait gagner un temps précieux. »</p>
+          <div class="author">
+            <span class="avatar">MM</span>
+            <span><span class="name">Marc Moreau</span><br><span class="role">Étudiant en web</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;div class="testimonial"&gt;
+  &lt;div class="stars"&gt;★★★★★&lt;/div&gt;
+  &lt;p&gt;« Un excellent outil pour prototyper vite. »&lt;/p&gt;
+  &lt;div class="author"&gt;
+    &lt;span class="avatar"&gt;CL&lt;/span&gt;
+    &lt;span&gt;
+      &lt;span class="name"&gt;Claire Lefèvre&lt;/span&gt;&lt;br&gt;
+      &lt;span class="role"&gt;Développeuse front-end&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="hero" data-cat="mise-en-page">
+    <header><span class="num">21</span><h2>Section héro</h2><span class="cat">Mise en page</span></header>
+    <div class="demo">
+      <section class="page-hero">
+        <h3>Lancez votre projet dès aujourd'hui</h3>
+        <p>Une bannière d'accroche avec titre, description et deux boutons d'action.</p>
+        <button class="btn btn-white">Commencer</button>
+        <button class="btn btn-border">En savoir plus</button>
+      </section>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;section class="page-hero"&gt;
+  &lt;h3&gt;Lancez votre projet dès aujourd'hui&lt;/h3&gt;
+  &lt;p&gt;Une bannière d'accroche avec titre, description
+     et deux boutons d'action.&lt;/p&gt;
+  &lt;button class="btn btn-white"&gt;Commencer&lt;/button&gt;
+  &lt;button class="btn btn-border"&gt;En savoir plus&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="stats" data-cat="contenu">
+    <header><span class="num">22</span><h2>Statistiques</h2><span class="cat">Contenu</span></header>
+    <div class="demo">
+      <div class="stats-grid">
+        <div class="stat"><div class="value">25</div><div class="label">Blocs disponibles</div></div>
+        <div class="stat"><div class="value">100 %</div><div class="label">HTML / CSS</div></div>
+        <div class="stat"><div class="value">0</div><div class="label">Dépendance</div></div>
+        <div class="stat"><div class="value">1</div><div class="label">Fichier unique</div></div>
+      </div>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;div class="stats-grid"&gt;
+  &lt;div class="stat"&gt;
+    &lt;div class="value"&gt;25&lt;/div&gt;
+    &lt;div class="label"&gt;Blocs disponibles&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stat"&gt;
+    &lt;div class="value"&gt;100 %&lt;/div&gt;
+    &lt;div class="label"&gt;HTML / CSS&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="faq" data-cat="contenu">
+    <header><span class="num">23</span><h2>FAQ</h2><span class="cat">Contenu</span></header>
+    <div class="demo">
+      <div class="faq-item">
+        <details class="demo-details" style="border:none; padding:.4rem 0;">
+          <summary>Le code est-il libre de réutilisation ?</summary>
+          <p>Oui, copiez et adaptez librement chaque bloc dans vos projets.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details class="demo-details" style="border:none; padding:.4rem 0;">
+          <summary>Faut-il des dépendances ?</summary>
+          <p>Non : un seul fichier HTML avec du CSS et du JavaScript natifs.</p>
+        </details>
+      </div>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;section class="faq"&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Le code est-il libre de réutilisation ?&lt;/summary&gt;
+    &lt;p&gt;Oui, copiez et adaptez librement chaque bloc.&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Faut-il des dépendances ?&lt;/summary&gt;
+    &lt;p&gt;Non : HTML, CSS et JavaScript natifs.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="avatars" data-cat="composants">
+    <header><span class="num">24</span><h2>Avatars</h2><span class="cat">Composants</span></header>
+    <div class="demo">
+      <p class="demo-label">Pile d'avatars</p>
+      <div class="avatar-row">
+        <span class="avatar a1">CL</span>
+        <span class="avatar a2">MM</span>
+        <span class="avatar a3">SD</span>
+        <span class="avatar a4">JP</span>
+        <span class="avatar avatar-more">+7</span>
+      </div>
+    </div>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+      <pre><code>&lt;div class="avatar-row"&gt;
+  &lt;span class="avatar"&gt;CL&lt;/span&gt;
+  &lt;span class="avatar"&gt;MM&lt;/span&gt;
+  &lt;span class="avatar"&gt;SD&lt;/span&gt;
+  &lt;span class="avatar"&gt;JP&lt;/span&gt;
+  &lt;span class="avatar avatar-more"&gt;+7&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Ou avec une image --&gt;
+&lt;img class="avatar" src="photo.jpg" alt="Photo de Claire"&gt;</code></pre>
+    </div>
+  </article>
+
+  <article class="bloc" id="footer" data-cat="mise-en-page">
+    <header><span class="num">25</span><h2>Pied de page</h2><span class="cat">Mise en page</span></header>
+    <div class="demo" style="padding:0; overflow:hidden;">
+      <footer class="site-footer" style="border-radius:0;">
+        <div class="inner">
+          <div>
+            <h3>🧩 HtmlHelper</h3>
+            <ul><li>Bibliothèque de blocs HTML</li><li>Libre de réutilisation</li></ul>
+          </div>
+          <div>
+            <h3>Ressources</h3>
+            <ul><li><a href="#footer">Documentation</a></li><li><a href="#footer">GitHub</a></li></ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul><li><a href="#footer">E-mail</a></li><li><a href="#footer">Twitter</a></li></ul>
+          </div>
+        </div>
+        <p class="legal">© 2025 HtmlHelper — Tous droits réservés.</p>
       </footer>
     </div>
-    <div class="code-wrap">
-      <button class="copy-btn">Copier</button>
+    <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
       <pre><code>&lt;footer&gt;
-  &lt;p&gt;© 2025 MonSite —
-     &lt;a href="/mentions"&gt;Mentions légales&lt;/a&gt; —
-     &lt;a href="/contact"&gt;Contact&lt;/a&gt;
-  &lt;/p&gt;
+  &lt;div class="columns"&gt;
+    &lt;div&gt;
+      &lt;h3&gt;🧩 HtmlHelper&lt;/h3&gt;
+      &lt;ul&gt;&lt;li&gt;Bibliothèque de blocs HTML&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;h3&gt;Ressources&lt;/h3&gt;
+      &lt;ul&gt;&lt;li&gt;&lt;a href="/docs"&gt;Documentation&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;h3&gt;Contact&lt;/h3&gt;
+      &lt;ul&gt;&lt;li&gt;&lt;a href="mailto:hello@exemple.com"&gt;E-mail&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="legal"&gt;© 2025 HtmlHelper — Tous droits réservés.&lt;/p&gt;
 &lt;/footer&gt;</code></pre>
     </div>
   </article>
 
 </main>
 
-<footer class="site-footer">
-  <p>HtmlHelper — blocs HTML libres de réutilisation. Chaque article montre la démo puis le code à copier.</p>
+<footer class="site-footer" id="footer">
+  <div class="inner">
+    <div>
+      <h3>🧩 HtmlHelper</h3>
+      <ul>
+        <li>Bibliothèque de 25 blocs HTML prêts à copier.</li>
+        <li>HTML, CSS et JavaScript natifs — zéro dépendance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Catégories</h3>
+      <ul>
+        <li><a href="#boutons">Composants</a></li>
+        <li><a href="#texte">Contenu</a></li>
+        <li><a href="#cartes">Mise en page</a></li>
+        <li><a href="#formulaires">Formulaires</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Projet</h3>
+      <ul>
+        <li><a href="https://github.com/valoww/Htmlhelper" target="_blank" rel="noopener">Dépôt GitHub</a></li>
+        <li><a href="#boutons">Retour en haut</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">© 2025 HtmlHelper — Blocs libres de réutilisation.</p>
 </footer>
 
 <script>
+  // Copier le code
   document.querySelectorAll('.copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var code = btn.parentElement.querySelector('code').textContent;
@@ -643,6 +1269,48 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         btn.textContent = 'Copié ✓';
         setTimeout(function () { btn.textContent = old; }, 1500);
       });
+    });
+  });
+
+  // Onglets
+  document.querySelectorAll('[data-tabs]').forEach(function (tabs) {
+    tabs.querySelectorAll('[data-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabs.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.remove('active'); });
+        tabs.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        tabs.querySelector('[data-panel="' + btn.dataset.tab + '"]').classList.add('active');
+      });
+    });
+  });
+
+  // Recherche + filtres
+  var articles = Array.prototype.slice.call(document.querySelectorAll('article.bloc'));
+  var searchInput = document.getElementById('search');
+  var noResult = document.getElementById('no-result');
+  var activeCat = 'all';
+
+  function applyFilters() {
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function (a) {
+      var matchCat = activeCat === 'all' || a.dataset.cat === activeCat;
+      var matchText = !q || a.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = matchCat && matchText;
+      a.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+
+  document.querySelectorAll('#filters button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#filters button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      applyFilters();
     });
   });
 </script>
