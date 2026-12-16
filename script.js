@@ -180,7 +180,8 @@ if (document.getElementById('mb-canvas')) {
       css: '.mb-table{border-collapse:collapse;width:100%;font-size:.95rem}.mb-table th,.mb-table td{border:1px solid #ddd;padding:.5rem .7rem;text-align:left}.mb-table th{background:#f2f2f2}',
       html: "<table class=\"mb-table\">\n  <thead>\n    <tr><th>Nom</th><th>Rôle</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Alice</td><td>Développeuse</td></tr>\n    <tr><td>Bob</td><td>Designer</td></tr>\n  </tbody>\n</table>" },
     { id: 'formulaire', ico: '✉️', name: 'Formulaire de contact',
-      css: '.mb-form{max-width:380px}.mb-form label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}.mb-form input,.mb-form textarea{width:100%;padding:.5rem .7rem;border:1px solid #ccc;border-radius:5px;font:inherit}.mb-form button{margin-top:.8rem}',
+      css: '.mb-form{max-width:380px}.mb-form label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}.mb-form input,.mb-form textarea{width:100%;padding:.5rem .7rem;border:1px solid #ccc;border-radius:5px;font:inherit}.mb-form button{margin-top:.8rem}.mb-ok{color:#2e732e;font-weight:600}',
+      js: 'var f = document.querySelector(".mb-form");\nif (f) {\n  f.addEventListener("submit", function (e) {\n    e.preventDefault();\n    f.innerHTML = \'<p class="mb-ok">✅ Message envoyé ! (démonstration)</p>\';\n  });\n}',
       html: "<form class=\"mb-form\">\n  <label for=\"c-nom\">Nom</label>\n  <input type=\"text\" id=\"c-nom\" placeholder=\"Votre nom\">\n  <label for=\"c-msg\">Message</label>\n  <textarea id=\"c-msg\" rows=\"3\" placeholder=\"Votre message\"></textarea>\n  <button type=\"submit\" class=\"mb-btn mb-btn-primary\">Envoyer</button>\n</form>" },
     { id: 'citation', ico: '❝', name: 'Citation',
       css: '.mb-quote{margin:0;padding:.8rem 1.2rem;border-left:4px solid #2b6da0;background:#f0f6fb;font-style:italic;color:#444}.mb-quote footer{font-style:normal;font-weight:700;margin-top:.4rem}',
@@ -196,6 +197,7 @@ if (document.getElementById('mb-canvas')) {
       html: '<hr>' },
     { id: 'recherche-mb', ico: '🔎', name: 'Barre de recherche',
       css: '.mb-search{display:flex;gap:.4rem;max-width:380px}.mb-search input{flex:1;padding:.5rem .8rem;border:1px solid #ccc;border-radius:5px;font:inherit}',
+      js: 'var s = document.querySelector(".mb-search");\nif (s) {\n  s.addEventListener("submit", function (e) {\n    e.preventDefault();\n    alert("Recherche simulée : " + s.querySelector("input").value);\n  });\n}',
       html: "<form class=\"mb-search\" onsubmit=\"return false\">\n  <input type=\"search\" placeholder=\"Rechercher…\" aria-label=\"Rechercher\">\n  <button class=\"mb-btn mb-btn-primary\" type=\"submit\">Chercher</button>\n</form>" },
     { id: 'etapes-mb', ico: '🪜', name: 'Étapes (stepper)',
       css: '.mb-steps{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:.9rem}.mb-steps li{display:flex;align-items:center;gap:.45rem;padding:.3rem .85rem;border:1px solid #ccc;border-radius:999px;color:#888}.mb-steps li .n{width:1.4rem;height:1.4rem;border-radius:50%;background:#eee;color:#555;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}.mb-steps li.current{border-color:#2b6da0;color:#2b6da0;font-weight:600}.mb-steps li.current .n{background:#2b6da0;color:#fff}',
@@ -250,11 +252,17 @@ if (document.getElementById('mb-canvas')) {
       'body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f8fafc; color: #222; line-height: 1.6; }',
       '.page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }'];
     var seen = {};
+    var jsParts = [];
     builderState.forEach(function (id) {
-      if (!seen[id]) { seen[id] = true; cssParts.push(byId[id].css); }
+      if (!seen[id]) {
+        seen[id] = true;
+        cssParts.push(byId[id].css);
+        if (byId[id].js) jsParts.push(byId[id].js);
+      }
     });
     var body = builderState.map(function (id) { return byId[id].html; }).join('\n\n');
-    return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>Ma page</title>\n<style>\n' + cssParts.join('\n') + '\n</style>\n</head>\n<body>\n<div class="page">\n\n' + body + '\n\n</div>\n</body>\n</html>';
+    var jsBloc = jsParts.length ? '<script>\n' + jsParts.join('\n\n') + '\n<\/script>\n' : '';
+    return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>Ma page</title>\n<style>\n' + cssParts.join('\n') + '\n</style>\n</head>\n<body>\n<div class="page">\n\n' + body + '\n\n</div>\n' + jsBloc + '</body>\n</html>';
   }
 
   function renderBuilder() {

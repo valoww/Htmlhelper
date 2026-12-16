@@ -6,6 +6,55 @@
 <meta name="description" content="🛠️ Constructeur de page — HtmlHelper, documentation HTML, CSS et JavaScript.">
 <title>🛠️ Constructeur de page — HtmlHelper</title>
 <link rel="stylesheet" href="../style.css">
+<style id="mb-demo-css">
+.mb-canvas h1{margin:0 0 .3rem;letter-spacing:-.02em}
+.mb-canvas .lead{font-size:1.15rem;color:#666;margin:0}
+.mb-canvas p{line-height:1.7;color:#333;margin:.7rem 0}
+.mb-canvas .mb-btn{display:inline-block;padding:.55rem 1.2rem;border-radius:5px;border:1px solid #ccc;background:#f2f2f2;font:inherit;font-size:1rem;cursor:pointer;margin:.2rem}
+.mb-canvas .mb-btn-primary{background:#2b6da0;border-color:#1d507a;color:#fff}
+.mb-canvas .mb-img{max-width:100%;border-radius:6px;display:block}
+.mb-canvas .mb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.mb-canvas .mb-card{border:1px solid #ddd;border-radius:8px;padding:1rem;background:#fff}
+.mb-canvas .mb-card h3{margin:0 0 .4rem}
+.mb-canvas .mb-card p{margin:0;color:#666;font-size:.95rem}
+.mb-canvas .mb-alert{background:#eef5fb;border:1px solid #b9d0e2;color:#1d507a;padding:.8rem 1rem;border-radius:6px}
+.mb-canvas .mb-badge{display:inline-block;padding:.15rem .65rem;border-radius:999px;font-size:.8rem;font-weight:700;margin:.15rem}
+.mb-canvas .mb-b-blue{background:#e3edf5;color:#2b6da0}
+.mb-canvas .mb-b-green{background:#e6f2e6;color:#2e732e}
+.mb-canvas .mb-b-red{background:#f7e3e3;color:#933}
+.mb-canvas ul{padding-left:1.3rem}
+.mb-canvas li{margin:.25rem 0}
+.mb-canvas .mb-table{border-collapse:collapse;width:100%;font-size:.95rem}
+.mb-canvas .mb-table th, .mb-canvas .mb-table td{border:1px solid #ddd;padding:.5rem .7rem;text-align:left}
+.mb-canvas .mb-table th{background:#f2f2f2}
+.mb-canvas .mb-form{max-width:380px}
+.mb-canvas .mb-form label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}
+.mb-canvas .mb-form input, .mb-canvas .mb-form textarea{width:100%;padding:.5rem .7rem;border:1px solid #ccc;border-radius:5px;font:inherit}
+.mb-canvas .mb-form button{margin-top:.8rem}
+.mb-canvas .mb-quote{margin:0;padding:.8rem 1.2rem;border-left:4px solid #2b6da0;background:#f0f6fb;font-style:italic;color:#444}
+.mb-canvas .mb-quote footer{font-style:normal;font-weight:700;margin-top:.4rem}
+.mb-canvas .mb-hero{text-align:center;padding:2.5rem 1.5rem;border-radius:8px;background:#2b6da0;color:#fff}
+.mb-canvas .mb-hero h2{margin:0 0 .4rem}
+.mb-canvas .mb-hero p{margin:0 auto 1.2rem;max-width:420px;opacity:.85}
+.mb-canvas .mb-footer{margin-top:2rem;border-top:1px solid #ddd;padding-top:.8rem;text-align:center;color:#888;font-size:.9rem}
+.mb-canvas .mb-footer a{color:#2b6da0}
+.mb-canvas hr{border:none;border-top:1px solid #ddd;margin:1.6rem 0}
+.mb-canvas .mb-search{display:flex;gap:.4rem;max-width:380px}
+.mb-canvas .mb-search input{flex:1;padding:.5rem .8rem;border:1px solid #ccc;border-radius:5px;font:inherit}
+.mb-canvas .mb-steps{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:.9rem}
+.mb-canvas .mb-steps li{display:flex;align-items:center;gap:.45rem;padding:.3rem .85rem;border:1px solid #ccc;border-radius:999px;color:#888}
+.mb-canvas .mb-steps li .n{width:1.4rem;height:1.4rem;border-radius:50%;background:#eee;color:#555;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.mb-canvas .mb-steps li.current{border-color:#2b6da0;color:#2b6da0;font-weight:600}
+.mb-canvas .mb-steps li.current .n{background:#2b6da0;color:#fff}
+.mb-canvas .mb-pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.mb-canvas .mb-price{border:1px solid #ddd;border-radius:8px;padding:1.1rem;text-align:center;background:#fff}
+.mb-canvas .mb-price.featured{border-color:#2b6da0;box-shadow:0 0 0 2px #dce8f2}
+.mb-canvas .mb-price .amount{font-size:1.6rem;font-weight:800;color:#1d507a}
+.mb-canvas .mb-price ul{list-style:none;padding:0;margin:.8rem 0;font-size:.85rem;color:#888}
+.mb-canvas .mb-price li{padding:.15rem 0}
+.mb-canvas .mb-profile{display:flex;align-items:center;gap:1rem;max-width:400px;border:1px solid #ddd;border-radius:8px;padding:1rem;background:#fff}
+.mb-canvas .mb-profile .av{width:3.2rem;height:3.2rem;border-radius:50%;background:#2b6da0;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+</style>
 </head>
 <body>
 
@@ -134,7 +183,7 @@
         <button class="btn btn-sm" id="mb-preview">👁️ Voir le code généré</button>
         <button class="btn btn-sm" id="mb-clear">🗑️ Vider la page</button>
       </div>
-      <p class="mb-hint">💡 Le code copié est une page HTML complète (squelette + CSS des éléments utilisés + vos blocs dans l'ordre) : collez-la dans un fichier <code>index.html</code> et ouvrez-la dans votre navigateur — elle fonctionne telle quelle.</p>
+      <p class="mb-hint">💡 Le code copié est une page HTML complète : le squelette, <strong>le CSS de tous les éléments utilisés</strong> (dans <code>&lt;style&gt;</code>) et <strong>le JavaScript des interactions</strong> (dans <code>&lt;script&gt;</code> : formulaire qui confirme l'envoi, recherche simulée…). Collez-la dans un fichier <code>index.html</code> et ouvrez-la dans votre navigateur — elle fonctionne telle quelle.</p>
       <div class="code-wrap" id="mb-output-wrap" style="display:none; margin-top:1rem;">
         <span class="lang">html</span><button class="copy-btn" id="mb-copy2">Copier</button>
         <pre id="mb-output"><code></code></pre>
