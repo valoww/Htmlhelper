@@ -238,6 +238,53 @@
 
   .no-result { display: none; color: var(--muted); font-style: italic; padding: 1rem 0; }
 
+  /* ===== Constructeur de page ===== */
+  .builder { display: flex; gap: 1.4rem; align-items: flex-start; }
+  .mb-palette { width: 225px; flex: none; display: flex; flex-direction: column; gap: .35rem; }
+  .palette-item {
+    display: flex; align-items: center; gap: .55rem;
+    padding: .45rem .7rem;
+    border: 1px solid var(--border); border-radius: 3px;
+    background: #fff; cursor: grab; font-size: .92rem;
+    user-select: none; -webkit-user-select: none;
+  }
+  .palette-item:hover { border-color: var(--link); color: var(--link); }
+  .palette-item:active { cursor: grabbing; }
+  .palette-item .ico { width: 1.5rem; text-align: center; flex: none; }
+  .mb-canvas {
+    flex: 1; min-width: 0; min-height: 340px;
+    border: 2px dashed var(--border); border-radius: 3px;
+    padding: 1rem; background: #fcfcfc;
+  }
+  .mb-canvas.over { border-color: var(--link); background: #f0f6fb; }
+  .mb-empty { color: var(--muted); text-align: center; padding: 3rem 1rem; font-style: italic; }
+  .mb-item {
+    position: relative;
+    border: 1px solid var(--border); border-radius: 3px;
+    background: #fff;
+    padding: 1.1rem 3.4rem 1.1rem 1.2rem;
+    margin-bottom: .7rem;
+    overflow-x: auto;
+  }
+  .mb-item .mb-tag {
+    position: absolute; top: -.55rem; left: .6rem;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    font-size: .65rem; padding: 0 .45rem; border-radius: 3px; color: var(--muted);
+  }
+  .mb-item .mb-tools { position: absolute; top: .35rem; right: .35rem; display: flex; gap: .25rem; }
+  .mb-tools button {
+    width: 1.8rem; height: 1.8rem;
+    border: 1px solid var(--border); background: #fff; border-radius: 3px;
+    cursor: pointer; font-size: .78rem; line-height: 1; color: var(--ink-soft); padding: 0;
+  }
+  .mb-tools button:hover { border-color: var(--link); color: var(--link); }
+  .mb-actions { margin-top: 1.1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .builder { flex-direction: column; }
+    .mb-palette { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .palette-item { flex: 1 1 45%; }
+  }
+
   /* ==========================================================
      Styles des démos (accent bleu wiki)
      ========================================================== */
@@ -422,6 +469,10 @@
 <div class="wiki-body">
 
   <aside class="sidebar">
+    <h3>🛠️ Outil</h3>
+    <ul>
+      <li><a href="#constructeur">Constructeur de page</a></li>
+    </ul>
     <h3>Guides</h3>
     <ul>
       <li><a href="#g-structure">Structure d'une page HTML</a></li>
@@ -478,6 +529,29 @@
     <p class="page-intro">Deux façons d'apprendre ici : les <a href="#g-structure"><strong>guides</strong></a> qui expliquent comment fonctionne le HTML, le CSS et le JavaScript, puis les <strong>25 blocs</strong> prêts à copier, classés par catégories. Utilisez le menu à gauche (en haut sur mobile) ou la recherche en haut à droite. Chaque page montre la démo puis le code.</p>
 
     <p class="no-result" id="no-result">Aucun bloc ne correspond à votre recherche.</p>
+
+    <article class="bloc" id="constructeur">
+      <header><h2>🛠️ Constructeur de page</h2><span class="cat">Outil</span></header>
+      <p class="desc">Glissez des éléments de la palette vers la zone de composition (ou cliquez dessus), organisez votre page, puis copiez tout le code généré.</p>
+      <div class="builder">
+        <div class="mb-palette" id="mb-palette">
+          <p class="demo-label" style="margin-bottom:.4rem;">Palette d'éléments</p>
+        </div>
+        <div class="mb-canvas" id="mb-canvas" aria-label="Zone de composition">
+          <p class="mb-empty" id="mb-empty">Glissez des éléments ici,<br>ou cliquez dans la palette pour les ajouter.</p>
+        </div>
+      </div>
+      <div class="mb-actions">
+        <button class="btn btn-primary btn-sm" id="mb-copy">📋 Copier tout le code</button>
+        <button class="btn btn-sm" id="mb-preview">👁️ Aperçu du code</button>
+        <button class="btn btn-sm" id="mb-clear">🗑️ Vider la page</button>
+      </div>
+      <div class="code-wrap" id="mb-output-wrap" style="display:none; margin-top:1rem;">
+        <span class="lang">html</span><button class="copy-btn" id="mb-copy2">Copier</button>
+        <pre id="mb-output"><code></code></pre>
+      </div>
+      <p class="doc-info">outil/constructeur.txt · Fonctionne entièrement dans votre navigateur</p>
+    </article>
 
     <article class="bloc" id="g-structure">
       <header><h2>Guide : la structure d'une page HTML</h2><span class="cat">Guides</span></header>
@@ -1402,6 +1476,163 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   }
 
   searchInput.addEventListener('input', applySearch);
+
+  // ===== Constructeur de page =====
+  var PALETTE = [
+    { id: 'titre', ico: '🔠', name: 'Titre & sous-titre',
+      css: 'h1{margin:0 0 .3rem;letter-spacing:-.02em}.lead{font-size:1.15rem;color:#666;margin:0}',
+      html: "<h1>Mon super titre</h1>\n<p class=\"lead\">Une phrase d'accroche pour présenter la page.</p>" },
+    { id: 'para', ico: '¶', name: 'Paragraphe',
+      css: 'p{line-height:1.7;color:#333;margin:.7rem 0}',
+      html: "<p>Votre texte ici. Une page se lit mieux avec des paragraphes courts : trois à quatre lignes suffisent souvent.</p>" },
+    { id: 'boutons', ico: '🔘', name: 'Boutons',
+      css: '.mb-btn{display:inline-block;padding:.55rem 1.2rem;border-radius:5px;border:1px solid #ccc;background:#f2f2f2;font:inherit;font-size:1rem;cursor:pointer;margin:.2rem}.mb-btn-primary{background:#2b6da0;border-color:#1d507a;color:#fff}',
+      html: "<button class=\"mb-btn mb-btn-primary\">Action principale</button>\n<button class=\"mb-btn\">Action secondaire</button>" },
+    { id: 'image', ico: '🖼️', name: 'Image',
+      css: '.mb-img{max-width:100%;border-radius:6px;display:block}',
+      html: "<img class=\"mb-img\" src=\"https://placehold.co/600x300/dce8f2/2b6da0?text=Votre+image\" alt=\"Description de l'image\">" },
+    { id: 'cartes', ico: '🗂️', name: 'Cartes',
+      css: '.mb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.mb-card{border:1px solid #ddd;border-radius:8px;padding:1rem;background:#fff}.mb-card h3{margin:0 0 .4rem}.mb-card p{margin:0;color:#666;font-size:.95rem}',
+      html: "<div class=\"mb-grid\">\n  <div class=\"mb-card\">\n    <h3>Carte 1</h3>\n    <p>Une courte description de la carte.</p>\n  </div>\n  <div class=\"mb-card\">\n    <h3>Carte 2</h3>\n    <p>Une courte description de la carte.</p>\n  </div>\n</div>" },
+    { id: 'alerte', ico: '💬', name: 'Message / alerte',
+      css: '.mb-alert{background:#eef5fb;border:1px solid #b9d0e2;color:#1d507a;padding:.8rem 1rem;border-radius:6px}',
+      html: "<div class=\"mb-alert\">ℹ️ Info : voici un message important pour le visiteur.</div>" },
+    { id: 'badges', ico: '🏷️', name: 'Badges',
+      css: '.mb-badge{display:inline-block;padding:.15rem .65rem;border-radius:999px;font-size:.8rem;font-weight:700;margin:.15rem}.mb-b-blue{background:#e3edf5;color:#2b6da0}.mb-b-green{background:#e6f2e6;color:#2e732e}.mb-b-red{background:#f7e3e3;color:#933}',
+      html: "<span class=\"mb-badge mb-b-blue\">Nouveau</span>\n<span class=\"mb-badge mb-b-green\">Actif</span>\n<span class=\"mb-badge mb-b-red\">Urgent</span>" },
+    { id: 'liste', ico: '📋', name: 'Liste à puces',
+      css: 'ul{padding-left:1.3rem}li{margin:.25rem 0}',
+      html: "<ul>\n  <li>Premier point important</li>\n  <li>Deuxième point important</li>\n  <li>Troisième point important</li>\n</ul>" },
+    { id: 'tableau', ico: '📊', name: 'Tableau',
+      css: '.mb-table{border-collapse:collapse;width:100%;font-size:.95rem}.mb-table th,.mb-table td{border:1px solid #ddd;padding:.5rem .7rem;text-align:left}.mb-table th{background:#f2f2f2}',
+      html: "<table class=\"mb-table\">\n  <thead>\n    <tr><th>Nom</th><th>Rôle</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Alice</td><td>Développeuse</td></tr>\n    <tr><td>Bob</td><td>Designer</td></tr>\n  </tbody>\n</table>" },
+    { id: 'formulaire', ico: '✉️', name: 'Formulaire de contact',
+      css: '.mb-form{max-width:380px}.mb-form label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}.mb-form input,.mb-form textarea{width:100%;padding:.5rem .7rem;border:1px solid #ccc;border-radius:5px;font:inherit}.mb-form button{margin-top:.8rem}',
+      html: "<form class=\"mb-form\">\n  <label for=\"c-nom\">Nom</label>\n  <input type=\"text\" id=\"c-nom\" placeholder=\"Votre nom\">\n  <label for=\"c-msg\">Message</label>\n  <textarea id=\"c-msg\" rows=\"3\" placeholder=\"Votre message\"></textarea>\n  <button type=\"submit\" class=\"mb-btn mb-btn-primary\">Envoyer</button>\n</form>" },
+    { id: 'citation', ico: '❝', name: 'Citation',
+      css: '.mb-quote{margin:0;padding:.8rem 1.2rem;border-left:4px solid #2b6da0;background:#f0f6fb;font-style:italic;color:#444}.mb-quote footer{font-style:normal;font-weight:700;margin-top:.4rem}',
+      html: "<blockquote class=\"mb-quote\">\n  Une citation marquante va ici.\n  <footer>— Auteur</footer>\n</blockquote>" },
+    { id: 'hero', ico: '🚀', name: 'Bannière héro',
+      css: '.mb-hero{text-align:center;padding:2.5rem 1.5rem;border-radius:8px;background:#2b6da0;color:#fff}.mb-hero h2{margin:0 0 .4rem}.mb-hero p{margin:0 auto 1.2rem;max-width:420px;opacity:.85}',
+      html: "<section class=\"mb-hero\">\n  <h2>Bienvenue !</h2>\n  <p>Une bannière d'accroche avec titre, description et bouton.</p>\n  <button class=\"mb-btn\">Commencer</button>\n</section>" },
+    { id: 'footer', ico: '🔻', name: 'Pied de page',
+      css: '.mb-footer{margin-top:2rem;border-top:1px solid #ddd;padding-top:.8rem;text-align:center;color:#888;font-size:.9rem}.mb-footer a{color:#2b6da0}',
+      html: "<footer class=\"mb-footer\">\n  <p>© 2025 MonSite — <a href=\"#\">Mentions légales</a> — <a href=\"#\">Contact</a></p>\n</footer>" },
+    { id: 'separation', ico: '➖', name: 'Séparateur',
+      css: 'hr{border:none;border-top:1px solid #ddd;margin:1.6rem 0}',
+      html: '<hr>' }
+  ];
+
+  var builderState = [];
+  var mbCanvas = document.getElementById('mb-canvas');
+  var mbEmpty = document.getElementById('mb-empty');
+  var mbPalette = document.getElementById('mb-palette');
+  var mbOutputWrap = document.getElementById('mb-output-wrap');
+  var mbOutput = document.getElementById('mb-output').querySelector('code');
+  var byId = {};
+  PALETTE.forEach(function (el) { byId[el.id] = el; });
+
+  PALETTE.forEach(function (el) {
+    var chip = document.createElement('div');
+    chip.className = 'palette-item';
+    chip.draggable = true;
+    chip.dataset.el = el.id;
+    chip.innerHTML = '<span class="ico">' + el.ico + '</span>' + el.name;
+    chip.addEventListener('dragstart', function (e) {
+      e.dataTransfer.setData('text/plain', el.id);
+    });
+    chip.addEventListener('click', function () { addBlock(el.id); });
+    mbPalette.appendChild(chip);
+  });
+
+  function addBlock(id) {
+    if (!byId[id]) return;
+    builderState.push(id);
+    renderBuilder();
+  }
+
+  function moveBlock(index, delta) {
+    var target = index + delta;
+    if (target < 0 || target >= builderState.length) return;
+    var tmp = builderState[index];
+    builderState[index] = builderState[target];
+    builderState[target] = tmp;
+    renderBuilder();
+  }
+
+  function buildCode() {
+    var cssParts = ['* { box-sizing: border-box; }',
+      'body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f8fafc; color: #222; line-height: 1.6; }',
+      '.page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }'];
+    var seen = {};
+    builderState.forEach(function (id) {
+      if (!seen[id]) { seen[id] = true; cssParts.push(byId[id].css); }
+    });
+    var body = builderState.map(function (id) { return byId[id].html; }).join('\n\n');
+    return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>Ma page</title>\n<style>\n' + cssParts.join('\n') + '\n</style>\n</head>\n<body>\n<div class="page">\n\n' + body + '\n\n</div>\n</body>\n</html>';
+  }
+
+  function renderBuilder() {
+    mbCanvas.querySelectorAll('.mb-item').forEach(function (n) { n.remove(); });
+    mbEmpty.style.display = builderState.length ? 'none' : 'block';
+    builderState.forEach(function (id, index) {
+      var el = byId[id];
+      var item = document.createElement('div');
+      item.className = 'mb-item';
+      item.innerHTML = '<span class="mb-tag">' + el.ico + ' ' + el.name + '</span>' + el.html +
+        '<span class="mb-tools">' +
+        '<button type="button" title="Monter">↑</button>' +
+        '<button type="button" title="Descendre">↓</button>' +
+        '<button type="button" title="Supprimer">✕</button>' +
+        '</span>';
+      var btns = item.querySelectorAll('.mb-tools button');
+      btns[0].addEventListener('click', function () { moveBlock(index, -1); });
+      btns[1].addEventListener('click', function () { moveBlock(index, 1); });
+      btns[2].addEventListener('click', function () {
+        builderState.splice(index, 1);
+        renderBuilder();
+      });
+      mbCanvas.appendChild(item);
+    });
+    if (mbOutputWrap.style.display !== 'none') {
+      mbOutput.textContent = buildCode();
+    }
+  }
+
+  mbCanvas.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    mbCanvas.classList.add('over');
+  });
+  mbCanvas.addEventListener('dragleave', function () {
+    mbCanvas.classList.remove('over');
+  });
+  mbCanvas.addEventListener('drop', function (e) {
+    e.preventDefault();
+    mbCanvas.classList.remove('over');
+    addBlock(e.dataTransfer.getData('text/plain'));
+  });
+
+  document.getElementById('mb-copy').addEventListener('click', function () {
+    if (!builderState.length) { alert('Ajoutez d\'abord des éléments à votre page.'); return; }
+    navigator.clipboard.writeText(buildCode()).then(function () {
+      var btn = document.getElementById('mb-copy');
+      var old = btn.textContent;
+      btn.textContent = '✅ Code copié !';
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    });
+  });
+  document.getElementById('mb-copy2').addEventListener('click', function () {
+    navigator.clipboard.writeText(buildCode());
+  });
+  document.getElementById('mb-preview').addEventListener('click', function () {
+    var show = mbOutputWrap.style.display === 'none';
+    mbOutputWrap.style.display = show ? 'block' : 'none';
+    if (show && builderState.length) { mbOutput.textContent = buildCode(); }
+  });
+  document.getElementById('mb-clear').addEventListener('click', function () {
+    builderState = [];
+    renderBuilder();
+  });
 </script>
 
 </body>
