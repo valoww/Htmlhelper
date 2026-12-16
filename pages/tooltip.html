@@ -134,6 +134,30 @@
      left: 50%; transform: translateX(-50%); opacity: 0; } --&gt;
 &lt;!-- .tooltip:hover .tip { opacity: 1; } --&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.tooltip</b>Le repère <code>position: relative</code> : l'infobulle se place par rapport à lui.</li>
+          <li><b class="tag">.tip</b><code>position: absolute</code> + <code>bottom: 130%</code> = au-dessus de l'élément, centré.</li>
+          <li><b class="tag">:hover</b>L'apparition/disparition par opacité, avec une petite transition.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une infobulle à droite du mot (pratique en fin de ligne) : on change deux propriétés.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.tooltip .tip { left: auto; right: 0; bottom: auto;
+  top: 130%; transform: none; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Sur mobile il n'y a pas de survol : ne cachez jamais une info essentielle dans une infobulle.</li>
+          <li>Ajoutez <code>:focus-within</code> comme dans la démo pour l'ouvrir au clavier.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La position (<code>bottom</code>/<code>top</code>, <code>left</code>/<code>right</code>).</li>
+          <li>Couleur du fond et durée de la transition.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

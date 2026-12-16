@@ -140,6 +140,31 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.stats-grid</b>La grille <code>auto-fit</code> : les chiffres se répartissent sur 1 à 4 colonnes.</li>
+          <li><b class="tag">.value / .label</b>Le chiffre (gros, coloré) et son contexte (petit, gris) : le duo qui fait sens.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Faire compter les chiffres de 0 à leur valeur à l'apparition : un petit observateur.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>var io = new IntersectionObserver(function (entries) {
+  /* anime .value de 0 à data-cible */
+});
+io.observe(document.querySelector(".stat"));</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Ajoutez toujours le contexte dans le label : « 12 000 téléchargements depuis 2020 ».</li>
+          <li>3-4 chiffres maximum : au-delà, plus rien ne ressort.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La taille et la couleur de <code>.value</code>.</li>
+          <li>Le fond et la bordure des cartes <code>.stat</code>.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

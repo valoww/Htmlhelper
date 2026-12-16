@@ -136,6 +136,30 @@
   &lt;a href="/contact"&gt;Contact&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;nav&gt;</b>Le repère « navigation » pour les lecteurs d'écran : un par page suffit en général.</li>
+          <li><b class="tag">.brand</b>Le nom du site, à gauche, retour à l'accueil.</li>
+          <li><b class="tag">a.active</b>La page courante : même style + <code>aria-current="page"</code>.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un menu qui reste en haut quand on défile : une ligne de CSS.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>nav { position: sticky; top: 0; z-index: 50;
+  background: #0f172a; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Ajoutez <code>aria-current="page"</code> sur le lien de la page courante.</li>
+          <li>5-6 liens maximum, sinon passez aux catégories.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La hauteur (<code>padding</code>) et le fond (<code>background</code>).</li>
+          <li>Le <code>gap</code> entre les liens et leur <code>:hover</code>.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

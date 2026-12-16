@@ -145,6 +145,31 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;small&gt;Texte secondaire en petit.&lt;/small&gt;&lt;/p&gt;
 &lt;hr&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;h1&gt;…&lt;h3&gt;</b>Les titres structurent la page : h1 = le sujet principal, h2/h3 = les sections. C'est un plan, pas des tailles.</li>
+          <li><b class="tag">&lt;strong&gt; / &lt;em&gt;</b>L'importance et l'emphasis sont sémantiques (les lecteurs d'écran peuvent les vocaliser), contrairement à &lt;b&gt; et &lt;i&gt;.</li>
+          <li><b class="tag">&lt;mark&gt; / &lt;small&gt; / &lt;kbd&gt;</b>Surlignage, texte secondaire, touche de clavier : des balises dédiées plutôt que des styles improvisés.</li>
+          <li><b class="tag">&lt;hr&gt;</b>Une rupture thématique, pas une simple ligne décorative.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Deux balises souvent oubliées et très pratiques : l'abréviation expliquée au survol, et la date machine-lisible.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;p&gt;Le &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt; date de 1993.&lt;/p&gt;
+&lt;p&gt;Publié le &lt;time datetime="2025-01-01"&gt;1er janvier 2025&lt;/time&gt;.&lt;/p&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Gardez une hiérarchie continue (h1 → h2 → h3) : c'est le sommaire que lisent les lecteurs d'écran et Google.</li>
+          <li>Vérifiez le contraste du texte secondaire (<code>small</code>, légendes) : souvent trop clair.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>font-size</code> des titres et <code>line-height</code> des paragraphes : les deux leviers de confort de lecture.</li>
+          <li>La couleur des liens <code>a</code> : un seul bleu sur tout le site.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

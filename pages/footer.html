@@ -133,6 +133,29 @@
   &lt;/p&gt;
 &lt;/footer&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;footer&gt;</b>Le repère sémantique de pied de page : un par page.</li>
+          <li><b class="tag">.columns</b>Les blocs thématiques (site, ressources, contact), alignés en flex.</li>
+          <li><b class="tag">.legal</b>La ligne finale : copyright + année + liens obligatoires.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Des colonnes de footer avec grid : plus régulier que flex sur les écrans moyens.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Contraste suffisant sur fond sombre : le gris trop clair se lit mal.</li>
+          <li>Vérifiez les liens légaux une fois par an.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La couleur de fond et celle des liens.</li>
+          <li>Le <code>gap</code> des colonnes et le padding général.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

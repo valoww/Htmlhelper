@@ -132,6 +132,30 @@
   &lt;footer&gt;— Alan Kay&lt;/footer&gt;
 &lt;/blockquote&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;blockquote&gt;</b>Le bloc citation sémantique : les lecteurs d'écran l'annoncent comme tel.</li>
+          <li><b class="tag">&lt;footer&gt;</b>La source de la citation, à l'intérieur du bloc.</li>
+          <li><b class="tag">style</b>La bordure gauche + le fond distinguent la citation du texte courant.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Pour une citation courte dans le fil d'une phrase, utilisez &lt;q&gt; : les guillemets s'ajoutent tout seuls.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;p&gt;Comme dit Alan Kay, &lt;q&gt;la meilleure façon de prédire le futur,
+  c’est de le créer&lt;/q&gt;.&lt;/p&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Ne simulez pas une citation avec des guillemets tapés et du texte en italique : vous perdez la sémantique.</li>
+          <li>Citez des sources vérifiables : auteur + lieu.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>border-left</code> : couleur et épaisseur de la barre.</li>
+          <li><code>background</code> et <code>font-style</code> pour le rendu.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

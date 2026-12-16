@@ -139,6 +139,33 @@
   .todos input:checked + span { text-decoration: line-through; color: #888; }
 &lt;/style&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;label&gt; englobant</b>Toute la ligne est cliquable : case + texte.</li>
+          <li><b class="tag">:checked + span</b>Le texte juste après la case cochée se barre : pur CSS.</li>
+          <li><b class="tag">border-bottom</b>La séparation fine entre tâches.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Mémoriser les tâches cochées entre deux visites : localStorage en quelques lignes.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>document.querySelectorAll(".todos input").forEach((c, i) =&gt; {
+  c.checked = localStorage.getItem("t" + i) === "1";
+  c.addEventListener("change", () =&gt;
+    localStorage.setItem("t" + i, c.checked ? "1" : "0"));
+});</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Le <code>&lt;label&gt;</code> englobe la case et le texte : grande zone de clic.</li>
+          <li>Barrez, ne supprimez pas : on garde la trace de ce qui est fait.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>accent-color</code> pour la couleur des cases.</li>
+          <li>La taille du texte et l'espacement des lignes.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

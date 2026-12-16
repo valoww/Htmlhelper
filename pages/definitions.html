@@ -138,6 +138,30 @@
   &lt;dd&gt;Une information supplémentaire placée dans la balise ouvrante.&lt;/dd&gt;
 &lt;/dl&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;dl&gt;</b>La liste de définitions : le conteneur du couple terme/explication.</li>
+          <li><b class="tag">&lt;dt&gt;</b>Le terme défini.</li>
+          <li><b class="tag">&lt;dd&gt;</b>Sa (ses) définition(s) — plusieurs dd possibles pour un même dt.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un glossaire en deux colonnes : terme à gauche, définition à droite.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>dl { display: grid; grid-template-columns: 140px 1fr; gap: .4rem 1rem; }
+dl dd { margin: 0; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>La structure dl/dt/dd est annoncée comme telle : ne la détournez pas.</li>
+          <li>Chaque dt a au moins un dd.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>L'espacement entre les couples.</li>
+          <li>Le style du terme (gras, couleur).</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

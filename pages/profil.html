@@ -140,6 +140,32 @@
   &lt;button&gt;Suivre&lt;/button&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.profile</b>Le flex : avatar + identification + action sur une ligne.</li>
+          <li><b class="tag">.avatar-big</b>Le grand avatar rond (initiales ou photo).</li>
+          <li><b class="tag">&lt;button&gt;Suivre</b>L'action principale, unique et claire.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une carte profil enrichie : couverture, stats, bio.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;div class="profile" style="flex-wrap:wrap;"&gt;
+  &lt;div style="width:100%; height:60px; background:#dce8f2; border-radius:6px 6px 0 0;"&gt;&lt;/div&gt;
+  &lt;!-- puis avatar chevauchant, nom, bio, stats --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>La photo porte un <code>alt</code> avec le nom ; les initiales ont un <code>aria-label</code>.</li>
+          <li>Le nom en <code>&lt;h3&gt;</code> si la carte est une section.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La taille de l'avatar (<code>width</code>/<code>height</code>).</li>
+          <li>La couleur de fond de l'avatar et le rayon.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

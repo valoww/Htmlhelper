@@ -146,6 +146,33 @@
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;table&gt;</b>Le conteneur ; <code>border-collapse: collapse</code> fusionne les bordures.</li>
+          <li><b class="tag">&lt;thead&gt; / &lt;tbody&gt;</b>Sépare l'en-tête du corps : le navigateur peut répéter l'en-tête à l'impression.</li>
+          <li><b class="tag">&lt;th scope="col"&gt;</b>Cellule d'en-tête + le lien logique vers sa colonne : essentiel pour les lecteurs d'écran.</li>
+          <li><b class="tag">tr:nth-child(even)</b>Le zébrage des lignes paires, en pur CSS.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Deux améliorations immédiates : une légende et une cellule d'en-tête de ligne.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;table&gt;
+  &lt;caption&gt;Ventes 2025&lt;/caption&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;T1&lt;/th&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Ajoutez un <code>&lt;caption&gt;</code> : il décrit le tableau avant qu'on le lise.</li>
+          <li>Ne construisez jamais une mise en page avec des tableaux.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>padding</code> des cellules : le premier facteur de lisibilité.</li>
+          <li><code>background</code> du thead et le zébrage <code>nth-child</code>.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

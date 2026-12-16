@@ -157,6 +157,30 @@
   });
 &lt;/script&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.tab-list</b>La rangée de boutons ; le CSS ne suffit pas, il faut basculer des classes.</li>
+          <li><b class="tag">data-tab / data-panel</b>Le bouton porte l'id de son panneau : le JS relie les deux.</li>
+          <li><b class="tag">.active</b>Une seule classe active à la fois : c'est tout le mécanisme.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Des onglets verticaux (menu à gauche, panneau à droite) : flex-direction et une largeur fixe.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.tabs { display: flex; }
+.tabs .tab-list { flex-direction: column; width: 140px; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Utilisez de vrais <code>&lt;button&gt;</code> (focusables) — pas des div cliquables.</li>
+          <li>Le contenu des panneaux reste dans le HTML : il est trouvé par la recherche du navigateur et indexé.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le soulignement de l'onglet actif (<code>box-shadow: inset 0 -3px 0 …</code>).</li>
+          <li>Le fond de la barre d'onglets.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -143,6 +143,29 @@
 &lt;!-- Chaque section cible porte le même id : --&gt;
 &lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;nav class="toc"&gt;</b>Le repère navigation + l'étiquette « Sommaire ».</li>
+          <li><b class="tag">href="#id"</b>Chaque entrée pointe vers l'id d'une section de la page.</li>
+          <li><b class="tag">&lt;ol&gt;</b>Les entrées numérotées : l'ordre du document.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un sommaire qui suit le lecteur pendant toute la lecture.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.toc { position: sticky; top: 1rem; float: right; width: 240px; margin-left: 1rem; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Chaque lien pointe un <code>id</code> existant : un lien mort dans un sommaire est très visible.</li>
+          <li>Des libellés identiques aux titres des sections.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le fond et la bordure de l'encadré.</li>
+          <li>Passer en 2 colonnes si le sommaire s'allonge.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

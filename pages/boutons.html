@@ -139,6 +139,30 @@
 &lt;button class="btn btn-primary btn-sm"&gt;Petit&lt;/button&gt;
 &lt;a class="btn btn-primary" href="https://exemple.com"&gt;Lien-bouton&lt;/a&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;button&gt;</b>L'élément natif pour une action : cliquable à la souris ET utilisable au clavier (Entrée / Espace), sans une ligne de JS.</li>
+          <li><b class="tag">class="btn btn-primary"</b>Les classes portent toute l'apparence : .btn définit la base, .btn-primary la couleur d'action.</li>
+          <li><b class="tag">&lt;a class="btn"&gt;</b>Un lien stylé en bouton : à réserver à la navigation (« voir la page… »), pas à une action.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Deux variantes très utiles au quotidien : un bouton désactivé (pendant un chargement) et un bouton avec icône.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;button class="btn btn-primary" disabled&gt;Chargement…&lt;/button&gt;
+&lt;button class="btn btn-outline"&gt;✚ Ajouter&lt;/button&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Le texte du bouton doit être explicite hors contexte : « Télécharger le rapport », pas « Cliquez ici ».</li>
+          <li>Ne retirez jamais le contour de focus (<code>outline</code>) sans le remplacer par un équivalent visible.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>background</code> et <code>color</code> pour les couleurs de marque.</li>
+          <li><code>padding</code> et <code>border-radius</code> pour la taille et l'arrondi ; <code>:hover</code> pour l'effet au survol.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -139,6 +139,31 @@
 &lt;!-- Et quelque part en haut de la page : --&gt;
 &lt;body id="top"&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;a href="#top"&gt;</b>Le lien d'ancre vers l'id du haut de page ; <code>scroll-behavior: smooth</code> l'adoucit.</li>
+          <li><b class="tag">position: fixed</b>Le bouton reste à l'écran, coin bas-droit.</li>
+          <li><b class="tag">scroll-behavior</b>Le défilement doux, en une ligne de CSS, sans JS.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Faire apparaître le bouton seulement après un écran de défilement.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>window.addEventListener("scroll", function () {
+  btn.style.display = window.scrollY &gt; 400 ? "block" : "none";
+});</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li><code>aria-label="Retour en haut"</code> si le bouton ne montre qu'une flèche.</li>
+          <li>Vérifiez qu'il ne recouvre rien d'important sur mobile.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La position (<code>bottom</code>/<code>right</code>) et la taille.</li>
+          <li>L'opacité au repos pour rester discret.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

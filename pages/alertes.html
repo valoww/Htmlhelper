@@ -132,6 +132,30 @@
 &lt;div class="alert alert-warn"&gt;Attention : cette action est irréversible.&lt;/div&gt;
 &lt;div class="alert alert-error"&gt;Erreur : le fichier n'a pas pu être enregistré.&lt;/div&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.alert</b>Le conteneur : fond teinté + bordure assortie = code couleur instantané.</li>
+          <li><b class="tag">icône + texte</b>L'icône attire l'œil, le texte explique : les deux ensemble.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une alerte fermable : un bouton et trois mots de JS.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;div class="alert alert-info" id="mon-alerte"&gt;Info…
+  &lt;button onclick="this.parentElement.remove()"&gt;✕&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Pour un message ajouté dynamiquement, ajoutez <code>role="alert"</code> : il sera annoncé.</li>
+          <li>Un message d'erreur doit dire quoi faire, pas juste qu'il y a un problème.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Les couleurs fond / bordure / texte de chaque variante.</li>
+          <li><code>border-radius</code> et les marges entre alertes.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

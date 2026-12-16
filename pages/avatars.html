@@ -142,6 +142,32 @@
 &lt;!-- Ou avec une image --&gt;
 &lt;img class="avatar" src="photo.jpg" alt="Photo de Claire"&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.avatar-row</b>Le flex + <code>margin-left: -.7rem</code> superpose les cercles.</li>
+          <li><b class="tag">border: 2px solid #fff</b>Le liseré blanc sépare visuellement chaque avatar.</li>
+          <li><b class="tag">.avatar-more</b>Le « +7 » : le compteur des autres membres.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">La pastille de présence (en ligne) sur un avatar.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;span class="avatar" style="position:relative;"&gt;AL
+  &lt;span style="position:absolute; bottom:0; right:0; width:10px; height:10px;
+    background:#3a8f3a; border:2px solid #fff; border-radius:50%;"&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Chaque avatar-image porte un <code>alt</code> avec le nom.</li>
+          <li>L'ordre des avatars doit suivre un ordre logique (alphabétique, hiérarchique…).</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La taille (<code>width</code>/<code>height</code>) et le <code>font-size</code> des initiales.</li>
+          <li>Les couleurs de fond par personne.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

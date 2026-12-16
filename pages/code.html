@@ -134,6 +134,31 @@
   &amp;lt;body&amp;gt;&amp;lt;p&amp;gt;Bonjour !&amp;lt;/p&amp;gt;&amp;lt;/body&amp;gt;
 &amp;lt;/html&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;pre&gt;</b>Préserve espaces et retours à la ligne : l'indentation du code reste visible.</li>
+          <li><b class="tag">&lt;code&gt;</b>Le marqueur sémantique du code, inline ou dans pre.</li>
+          <li><b class="tag">&amp;lt; / &amp;gt;</b>L'échappement : sans lui le navigateur exécute le code au lieu de l'afficher.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une coloration syntaxique complète en une ligne, avec la bibliothèque Prism (la seule dépendance acceptable ici).</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;link rel="stylesheet" href="prism.css"&gt;
+&lt;pre&gt;&lt;code class="language-html"&gt;…&lt;/code&gt;&lt;/pre&gt;
+&lt;script src="prism.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Échappez systématiquement <code>&lt;</code> et <code>&amp;</code> dans le code affiché.</li>
+          <li>Gardez le scroll horizontal : couper les lignes de code les rend fausses.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Les couleurs du thème (fond, texte).</li>
+          <li><code>font-size</code> du bloc : .85rem est un bon compromis.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -136,6 +136,31 @@
   Votre navigateur ne gère pas la vidéo.
 &lt;/video&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;iframe&gt;</b>L'intégration YouTube : l'identifiant après /embed/ désigne la vidéo.</li>
+          <li><b class="tag">loading="lazy"</b>La vidéo ne charge que quand elle approche de l'écran.</li>
+          <li><b class="tag">&lt;video controls&gt;</b>L'alternative pour un fichier à vous : barre de contrôle native.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une vidéo locale avec image de couverture avant lecture.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;video controls width="560" poster="couverture.jpg"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Un <code>title</code> sur l'iframe : il décrit la vidéo aux technologies d'assistance.</li>
+          <li>Pas de lecture automatique avec le son.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le <code>aspect-ratio: 16/9</code> et le <code>max-width</code>.</li>
+          <li>Le <code>border-radius</code> autour du lecteur.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

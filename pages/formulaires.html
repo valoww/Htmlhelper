@@ -161,6 +161,32 @@
   &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
 &lt;/form&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;form action method&gt;</b>Où envoyer les données et comment (post n'apparaît pas dans l'URL).</li>
+          <li><b class="tag">&lt;label for&gt;</b>Relié au champ par le même id : cliquer le libellé focus le champ, et le lecteur d'écran l'annonce.</li>
+          <li><b class="tag">&lt;select&gt; / &lt;textarea&gt;</b>Choix unique fermé, texte long.</li>
+          <li><b class="tag">&lt;input type="checkbox"&gt;</b>Le type de champ définit le clavier mobile et la validation native.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un champ obligatoire et un remplissage automatique : deux attributs, zéro JS.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;input type="email" id="email" required
+  autocomplete="email" placeholder="vous@exemple.com"&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Un <code>&lt;label&gt;</code> par champ, toujours.</li>
+          <li>Annoncez les champs obligatoires en texte, pas seulement par une couleur.</li>
+          <li>Groupez des champs liés dans <code>&lt;fieldset&gt;</code> avec un <code>&lt;legend&gt;</code>.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le style du <code>:focus</code> (bordure + halo) : le repère principal au clavier.</li>
+          <li><code>max-width</code> des champs : 380 px reste lisible.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

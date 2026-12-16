@@ -158,6 +158,30 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.pricing</b>La grille : les offres se répartissent automatiquement.</li>
+          <li><b class="tag">.featured</b>L'offre recommandée : bordure bleue + halo, plus un badge texte.</li>
+          <li><b class="tag">.amount</b>Le prix, gros et lisible, unité comprise (« /mois »).</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un basculement mensuel/annuel : les prix se recalculent au clic.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;label&gt;&lt;input type="checkbox" id="annuel"&gt; Facturation annuelle (-20 %)&lt;/label&gt;
+&lt;!-- JS : prix.textContent = annuel.checked ? "7 €" : "9 €" --&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>« Recommandé » doit être écrit : la couleur seule ne suffit pas.</li>
+          <li>Aucun coût caché : tout est sur la carte.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le <code>minmax</code> de la grille (largeur des cartes).</li>
+          <li>Le style <code>.featured</code> (bordure, halo).</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

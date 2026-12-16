@@ -165,6 +165,31 @@
   &lt;li&gt;Mise en production&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;ul&gt; / &lt;ol&gt;</b>Liste à puces quand l'ordre ne compte pas, numérotée quand il compte (étapes, classement).</li>
+          <li><b class="tag">&lt;li&gt;</b>Chaque élément ; une sous-liste se place à l'intérieur du &lt;li&gt; parent.</li>
+          <li><b class="tag">.checklist li::before</b>Le CSS <code>content: "✅ "</code> précède chaque élément : une déco, pas du texte tapé.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une liste sans puces ni marges, pratique pour des menus ou des rangées d'icônes.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;ul style="list-style:none; padding-left:0; margin:0;"&gt;
+  &lt;li&gt;Élément sans puce&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>De vraies balises de liste : le lecteur d'écran annonce « liste, 3 éléments » — impossible à simuler avec des tirets.</li>
+          <li>Fermez chaque &lt;li&gt; : une balise oubliée dérègle toute l'imbrication.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>list-style-type</code> : disc, circle, square, decimal…</li>
+          <li><code>padding-left</code> et la marge des <code>li</code> pour l'aération.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

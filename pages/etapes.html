@@ -134,6 +134,29 @@
   &lt;li&gt;&lt;span class="n"&gt;3&lt;/span&gt; Paiement&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;ol class="steps"&gt;</b>Une liste ordonnée : l'ordre des étapes fait partie du sens.</li>
+          <li><b class="tag">.done / .current</b>Les trois états : terminé (✓ vert), en cours (bleu plein), à venir (gris).</li>
+          <li><b class="tag">.n</b>La pastille ronde numérotée.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Des connecteurs entre les étapes, pour un vrai parcours visuel.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.steps li:not(:last-child)::after { content: "→"; margin-left: .5rem; color: #ccc; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Indiquez l'étape en cours aussi en texte (« Étape 2 sur 3 ») pour les lecteurs d'écran.</li>
+          <li>3 à 5 étapes maximum.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Les couleurs des trois états.</li>
+          <li>La taille des pastilles <code>.n</code>.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

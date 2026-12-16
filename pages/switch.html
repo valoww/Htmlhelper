@@ -160,6 +160,31 @@
   // maCase.addEventListener('change', () =&gt; console.log(maCase.checked));
 &lt;/script&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.switch-input</b>La case à cocher devient l'interrupteur grâce à <code>appearance: none</code> : plus de calque caché, plus de bugs.</li>
+          <li><b class="tag">::after</b>La poignée blanche, déplacée par <code>translateX(20px)</code> quand c'est coché.</li>
+          <li><b class="tag">&lt;label&gt;</b>Cliquer n'importe où sur le libellé bascule l'interrupteur.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Réagir au changement dans votre script : l'événement change et la propriété checked.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>maCase.addEventListener('change', function () {
+  console.log(maCase.checked);  // true / false
+});</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Le focus clavier reste visible (<code>:focus-visible</code> dans la démo).</li>
+          <li>Le libellé dit ce que contrôle l'interrupteur.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>width</code>/<code>height</code> de la piste et la distance <code>translateX</code>.</li>
+          <li>Les couleurs off (<code>#bbb</code>) et on (<code>var(--link)</code>).</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

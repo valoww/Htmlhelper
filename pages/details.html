@@ -141,6 +141,34 @@
   &lt;p&gt;CSS décrit l'apparence : couleurs, mise en page, animations.&lt;/p&gt;
 &lt;/details&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;details&gt;/&lt;summary&gt;</b>Ouvert/fermé natif, sans JS, avec focus clavier et Échap gérés par le navigateur.</li>
+          <li><b class="tag">open</b>Attribut booléen : présent = ouvert au chargement.</li>
+          <li><b class="tag">style</b>Bordure + fond distinguent les blocs dépliables.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Des accordéons exclusifs (un seul ouvert à la fois) : l'attribut name, récent mais supporté.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;details name="faq"&gt;
+  &lt;summary&gt;Question 1&lt;/summary&gt;&lt;p&gt;…&lt;/p&gt;
+&lt;/details&gt;
+&lt;details name="faq"&gt;
+  &lt;summary&gt;Question 2&lt;/summary&gt;&lt;p&gt;…&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Le <code>&lt;summary&gt;</code> doit résumer exactement le contenu caché.</li>
+          <li>N'y cachez pas une information essentielle (invisible à l'impression).</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le style du <code>summary</code> (gras, curseur, chevron).</li>
+          <li><code>margin</code> entre les blocs.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -134,6 +134,30 @@
 &lt;span class="badge badge-amber"&gt;En revue&lt;/span&gt;
 &lt;span class="badge badge-gray"&gt;Brouillon&lt;/span&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;span class="badge"&gt;</b>Un élément en ligne : se pose dans un titre, un tableau, à côté d'un nom.</li>
+          <li><b class="tag">.badge-xxx</b>Une classe par couleur ; le texte reste le porteur du sens.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Le badge de notification avec compteur, à coller sur une icône.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;span style="position:relative;"&gt;🔔
+  &lt;span class="badge badge-red" style="position:absolute; top:-6px; right:-8px;"&gt;3&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Le texte du badge doit se lire seul (« Urgent ») : la couleur ne porte pas le sens seule.</li>
+          <li>1 à 2 mots maximum.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>font-size</code> et <code>padding</code> pour la taille.</li>
+          <li>Les couleurs : une palette de 4-5 variantes maximum.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

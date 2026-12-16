@@ -132,6 +132,29 @@
   &lt;figcaption&gt;Légende de l'image.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;img src alt&gt;</b>src = le fichier, alt = la description pour ceux qui ne la voient pas.</li>
+          <li><b class="tag">&lt;figure&gt;/&lt;figcaption&gt;</b>Le couple image + légende, sémantique.</li>
+          <li><b class="tag">max-width: 100%</b>Empêche l'image de déborder de son conteneur sur mobile.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Deux attributs qui changent tout : les dimensions (fini les sauts de page) et le chargement différé.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;img src="photo.jpg" alt="…" width="600" height="300" loading="lazy"&gt;</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Un <code>alt</code> qui décrit l'apport de l'image, ou <code>alt=""</code> si elle est purement décorative.</li>
+          <li>N'inscrivez jamais du texte important uniquement dans l'image.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li><code>border-radius</code> et <code>object-fit: cover</code> pour un cadrage net.</li>
+          <li><code>filter</code> (ex. <code>grayscale(1)</code>) pour un style rapide.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

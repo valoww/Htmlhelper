@@ -144,6 +144,31 @@
     .addEventListener('click', () =&gt; document.getElementById('ma-modale').close());
 &lt;/script&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">&lt;dialog&gt;</b>La fenêtre native : focus piégé dedans, Échap pour fermer, arrière-plan bloqué.</li>
+          <li><b class="tag">showModal() / close()</b>Les deux seules méthodes nécessaires.</li>
+          <li><b class="tag">::backdrop</b>Le voile sombre derrière la fenêtre, stylable en CSS.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Fermer la modale en cliquant sur le voile sombre.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>maModale.addEventListener("click", function (e) {
+  if (e.target === maModale) maModale.close();
+});</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>La modale native gère le focus : ne le recodez pas à la main.</li>
+          <li>Un <code>&lt;h3&gt;</code> (ou h2) titre la fenêtre : les lecteurs d'écran l'annoncent.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La largeur <code>max-width</code> et le <code>border-radius</code>.</li>
+          <li>L'opacité du <code>::backdrop</code>.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

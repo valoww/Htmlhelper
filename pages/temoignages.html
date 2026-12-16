@@ -153,6 +153,30 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.testimonial-grid</b>La grille responsive : 1, 2 ou 3 colonnes selon la largeur.</li>
+          <li><b class="tag">.stars</b>Les étoiles sont du texte (★) : couleur via <code>color</code>, pas d'image.</li>
+          <li><b class="tag">.author</b>L'identification : avatar, nom, rôle — ce qui rend l'avis crédible.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un carrousel simple : faire défiler les témoignages toutes les 5 secondes (bonus JS).</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>var t = document.querySelectorAll(".testimonial");
+setInterval(function () { /* affiche le suivant */ }, 5000);</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>N'affichez que de vrais avis, avec le nom de leur auteur.</li>
+          <li>Si les étoiles portent une note, ajoutez-la en texte (« 4,5/5 »).</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La couleur des étoiles (<code>color</code>).</li>
+          <li>Le <code>gap</code> et le fond des cartes.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

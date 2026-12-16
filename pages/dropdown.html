@@ -148,6 +148,29 @@
   .dropdown .menu a { display: block; padding: .4rem 1rem; }
 &lt;/style&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.dropdown</b>Le repère <code>position: relative</code> autour du bouton.</li>
+          <li><b class="tag">.menu</b><code>position: absolute</code> sous le bouton ; caché par défaut.</li>
+          <li><b class="tag">:hover / :focus-within</b>Ouverture à la souris ET au clavier : les deux sélecteurs ensemble.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Un menu aligné à droite (pour les derniers éléments d'une navbar, éviter le débordement).</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.dropdown .menu { left: auto; right: 0; }</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li><code>:focus-within</code> est indispensable : le survol seul exclut le clavier et le tactile.</li>
+          <li>Des vrais <code>&lt;a&gt;</code> dans le menu.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>La largeur minimale du menu et son <code>box-shadow</code>.</li>
+          <li>L'animation d'apparition (opacity + translateY).</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

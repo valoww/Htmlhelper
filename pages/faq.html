@@ -146,6 +146,30 @@
   &lt;/details&gt;
 &lt;/section&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.faq-item</b>La séparation fine entre questions (pointillés).</li>
+          <li><b class="tag">&lt;details&gt;</b>Chaque question est un dépliable natif : zéro JS.</li>
+          <li><b class="tag">style inline</b>Ici on neutralise la bordure du bloc details pour n'avoir que la séparation.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Des boutons « tout ouvrir / tout fermer » : une boucle sur les details.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>document.querySelectorAll(".faq details")
+  .forEach(d =&gt; d.open = true);   // ou false</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Formulez la question comme l'utilisateur la poserait.</li>
+          <li>Une réponse utile par question — sinon supprimez la question.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>L'espacement entre questions (<code>padding</code>).</li>
+          <li>L'icône chevron du <code>summary</code> si vous la personnalisez.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

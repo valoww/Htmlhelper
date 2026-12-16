@@ -137,6 +137,33 @@
   &lt;button class="btn btn-border"&gt;En savoir plus&lt;/button&gt;
 &lt;/section&gt;</code></pre>
       </div>
+      <div class="detail">
+        <h3 class="detail-title">📖 Le code expliqué</h3>
+        <ul class="exp-list">
+          <li><b class="tag">.page-hero</b>La section : dégradé + texte centré + padding généreux.</li>
+          <li><b class="tag">&lt;h3&gt;/&lt;p&gt;</b>L'accroche et la proposition de valeur en une phrase.</li>
+          <li><b class="tag">.btn-white / .btn-border</b>Deux niveaux d'action : principale et secondaire.</li>
+        </ul>
+        <h3 class="detail-title">🎛️ Variantes utiles</h3>
+        <p class="var-txt">Une image de fond avec un voile sombre pour garder le texte lisible.</p>
+        <div class="code-wrap"><span class="lang">code</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>.page-hero {
+  background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+              url("fond.jpg") center/cover;
+  color: #fff;
+}</code></pre>
+        </div>
+        <h3 class="detail-title">♿ Accessibilité</h3>
+        <ul class="detail-ul">
+          <li>Vérifiez le contraste texte/fond : l'erreur n°1 des héros.</li>
+          <li>Un seul appel à l'action principal : le second bouton est secondaire visuellement.</li>
+        </ul>
+        <h3 class="detail-title">🎨 Personnalisation rapide</h3>
+        <ul class="detail-ul">
+          <li>Le dégradé (<code>linear-gradient</code>) : vos deux couleurs de marque.</li>
+          <li>Le <code>padding</code> : l'espace fait le premium.</li>
+        </ul>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>
