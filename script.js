@@ -144,7 +144,7 @@
     searchInput.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
         e.preventDefault();
-        location.href = 'index.html?q=' + encodeURIComponent(searchInput.value);
+        location.href = '../index.html?q=' + encodeURIComponent(searchInput.value);
       }
     });
   }

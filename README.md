@@ -8,11 +8,12 @@ Un **vrai site multi-pages** façon wiki (style DokuWiki / wiki Batocera) pour a
 ├── index.html        ← accueil : parcours débutant + sommaire de tous les articles
 ├── style.css         ← styles partagés par toutes les pages
 ├── script.js         ← interactions partagées (copier, quiz, éditeurs, constructeur…)
-├── parcours.html     ← crée ton premier site en 5 étapes
-├── exo-*.html, quiz.html  ← 5 exercices interactifs + quiz
-├── constructeur.html ← constructeur de page en glisser-déposer
-├── g-*.html          ← 7 guides (HTML, CSS, JS, fichiers, responsive, publication, a11y)
-└── *.html            ← 42 blocs, chacun sur sa page
+└── pages/            ← tous les articles, chacun sur sa page
+    ├── parcours.html     ← crée ton premier site en 5 étapes
+    ├── exo-*.html, quiz.html  ← 5 exercices interactifs + quiz
+    ├── constructeur.html ← constructeur de page en glisser-déposer
+    ├── g-*.html          ← 7 guides (HTML, CSS, JS, fichiers, responsive, publication, a11y)
+    └── *.html            ← 42 blocs, chacun sur sa page
 ```
 
 ## Contenu
