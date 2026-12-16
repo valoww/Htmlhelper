@@ -4,6 +4,7 @@ Une page HTML unique et autonome, présentée **comme un wiki** (style DokuWiki 
 
 ## Fonctionnalités
 
+- **5 guides explicatifs** : structure d'une page HTML, le CSS, le JavaScript, l'organisation des fichiers, le responsive
 - **25 blocs** classés par catégories dans la sidebar : Composants, Contenu, Formulaires, Navigation, Mise en page
 - **Recherche instantanée** qui filtre les articles et les liens de la sidebar
 - **Copie en un clic** du code de chaque bloc

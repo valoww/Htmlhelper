@@ -422,6 +422,14 @@
 <div class="wiki-body">
 
   <aside class="sidebar">
+    <h3>Guides</h3>
+    <ul>
+      <li><a href="#g-structure">Structure d'une page HTML</a></li>
+      <li><a href="#g-css">Le CSS : le style</a></li>
+      <li><a href="#g-js">Le JavaScript : l'interactivité</a></li>
+      <li><a href="#g-fichiers">Organiser ses fichiers</a></li>
+      <li><a href="#g-responsive">Le responsive</a></li>
+    </ul>
     <h3>Composants</h3>
     <ul>
       <li><a href="#boutons">Boutons</a></li>
@@ -467,9 +475,179 @@
   <main class="content">
 
     <h1 class="page-title">Bienvenue dans la documentation HtmlHelper</h1>
-    <p class="page-intro">Sélectionnez un bloc dans le menu de gauche (en haut sur mobile) ou utilisez la zone de recherche en haut à droite. Chaque page présente la démo puis le code à copier. Comme sur un wiki, la navigation est hiérarchique par catégories.</p>
+    <p class="page-intro">Deux façons d'apprendre ici : les <a href="#g-structure"><strong>guides</strong></a> qui expliquent comment fonctionne le HTML, le CSS et le JavaScript, puis les <strong>25 blocs</strong> prêts à copier, classés par catégories. Utilisez le menu à gauche (en haut sur mobile) ou la recherche en haut à droite. Chaque page montre la démo puis le code.</p>
 
     <p class="no-result" id="no-result">Aucun bloc ne correspond à votre recherche.</p>
+
+    <article class="bloc" id="g-structure">
+      <header><h2>Guide : la structure d'une page HTML</h2><span class="cat">Guides</span></header>
+      <p class="desc">Le squelette commun à toutes les pages web : chaque balise a un rôle précis.</p>
+      <p>Une page HTML est toujours construite sur le même modèle. Le <code>DOCTYPE</code> indique au navigateur qu'il s'agit de HTML moderne. La balise <code>&lt;html lang="fr"&gt;</code> englobe tout, avec la langue de la page. Dans le <code>&lt;head&gt;</code> se trouvent les informations invisibles pour le visiteur : encodage, titre de l'onglet, lien vers le CSS. Dans le <code>&lt;body&gt;</code>, tout ce qui s'affiche à l'écran.</p>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;!-- Largeur de l'écran sur mobile : indispensable pour le responsive --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title>Le titre affiché dans l'onglet du navigateur&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Ce que voit le visiteur&lt;/h1&gt;
+    &lt;p&gt;Tout le contenu visible va ici.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <p><strong>À retenir :</strong> les balises vont généralement par paires (une ouvrante, une fermante : <code>&lt;p&gt;…&lt;/p&gt;</code>), et certaines sont auto-fermantes comme <code>&lt;img&gt;</code> ou <code>&lt;br&gt;</code>. L'imbrication doit être respectée : la dernière balise ouverte est la première fermée.</p>
+      <p class="doc-info">guide/structure.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="g-css">
+      <header><h2>Guide : le CSS, ou comment styliser</h2><span class="cat">Guides</span></header>
+      <p class="desc">Trois façons d'appliquer du style, les sélecteurs, et la logique d'une règle CSS.</p>
+      <p>Le CSS décrit l'<strong>apparence</strong> : couleurs, tailles, espacements, mise en page. Une règle CSS se lit : <em>sélecteur { propriété : valeur ; }</em>. Le sélecteur dit <em>à qui</em> s'applique le style, les propriétés disent <em>quoi</em> changer.</p>
+      <div class="code-wrap"><span class="lang">css</span><button class="copy-btn">Copier</button>
+        <pre><code>/* Sélecteur de balise : tous les &lt;p&gt; */
+p {
+  color: #333;
+  font-size: 16px;
+}
+
+/* Sélecteur de classe : tous les éléments class="btn" */
+.btn {
+  background: #2b6da0;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+
+/* Sélecteur d'identifiant : l'élément unique id="menu" */
+#menu {
+  background: #f5f5f5;
+}</code></pre>
+      </div>
+      <p>Il existe <strong>trois façons</strong> d'inclure du CSS :</p>
+      <ul>
+        <li><strong>Feuille externe</strong> (recommandé) : un fichier <code>style.css</code> relié par <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> dans le <code>&lt;head&gt;</code> ;</li>
+        <li><strong>Bloc interne</strong> : entre <code>&lt;style&gt;…&lt;/style&gt;</code> dans le <code>&lt;head&gt;</code> (c'est ce que fait cette page) ;</li>
+        <li><strong>En ligne</strong> : dans l'attribut <code>style="…"</code> d'une balise, à réserver aux petits ajustements.</li>
+      </ul>
+      <p>Une astuce utile : les <strong>variables CSS</strong>, déclarées sur <code>:root</code>, permettent de définir une couleur ou une taille une seule fois et de la réutiliser partout :</p>
+      <div class="demo">
+        <p class="demo-label">Résultat</p>
+        <button class="btn btn-primary">Bouton stylé en CSS</button>
+      </div>
+      <div class="code-wrap"><span class="lang">css</span><button class="copy-btn">Copier</button>
+        <pre><code>:root {
+  --link: #2b6da0;      /* une seule fois… */
+}
+.btn-primary {
+  background: var(--link);  /* …réutilisable partout */
+}</code></pre>
+      </div>
+      <p class="doc-info">guide/css.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="g-js">
+      <header><h2>Guide : le JavaScript, ou comment rendre interactif</h2><span class="cat">Guides</span></header>
+      <p class="desc">La balise script, la sélection d'éléments dans la page et les événements.</p>
+      <p>Le JavaScript rend la page <strong>vivante</strong> : réagir à un clic, modifier le texte, valider un formulaire. Le code s'écrit dans une balise <code>&lt;script&gt;</code>, placée en général juste avant la fermeture du <code>&lt;body&gt;</code> pour que la page soit déjà chargée.</p>
+      <p>Le schéma classique tient en trois étapes : <strong>sélectionner</strong> un élément avec <code>querySelector</code>, <strong>écouter</strong> un événement avec <code>addEventListener</code>, puis <strong>réagir</strong> en modifiant la page.</p>
+      <div class="demo">
+        <p class="demo-label">Résultat : cliquez !</p>
+        <button class="btn btn-primary" id="demo-count">Cliqué 0 fois</button>
+      </div>
+      <div class="code-wrap"><span class="lang">html + js</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;button id="demo-count"&gt;Cliqué 0 fois&lt;/button&gt;
+
+&lt;script&gt;
+  // 1. Sélectionner l'élément
+  var bouton = document.querySelector('#demo-count');
+  var compteur = 0;
+
+  // 2. Écouter l'événement "click"…
+  bouton.addEventListener('click', function () {
+    // 3. …et réagir
+    compteur = compteur + 1;
+    bouton.textContent = 'Cliqué ' + compteur + ' fois';
+  });
+&lt;/script&gt;</code></pre>
+      </div>
+      <p><strong>Quelques repères :</strong> <code>document.querySelector('.classe')</code> renvoie le premier élément correspondant, <code>querySelectorAll</code> les renvoie tous. Les événements les plus utilisés sont <code>click</code>, <code>input</code> (pendant la frappe) et <code>submit</code> (envoi d'un formulaire). Pour modifier du texte : <code>element.textContent</code> ; pour changer un style : <code>element.style.color = 'red'</code>.</p>
+      <p class="doc-info">guide/javascript.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="g-fichiers">
+      <header><h2>Guide : organiser ses fichiers</h2><span class="cat">Guides</span></header>
+      <p class="desc">Séparer HTML, CSS et JS dans trois fichiers, et les relier entre eux.</p>
+      <p>Pour un vrai projet, on sépare les trois langages dans trois fichiers : le contenu dans <code>index.html</code>, le style dans <code>style.css</code>, l'interactivité dans <code>script.js</code>. C'est plus lisible et réutilisable. Cette page tient dans un seul fichier pour rester facile à copier, mais voici la structure recommandée :</p>
+      <div class="code-wrap"><span class="lang">structure</span><button class="copy-btn">Copier</button>
+        <pre><code>mon-site/
+├── index.html     ← le contenu
+├── style.css      ← l'apparence
+└── script.js      ← l'interactivité</code></pre>
+      </div>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mon site&lt;/title&gt;
+    &lt;!-- Relier le CSS : dans le head --&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Mon site&lt;/h1&gt;
+
+    &lt;!-- Relier le JS : avant la fin du body --&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <p><strong>Point important :</strong> les chemins sont relatifs au fichier HTML. Si le CSS est dans un sous-dossier, on écrit <code>href="css/style.css"</code>. Une page HTML ne s'ouvre pas besoin d'un serveur pour un site statique : un double-clic sur <code>index.html</code> suffit, mais on peut aussi lancer <code>python3 -m http.server</code> dans le dossier puis ouvrir <code>http://localhost:8000</code>.</p>
+      <p class="doc-info">guide/fichiers.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="g-responsive">
+      <header><h2>Guide : le responsive (mobile &amp; ordinateur)</h2><span class="cat">Guides</span></header>
+      <p class="desc">Faire en sorte que la page s'adapte à tous les écrans : viewport, media queries, flexbox et grid.</p>
+      <p>Un site <strong>responsive</strong> s'adapte à la taille de l'écran. Trois ingrédients suffisent pour la plupart des pages :</p>
+      <p><strong>1. La balise viewport</strong> dans le <code>&lt;head&gt;</code>, sans laquelle les mobiles affichent une version miniature :</p>
+      <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
+        <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+      </div>
+      <p><strong>2. Les media queries</strong> : elles appliquent du CSS seulement sous (ou au-dessus d') une certaine largeur d'écran :</p>
+      <div class="code-wrap"><span class="lang">css</span><button class="copy-btn">Copier</button>
+        <pre><code>/* Par défaut : côte à côte */
+.contenu { display: flex; gap: 2rem; }
+
+/* Écran étroit (mobile) : empilé */
+@media (max-width: 700px) {
+  .contenu { flex-direction: column; }
+  .sidebar { width: 100%; }
+}</code></pre>
+      </div>
+      <p><strong>3. Flexbox et Grid</strong> pour la mise en page : <code>display: flex</code> aligne des éléments en ligne (ou colonne) et <code>display: grid</code> crée des grilles qui se replient automatiquement :</p>
+      <div class="demo">
+        <p class="demo-label">Résultat : grille qui s'adapte à la largeur</p>
+        <div class="card-grid">
+          <div class="card"><div class="card-body"><h3>Carte 1</h3></div></div>
+          <div class="card"><div class="card-body"><h3>Carte 2</h3></div></div>
+          <div class="card"><div class="card-body"><h3>Carte 3</h3></div></div>
+        </div>
+      </div>
+      <div class="code-wrap"><span class="lang">css</span><button class="copy-btn">Copier</button>
+        <pre><code>.card-grid {
+  display: grid;
+  /* des colonnes de 230px minimum, qui se répartissent l'espace */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}</code></pre>
+      </div>
+      <p>Cette page utilise exactement ces techniques : la sidebar passe au-dessus du contenu sur mobile grâce à une media query à 860 px.</p>
+      <p class="doc-info">guide/responsive.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
 
     <article class="bloc" id="boutons">
       <header><h2>Boutons</h2><span class="cat">Composants</span></header>
@@ -1191,6 +1369,16 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
       });
     });
   });
+
+  // Démo du guide JavaScript : compteur de clics
+  var compteurBtn = document.querySelector('#demo-count');
+  if (compteurBtn) {
+    var compteur = 0;
+    compteurBtn.addEventListener('click', function () {
+      compteur++;
+      compteurBtn.textContent = 'Cliqué ' + compteur + ' fois';
+    });
+  }
 
   // Recherche : filtre les articles et les liens de la sidebar
   var articles = Array.prototype.slice.call(document.querySelectorAll('article.bloc'));
