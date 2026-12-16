@@ -323,6 +323,50 @@
   .quiz-opt.bad { background: #f7e3e3; border-color: #b23b3b; color: #933; }
   .quiz-fb { font-size: .9rem; font-weight: 600; margin-top: .5rem !important; min-height: 1.2em; }
 
+  /* ===== Encadré intégration ===== */
+  .integrate {
+    border: 1px solid #dce8f2;
+    background: #f0f6fb;
+    border-radius: 3px;
+    padding: .8rem 1.1rem;
+    margin: 1.1rem 0;
+    font-size: .92rem;
+  }
+  .integrate .demo-label { color: #1d507a; margin-bottom: .45rem; }
+  .integrate ol { margin: 0; padding-left: 1.3rem; }
+  .integrate li { margin: .25rem 0; }
+
+  /* ===== Éditeur interactif (exercices) ===== */
+  .playground { margin-top: 1.1rem; }
+  .pg-code {
+    width: 100%;
+    min-height: 220px;
+    font-family: Consolas, "DejaVu Sans Mono", Monaco, monospace;
+    font-size: .85rem;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: .8rem;
+    background: #fffdf5;
+    white-space: pre;
+    overflow: auto;
+    resize: vertical;
+  }
+  .pg-code:focus { outline: none; border-color: var(--link); }
+  .pg-actions { margin: .5rem 0; }
+  .pg-fb { font-size: .9rem; font-weight: 600; min-height: 1.3em; margin: .4rem 0; }
+  .pg-fb.ok { color: #2e732e; }
+  .pg-fb.ko { color: #933; }
+  .pg-preview {
+    width: 100%;
+    min-height: 220px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: #fff;
+    display: none;
+  }
+  .pg-preview.show { display: block; }
+
   /* ===== Constructeur de page ===== */
   .builder { display: flex; gap: 1.4rem; align-items: flex-start; }
   .mb-palette { width: 225px; flex: none; display: flex; flex-direction: column; gap: .35rem; }
@@ -487,12 +531,37 @@
   .pagination a:hover { border-color: var(--link); }
   .pagination .active a { background: var(--link); border-color: var(--link-dark); color: #fff; text-decoration: none; }
 
-  .switch { position: relative; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; font-size: .95rem; }
-  .switch input { position: absolute; opacity: 0; }
-  .switch .track { width: 42px; height: 22px; background: #bbb; border-radius: 999px; position: relative; transition: background .2s; flex: none; }
-  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform .2s; }
-  .switch input:checked + .track { background: var(--link); }
-  .switch input:checked + .track::after { transform: translateX(20px); }
+  .switch { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; font-size: .95rem; }
+  .switch-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    flex: none;
+    background: #bbb;
+    border: none;
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+    transition: background .2s;
+    vertical-align: middle;
+  }
+  .switch-input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    transition: transform .2s;
+  }
+  .switch-input:checked { background: var(--link); }
+  .switch-input:checked::after { transform: translateX(20px); }
+  .switch-input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
   .tooltip { position: relative; display: inline-block; border-bottom: 1px dotted var(--muted); cursor: help; }
   .tooltip .tip {
@@ -925,6 +994,26 @@ p {
       <header><h2>Exercice 1 : ta première page</h2><span class="cat">Exercice</span></header>
       <p class="desc"><strong>Objectif :</strong> écrire le squelette complet d'une page HTML, de mémoire.</p>
       <p>Ouvre un éditeur de texte (Bloc-notes, VS Code…) ou le constructeur. Écris le squelette minimal : doctype, html en français, head avec encodage et titre, body avec un paragraphe. <em>Indice : reprends le <a href="#g-structure">guide structure</a> section par section.</em></p>
+      <div class="playground" data-checks='["<!doctype", "<html", "<head", "<body", "p>"]'>
+        <p class="demo-label">🧪 Éditeur interactif — écris ton code ci-dessous, exécute-le, vérifie-le</p>
+        <textarea class="pg-code" spellcheck="false" rows="12" aria-label="Éditeur de code">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Ma première page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Écris ton contenu ici, par exemple un paragraphe --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <p class="pg-actions">
+          <button type="button" class="btn btn-primary btn-sm pg-run">▶️ Exécuter</button>
+          <button type="button" class="btn btn-sm pg-check">✅ Vérifier mon code</button>
+          <button type="button" class="btn btn-sm pg-reset">↩️ Réinitialiser</button>
+        </p>
+        <p class="pg-fb" aria-live="polite"></p>
+        <iframe class="pg-preview" sandbox="allow-scripts" title="Aperçu du résultat"></iframe>
+      </div>
       <details class="demo-details">
         <summary>✅ Voir la solution</summary>
         <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html</span><button class="copy-btn">Copier</button>
@@ -949,6 +1038,27 @@ p {
       <header><h2>Exercice 2 : enrichis ta page</h2><span class="cat">Exercice</span></header>
       <p class="desc"><strong>Objectif :</strong> ajouter un titre, un paragraphe, une image et un lien dans le body.</p>
       <p>Dans la page de l'exercice 1, ajoute : un titre principal « Mon site », un paragraphe de présentation, une image (tu peux utiliser <code>https://placehold.co/400x200</code>), et un lien vers ton site préféré. <em>Indice : h1, p, img avec un alt, a avec un href.</em></p>
+      <div class="playground" data-checks='["<h1", "<img", "alt\\s*=", "<a", "href\\s*="]'>
+        <p class="demo-label">🧪 Éditeur interactif — écris ton code ci-dessous, exécute-le, vérifie-le</p>
+        <textarea class="pg-code" spellcheck="false" rows="12" aria-label="Éditeur de code">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Exercice 2&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- TODO : un titre h1, un paragraphe,
+         une image avec alt, un lien a href --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <p class="pg-actions">
+          <button type="button" class="btn btn-primary btn-sm pg-run">▶️ Exécuter</button>
+          <button type="button" class="btn btn-sm pg-check">✅ Vérifier mon code</button>
+          <button type="button" class="btn btn-sm pg-reset">↩️ Réinitialiser</button>
+        </p>
+        <p class="pg-fb" aria-live="polite"></p>
+        <iframe class="pg-preview" sandbox="allow-scripts" title="Aperçu du résultat"></iframe>
+      </div>
       <details class="demo-details">
         <summary>✅ Voir la solution</summary>
         <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html</span><button class="copy-btn">Copier</button>
@@ -968,6 +1078,30 @@ p {
       <header><h2>Exercice 3 : un peu de style</h2><span class="cat">Exercice</span></header>
       <p class="desc"><strong>Objectif :</strong> créer un bouton et le styliser avec du CSS intégré.</p>
       <p>Ajoute un <code>&lt;button&gt;Clique-moi&lt;/button&gt;</code> dans ta page, puis un bloc <code>&lt;style&gt;</code> dans le head qui : centre le texte de la page, donne au bouton un fond bleu (<code>#2b6da0</code>), du texte blanc, et des coins arrondis. <em>Indice : revois le <a href="#g-css">guide CSS</a> — sélecteur de balise, background, color, border-radius, text-align.</em></p>
+      <div class="playground" data-checks='["<style", "background", "border-radius", "color\\s*:", "center"]'>
+        <p class="demo-label">🧪 Éditeur interactif — écris ton code ci-dessous, exécute-le, vérifie-le</p>
+        <textarea class="pg-code" spellcheck="false" rows="12" aria-label="Éditeur de code">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;style&gt;
+      /* TODO : centre le texte, style le bouton
+         (fond bleu, texte blanc, coins arrondis) */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Exercice 3&lt;/h1&gt;
+    &lt;button&gt;Clique-moi&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <p class="pg-actions">
+          <button type="button" class="btn btn-primary btn-sm pg-run">▶️ Exécuter</button>
+          <button type="button" class="btn btn-sm pg-check">✅ Vérifier mon code</button>
+          <button type="button" class="btn btn-sm pg-reset">↩️ Réinitialiser</button>
+        </p>
+        <p class="pg-fb" aria-live="polite"></p>
+        <iframe class="pg-preview" sandbox="allow-scripts" title="Aperçu du résultat"></iframe>
+      </div>
       <details class="demo-details">
         <summary>✅ Voir la solution</summary>
         <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html + css</span><button class="copy-btn">Copier</button>
@@ -1002,6 +1136,27 @@ p {
       <header><h2>Exercice 4 : bouton compteur</h2><span class="cat">Exercice</span></header>
       <p class="desc"><strong>Objectif :</strong> rendre le bouton interactif — chaque clic augmente un compteur affiché.</p>
       <p>Ajoute un script à la fin du body : à chaque clic sur le bouton, le texte du bouton doit afficher « Cliqué X fois ». <em>Indice : revois le <a href="#g-js">guide JavaScript</a> — querySelector, addEventListener, une variable compteur, textContent.</em></p>
+      <div class="playground" data-checks='["addEventListener", "click", "textContent", "compteur|counter"]'>
+        <p class="demo-label">🧪 Éditeur interactif — écris ton code ci-dessous, exécute-le, vérifie-le</p>
+        <textarea class="pg-code" spellcheck="false" rows="12" aria-label="Éditeur de code">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Exercice 4&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;button id="mon-bouton"&gt;Cliqué 0 fois&lt;/button&gt;
+    &lt;script&gt;
+      // TODO : sélectionne le bouton, écoute "click",
+      // incrémente un compteur, mets à jour le texte
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <p class="pg-actions">
+          <button type="button" class="btn btn-primary btn-sm pg-run">▶️ Exécuter</button>
+          <button type="button" class="btn btn-sm pg-check">✅ Vérifier mon code</button>
+          <button type="button" class="btn btn-sm pg-reset">↩️ Réinitialiser</button>
+        </p>
+        <p class="pg-fb" aria-live="polite"></p>
+        <iframe class="pg-preview" sandbox="allow-scripts" title="Aperçu du résultat"></iframe>
+      </div>
       <details class="demo-details">
         <summary>✅ Voir la solution</summary>
         <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html + js</span><button class="copy-btn">Copier</button>
@@ -1025,6 +1180,26 @@ p {
       <header><h2>Exercice 5 : mini formulaire</h2><span class="cat">Exercice</span></header>
       <p class="desc"><strong>Objectif :</strong> créer un formulaire de contact avec des labels bien reliés.</p>
       <p>Crée un formulaire : champ « Nom », champ « E-mail », zone de message, et bouton « Envoyer ». Chaque champ doit avoir un <code>&lt;label&gt;</code> relié par un <code>for</code> et un <code>id</code> identiques. <em>Indice : reprends le bloc <a href="#formulaires">Formulaire</a> comme modèle, et souviens-toi du <a href="#g-accessibilite">guide accessibilité</a>.</em></p>
+      <div class="playground" data-checks='["<form", "<label", "for\\s*=", "<textarea", "email"]'>
+        <p class="demo-label">🧪 Éditeur interactif — écris ton code ci-dessous, exécute-le, vérifie-le</p>
+        <textarea class="pg-code" spellcheck="false" rows="12" aria-label="Éditeur de code">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Exercice 5&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;form&gt;
+      &lt;!-- TODO : nom, e-mail, message + bouton Envoyer,
+           chaque champ relié à son label (for / id) --&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <p class="pg-actions">
+          <button type="button" class="btn btn-primary btn-sm pg-run">▶️ Exécuter</button>
+          <button type="button" class="btn btn-sm pg-check">✅ Vérifier mon code</button>
+          <button type="button" class="btn btn-sm pg-reset">↩️ Réinitialiser</button>
+        </p>
+        <p class="pg-fb" aria-live="polite"></p>
+        <iframe class="pg-preview" sandbox="allow-scripts" title="Aperçu du résultat"></iframe>
+      </div>
       <details class="demo-details">
         <summary>✅ Voir la solution</summary>
         <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html</span><button class="copy-btn">Copier</button>
@@ -1096,6 +1271,14 @@ p {
 &lt;button class="btn btn-primary btn-sm"&gt;Petit&lt;/button&gt;
 &lt;a class="btn btn-primary" href="https://exemple.com"&gt;Lien-bouton&lt;/a&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les <code>&lt;button&gt;</code> à l'endroit voulu dans le <code>&lt;body&gt;</code>.</li>
+          <li><strong>CSS :</strong> copie les règles <code>.btn</code>, <code>.btn-primary</code>… de la démo dans ton fichier <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire — un <code>&lt;button type="button"&gt;</code> et un <code>&lt;a&gt;</code> fonctionnent sans script.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/boutons.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1126,6 +1309,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
 &lt;p&gt;&lt;small&gt;Texte secondaire en petit.&lt;/small&gt;&lt;/p&gt;
 &lt;hr&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les balises directement dans le <code>&lt;body&gt;</code>.</li>
+          <li><strong>CSS :</strong> les styles de la démo (<code>.lead</code>, <code>mark</code>, <code>kbd</code>) sont optionnels : copie seulement ceux qui te plaisent.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/texte.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1178,6 +1369,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;li&gt;Mise en production&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la liste dans le <code>&lt;body&gt;</code>.</li>
+          <li><strong>CSS :</strong> le navigateur style déjà les listes ; ajoute juste des marges si tu veux (<code>li { margin: .25rem 0 }</code>).</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/listes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1195,6 +1394,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   Le meilleur moyen de prédire le futur, c'est de l'inventer.
   &lt;footer&gt;— Alan Kay&lt;/footer&gt;
 &lt;/blockquote&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;blockquote&gt;</code> dans le contenu de ta page.</li>
+          <li><strong>CSS :</strong> copie la règle <code>blockquote</code> de la démo (bordure + fond) dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/citations.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1227,6 +1434,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     &lt;tr&gt;&lt;td&gt;&amp;lt;div&amp;gt;&lt;/td&gt;&lt;td&gt;Conteneur générique&lt;/td&gt;&lt;td&gt;Neutre&lt;/td&gt;&lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;table&gt;</code> où tu veux dans le <code>&lt;body&gt;</code>.</li>
+          <li><strong>CSS :</strong> sans CSS un tableau s'affiche sans bordures : copie les règles <code>th</code>, <code>td</code> de la démo.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/tableaux.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1275,6 +1490,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
 &lt;/form&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;form&gt;</code> et ajoute-lui <code>action="/envoi"</code> et <code>method="post"</code> pour l'envoi.</li>
+          <li><strong>CSS :</strong> copie les règles <code>label</code> et <code>input</code> de la démo pour un rendu propre.</li>
+          <li><strong>JS :</strong> pour traiter l'envoi côté navigateur : <code>form.addEventListener('submit', …)</code> (voir <a href="#g-js">guide JS</a>). Sans JS, le navigateur envoie les données à l'URL <code>action</code>.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/formulaires.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1310,6 +1533,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la grille <code>.card-grid</code> et ses cartes dans le <code>&lt;body&gt;</code>.</li>
+          <li><strong>CSS :</strong> copie <code>.card-grid</code>, <code>.card</code> et <code>.card-body</code> dans <code>style.css</code> — la grille s'adapte seule à la largeur.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/cartes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1332,6 +1563,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;a href="/contact"&gt;Contact&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;nav&gt;</code> juste après <code>&lt;body&gt;</code>, en haut de page.</li>
+          <li><strong>CSS :</strong> copie <code>.navbar-demo</code> (renomme les classes comme tu veux) dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire ; un menu hamburger réactif demanderait un peu de JS.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/navigation.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1349,6 +1588,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;img src="image.jpg" alt="Description de l'image"&gt;
   &lt;figcaption&gt;Légende de l'image.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la <code>&lt;figure&gt;</code> dans ton contenu, avec le chemin de ton image dans <code>src</code>.</li>
+          <li><strong>CSS :</strong> <code>img { max-width: 100% }</code> suffit à éviter que l'image ne dépasse sur mobile.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/images.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1370,6 +1617,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;span class="badge badge-amber"&gt;En revue&lt;/span&gt;
 &lt;span class="badge badge-gray"&gt;Brouillon&lt;/span&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les <code>&lt;span class="badge…"&gt;</code> dans un titre, un tableau, une carte…</li>
+          <li><strong>CSS :</strong> copie les règles <code>.badge</code> et ses variantes de couleur dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/badges.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1387,6 +1642,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;div class="alert alert-success"&gt;Succès : vos modifications ont été enregistrées.&lt;/div&gt;
 &lt;div class="alert alert-warn"&gt;Attention : cette action est irréversible.&lt;/div&gt;
 &lt;div class="alert alert-error"&gt;Erreur : le fichier n'a pas pu être enregistré.&lt;/div&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les <code>&lt;div class="alert…"&gt;</code> en haut de ta page ou dans ton contenu.</li>
+          <li><strong>CSS :</strong> copie les règles <code>.alert</code> et ses variantes dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> pour les rendre fermables : ajoute un bouton ✕ et <code>maDiv.remove()</code> au clic.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/alertes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1409,6 +1672,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
 &lt;!-- Barre personnalisée (CSS) --&gt;
 &lt;div class="bar"&gt;&lt;span style="width: 45%;"&gt;&lt;/span&gt;&lt;/div&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code> ou la barre <code>.bar</code> dans ta page.</li>
+          <li><strong>CSS :</strong> seuls <code>progress</code>/<code>meter</code> fonctionnent sans CSS ; la barre <code>.bar</code> a besoin de ses règles.</li>
+          <li><strong>JS :</strong> pour animer : <code>document.getElementById('dl').value = 80</code>, ou change la <code>width</code> du <code>&lt;span&gt;</code> de la barre personnalisée.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/progression.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1437,6 +1708,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;p&gt;CSS décrit l'apparence : couleurs, mise en page, animations.&lt;/p&gt;
 &lt;/details&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les <code>&lt;details&gt;</code> dans ton contenu.</li>
+          <li><strong>CSS :</strong> optionnel — la démo ajoute bordure et fond via <code>.demo-details</code>.</li>
+          <li><strong>JS :</strong> aucun : c'est une balise native, l'ouverture/fermeture marche toute seule.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/details.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1456,6 +1735,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &amp;lt;head&amp;gt;&amp;lt;title&amp;gt;Exemple&amp;lt;/title&amp;gt;&amp;lt;/head&amp;gt;
   &amp;lt;body&amp;gt;&amp;lt;p&amp;gt;Bonjour !&amp;lt;/p&amp;gt;&amp;lt;/body&amp;gt;
 &amp;lt;/html&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;pre&gt;&lt;code&gt;</code> dans ta page, en échappant les chevrons (<code>&amp;lt;</code> pour <code>&lt;</code>).</li>
+          <li><strong>CSS :</strong> copie le style <code>pre</code> de la démo (fond sombre, scroll horizontal).</li>
+          <li><strong>JS :</strong> aucun ; pour la coloration syntaxique, une bibliothèque comme Prism.js le fait en une ligne.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/code.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1478,6 +1765,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;a href="/blog"&gt;Blog&lt;/a&gt; /
   &lt;span&gt;Apprendre le HTML&lt;/span&gt;
 &lt;/nav&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;nav&gt;</code> en haut de ta page, sous la barre de navigation.</li>
+          <li><strong>CSS :</strong> copie <code>.breadcrumb</code> pour espacer les séparateurs.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/fil-dariane.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1503,6 +1798,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;li&gt;&lt;a href="?page=2" aria-label="Page suivante"&gt;›&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;ul class="pagination"&gt;</code> sous ta liste ou ton tableau.</li>
+          <li><strong>CSS :</strong> copie les règles <code>.pagination</code> de la démo.</li>
+          <li><strong>JS :</strong> les liens pointent vers <code>?page=2</code> (côté serveur) ; pour paginer une liste locale en JS, cache/affiche les éléments au clic.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/pagination.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1511,23 +1814,51 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
       <p class="desc">Un interrupteur on/off stylé à partir d'une simple case à cocher.</p>
       <div class="demo">
         <label class="switch">
-          <input type="checkbox" checked>
-          <span class="track"></span>
+          <input type="checkbox" class="switch-input" checked>
           Notifications par e-mail
         </label>
         <br>
         <label class="switch">
-          <input type="checkbox">
-          <span class="track"></span>
+          <input type="checkbox" class="switch-input">
           Mode sombre
         </label>
       </div>
       <div class="code-wrap"><span class="lang">html</span><button class="copy-btn">Copier</button>
         <pre><code>&lt;label class="switch"&gt;
-  &lt;input type="checkbox" checked&gt;
-  &lt;span class="track"&gt;&lt;/span&gt;
+  &lt;input type="checkbox" class="switch-input" checked&gt;
   Notifications par e-mail
-&lt;/label&gt;</code></pre>
+&lt;/label&gt;
+
+&lt;style&gt;
+  /* La case elle-même devient l'interrupteur */
+  .switch-input {
+    appearance: none;
+    width: 44px; height: 24px;
+    border-radius: 999px; background: #bbb;
+    position: relative; cursor: pointer;
+    transition: background .2s;
+  }
+  .switch-input::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; transition: transform .2s;
+  }
+  .switch-input:checked { background: #2b6da0; }
+  .switch-input:checked::after { transform: translateX(20px); }
+&lt;/style&gt;
+
+&lt;script&gt;
+  // Réagir au changement :
+  // maCase.addEventListener('change', () =&gt; console.log(maCase.checked));
+&lt;/script&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;label class="switch"&gt;</code> dans un formulaire ou une page de réglages.</li>
+          <li><strong>CSS :</strong> copie les règles <code>.switch</code> et <code>.switch-input</code> — c'est le CSS qui dessine l'interrupteur.</li>
+          <li><strong>JS :</strong> pour réagir : <code>maCase.addEventListener('change', …)</code> et lis <code>maCase.checked</code>.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/interrupteur.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1548,6 +1879,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;!-- .tooltip .tip { position: absolute; bottom: 130%;
      left: 50%; transform: translateX(-50%); opacity: 0; } --&gt;
 &lt;!-- .tooltip:hover .tip { opacity: 1; } --&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> enveloppe le mot à expliquer dans le <code>&lt;span class="tooltip"&gt;</code>.</li>
+          <li><strong>CSS :</strong> copie <code>.tooltip</code> et <code>.tooltip .tip</code> — l'affichage se fait au survol, en pur CSS.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/infobulle.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1592,6 +1931,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   });
 &lt;/script&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la structure <code>.tabs</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.tabs</code>, <code>.tab-list</code> et <code>.panel</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> <strong>obligatoire</strong> : colle le script fourni dans le code avant <code>&lt;/body&gt;</code> (ou dans <code>script.js</code>).</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/onglets.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1631,6 +1978,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la grille <code>.testimonial-grid</code> et ses blocs.</li>
+          <li><strong>CSS :</strong> copie <code>.testimonial</code> et <code>.author</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/temoignages.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1653,6 +2008,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;button class="btn btn-white"&gt;Commencer&lt;/button&gt;
   &lt;button class="btn btn-border"&gt;En savoir plus&lt;/button&gt;
 &lt;/section&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la <code>&lt;section class="page-hero"&gt;</code> tout en haut du <code>&lt;body&gt;</code>.</li>
+          <li><strong>CSS :</strong> copie <code>.page-hero</code> dans <code>style.css</code> et adapte le dégradé à tes couleurs.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/section-hero.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1679,6 +2042,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     &lt;div class="label"&gt;HTML / CSS&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la grille <code>.stats-grid</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.stats-grid</code> et <code>.stat</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> bonus : anime les chiffres avec <code>setInterval</code> et <code>textContent</code>.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/statistiques.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1712,6 +2083,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;/details&gt;
 &lt;/section&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les <code>&lt;details&gt;</code> de questions dans une section.</li>
+          <li><strong>CSS :</strong> les règles <code>.demo-details</code> et <code>.faq-item</code> de la démo affinent l'apparence.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/faq.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1740,6 +2119,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;!-- Ou avec une image --&gt;
 &lt;img class="avatar" src="photo.jpg" alt="Photo de Claire"&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la pile <code>.avatar-row</code> (ou une seule image avec la classe <code>avatar</code>).</li>
+          <li><strong>CSS :</strong> copie <code>.avatar-row</code> et <code>.avatar</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/avatars.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1759,6 +2146,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;/p&gt;
 &lt;/footer&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;footer&gt;</code> juste avant <code>&lt;/body&gt;</code>.</li>
+          <li><strong>CSS :</strong> la démo n'a besoin que d'un peu de couleur et de centrage.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/pied-de-page.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1776,6 +2171,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher"&gt;
   &lt;button type="submit"&gt;Chercher&lt;/button&gt;
 &lt;/form&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la <code>&lt;form class="searchbar"&gt;</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.searchbar</code> pour aligner champ et bouton.</li>
+          <li><strong>JS :</strong> pour filtrer une liste côté navigateur : <code>input.addEventListener('input', …)</code> (c'est ce que fait la recherche de cette page) ; sinon <code>action="/recherche"</code> + <code>name="q"</code> côté serveur.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/barre-de-recherche.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1796,6 +2199,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;li class="current"&gt;&lt;span class="n"&gt;2&lt;/span&gt; Livraison&lt;/li&gt;
   &lt;li&gt;&lt;span class="n"&gt;3&lt;/span&gt; Paiement&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;ol class="steps"&gt;</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.steps</code> et ses états <code>done</code> / <code>current</code>.</li>
+          <li><strong>JS :</strong> pour faire avancer le stepper : change les classes des <code>&lt;li&gt;</code> en JS.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/etapes.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1827,6 +2238,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     .addEventListener('click', () =&gt; document.getElementById('ma-modale').close());
 &lt;/script&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le bouton et la <code>&lt;dialog&gt;</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>dialog.demo-dialog</code> et son <code>::backdrop</code> pour l'assombrissement.</li>
+          <li><strong>JS :</strong> <strong>obligatoire</strong> : <code>showModal()</code> à l'ouverture et <code>close()</code> pour fermer — script fourni dans le code.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/modale.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1851,6 +2270,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   .todos { list-style: none; padding: 0; }
   .todos input:checked + span { text-decoration: line-through; color: #888; }
 &lt;/style&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la liste <code>.todos</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.todos</code> — la règle <code>:checked + span</code> fait le barré.</li>
+          <li><strong>JS :</strong> pour mémoriser les cases : <code>localStorage</code> au <code>change</code> (bonus avancé).</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/liste-de-taches.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1878,6 +2305,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;button&gt;Suivre&lt;/button&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la carte <code>.profile</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.profile</code> et <code>.avatar-big</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> le bouton « Suivre » : <code>addEventListener('click')</code> pour basculer son texte.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/profil.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1893,6 +2328,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         <pre><code>&lt;aside class="tip-box"&gt;
   💡 &lt;strong&gt;Astuce :&lt;/strong&gt; votre conseil utile ici.
 &lt;/aside&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle l'<code>&lt;aside class="tip-box"&gt;</code> dans ton contenu.</li>
+          <li><strong>CSS :</strong> copie <code>.tip-box</code> (fond crème, bordure dorée) dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/encadre-astuce.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1918,6 +2361,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;dd&gt;Une information supplémentaire placée dans la balise ouvrante.&lt;/dd&gt;
 &lt;/dl&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;dl&gt;</code> dans ta page.</li>
+          <li><strong>CSS :</strong> optionnel — tu peux ajouter <code>dt { font-weight: 700 }</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/liste-de-definitions.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1939,6 +2390,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;source src="video.mp4" type="video/mp4"&gt;
   Votre navigateur ne gère pas la vidéo.
 &lt;/video&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle l'<code>&lt;iframe&gt;</code> ou le <code>&lt;video&gt;</code> dans ta page.</li>
+          <li><strong>CSS :</strong> <code>max-width: 100%</code> évite que la vidéo dépasse sur mobile.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/video.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -1969,6 +2428,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;!-- Chaque section cible porte le même id : --&gt;
 &lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;nav class="toc"&gt;</code> en tête d'article ; donne un <code>id</code> à chaque section ciblée.</li>
+          <li><strong>CSS :</strong> copie <code>.toc</code> (fond gris, bordure).</li>
+          <li><strong>JS :</strong> aucun ; ajoute <code>html { scroll-behavior: smooth }</code> en CSS pour un défilement doux.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/sommaire.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -1993,6 +2460,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     · 5 min de lecture
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la signature <code>.byline</code> sous le titre ou à la fin de l'article.</li>
+          <li><strong>CSS :</strong> copie <code>.byline</code> et <code>.avatar-sm</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> aucun nécessaire.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/signature-auteur.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2028,6 +2503,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   .dropdown .menu a { display: block; padding: .4rem 1rem; }
 &lt;/style&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;nav class="dropdown"&gt;</code> dans ta barre de navigation.</li>
+          <li><strong>CSS :</strong> copie <code>.dropdown</code> et <code>.menu</code> — l'ouverture au survol est en pur CSS.</li>
+          <li><strong>JS :</strong> aucun ; ajoute <code>focus-within</code> (déjà dans la démo) pour l'ouverture au clavier.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/menu-deroulant.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2053,6 +2536,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;!-- Et quelque part en haut de la page : --&gt;
 &lt;body id="top"&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le bouton en fin de page (ou en position fixe).</li>
+          <li><strong>CSS :</strong> copie <code>.btn-top</code> et <code>html { scroll-behavior: smooth }</code>.</li>
+          <li><strong>JS :</strong> optionnel : <code>window.scrollTo({ top: 0, behavior: 'smooth' })</code> au clic.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/retour-en-haut.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2073,6 +2564,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
     document.getElementById('valeur').textContent = curseur.value;
   });
 &lt;/script&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le <code>&lt;input type="range"&gt;</code> et son label.</li>
+          <li><strong>CSS :</strong> ajuste <code>width</code>/<code>max-width</code> à ta mise en page.</li>
+          <li><strong>JS :</strong> <strong>obligatoire</strong> pour l'affichage en direct : écoute <code>input</code> et mets à jour le texte — script fourni.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/curseur.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2098,6 +2597,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;label for="quantite"&gt;Nombre&lt;/label&gt;
 &lt;input type="number" id="quantite" min="0" max="10" value="3"&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle les <code>&lt;input&gt;</code> spécialisés dans un formulaire.</li>
+          <li><strong>CSS :</strong> même style que tes autres champs (<code>border</code>, <code>padding</code>).</li>
+          <li><strong>JS :</strong> les sélecteurs natifs (calendrier, palette) suffisent ; lis la valeur avec <code>element.value</code>.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/champs-speciaux.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2121,6 +2628,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 
 &lt;!-- Même attribut name = un seul choix possible --&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le groupe de radios dans un formulaire — même <code>name</code> pour tout le groupe.</li>
+          <li><strong>CSS :</strong> optionnel ; tu peux styliser les <code>label</code> en bloc pour un alignement net.</li>
+          <li><strong>JS :</strong> pour lire le choix : <code>document.querySelector('input[name="formule"]:checked').value</code>.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/boutons-radio.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2140,6 +2655,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
 &lt;/form&gt;
 
 &lt;!-- enctype="multipart/form-data" est obligatoire pour l'upload --&gt;</code></pre>
+      </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle le champ dans un <code>&lt;form&gt;</code> avec <code>enctype="multipart/form-data"</code>.</li>
+          <li><strong>CSS :</strong> le bouton natif se style mal : entoure-le d'un label stylé si besoin.</li>
+          <li><strong>JS :</strong> pour prévisualiser : <code>element.files[0]</code> + <code>URL.createObjectURL()</code> ; le stockage, lui, se fait côté serveur.</li>
+        </ol>
       </div>
       <p class="doc-info">bloc/upload.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
@@ -2185,6 +2708,14 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
       </div>
+      <div class="integrate">
+        <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
+        <ol>
+          <li><strong>HTML :</strong> colle la grille <code>.pricing</code> dans ta page.</li>
+          <li><strong>CSS :</strong> copie <code>.pricing</code>, <code>.price</code> et <code>.featured</code> dans <code>style.css</code>.</li>
+          <li><strong>JS :</strong> le bouton « Choisir » devient un lien vers l'inscription, ou un handler de clic.</li>
+        </ol>
+      </div>
       <p class="doc-info">bloc/tarifs.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
@@ -2218,6 +2749,42 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         btn.classList.add('active');
         tabs.querySelector('[data-panel="' + btn.dataset.tab + '"]').classList.add('active');
       });
+    });
+  });
+
+  // Éditeurs interactifs des exercices
+  document.querySelectorAll('.playground').forEach(function (pg) {
+    var ta = pg.querySelector('.pg-code');
+    var frame = pg.querySelector('.pg-preview');
+    var fb = pg.querySelector('.pg-fb');
+    var initial = ta.value;
+    function run() {
+      frame.classList.add('show');
+      frame.srcdoc = ta.value;
+    }
+    pg.querySelector('.pg-run').addEventListener('click', run);
+    pg.querySelector('.pg-reset').addEventListener('click', function () {
+      ta.value = initial;
+      fb.textContent = '';
+      fb.className = 'pg-fb';
+      run();
+    });
+    pg.querySelector('.pg-check').addEventListener('click', function () {
+      var checks = [];
+      try { checks = JSON.parse(pg.dataset.checks || '[]'); } catch (e) {}
+      var missing = 0;
+      checks.forEach(function (re) {
+        try {
+          if (!(new RegExp(re, 'i')).test(ta.value)) missing++;
+        } catch (e) {}
+      });
+      if (!checks.length || missing === 0) {
+        fb.textContent = '✅ Bravo ! Ton code contient tout ce qu\u2019il faut — exécute-le pour voir le résultat.';
+        fb.className = 'pg-fb ok';
+      } else {
+        fb.textContent = '⚠️ Pas encore : ' + missing + ' élément' + (missing > 1 ? 's' : '') + ' attendu' + (missing > 1 ? 's' : '') + ' manquant' + (missing > 1 ? 's' : '') + '. Relis l\u2019énoncé, les indices ou la solution.';
+        fb.className = 'pg-fb ko';
+      }
     });
   });
 
