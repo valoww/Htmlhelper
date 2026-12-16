@@ -1,13 +1,13 @@
 # HtmlHelper 🧩
 
-Une page HTML unique et autonome qui regroupe une bibliothèque de **25 blocs HTML** prêts à copier, présentés sous forme d'`<article>` avec démo visuelle, code source et bouton « Copier ».
+Une page HTML unique et autonome, présentée **comme un wiki** (style DokuWiki / wiki Batocera) : barre du haut avec logo et recherche, fil d'Ariane « Vous êtes ici », sidebar de navigation hiérarchique à gauche, et 25 blocs HTML présentés en articles avec démo visuelle, code source et bouton « Copier ».
 
 ## Fonctionnalités
 
-- **25 blocs** classés par catégorie : Mise en page, Contenu, Formulaires, Navigation, Composants
-- **Recherche instantanée** dans tous les blocs
-- **Filtres par catégorie**
+- **25 blocs** classés par catégories dans la sidebar : Composants, Contenu, Formulaires, Navigation, Mise en page
+- **Recherche instantanée** qui filtre les articles et les liens de la sidebar
 - **Copie en un clic** du code de chaque bloc
+- Look wiki : titres soulignés, liens bleus, tableaux à bordures fins, mention de licence et date de modification en pied de page
 - Zéro dépendance : HTML, CSS et JavaScript natifs dans un seul fichier
 
 ## Les 25 blocs
