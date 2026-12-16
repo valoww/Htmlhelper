@@ -291,6 +291,38 @@
 
   .demo-video { width: 100%; max-width: 480px; aspect-ratio: 16/9; border: none; border-radius: 3px; display: block; }
 
+  /* ===== Parcours & quiz ===== */
+  ol.path { padding-left: 0; list-style: none; counter-reset: etape; margin: 0 0 1rem; }
+  ol.path > li {
+    counter-increment: etape;
+    position: relative;
+    padding: .7rem 0 .7rem 3rem;
+    border-bottom: 1px dotted var(--border-soft);
+  }
+  ol.path > li:last-child { border-bottom: none; }
+  ol.path > li::before {
+    content: counter(etape);
+    position: absolute; left: 0; top: .75rem;
+    width: 2rem; height: 2rem;
+    background: var(--link); color: #fff;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .95rem;
+  }
+  .quiz { padding: .9rem 0; border-bottom: 1px dotted var(--border-soft); }
+  .quiz:last-child { border-bottom: none; padding-bottom: 0; }
+  .quiz p { margin: 0 0 .55rem; }
+  .quiz-opt {
+    font: inherit; font-size: .92rem;
+    padding: .35rem .9rem; margin: .15rem .3rem .15rem 0;
+    border: 1px solid var(--border); border-radius: 3px;
+    background: #fff; cursor: pointer;
+  }
+  .quiz-opt:hover { border-color: var(--link); color: var(--link); }
+  .quiz-opt.good { background: #e6f2e6; border-color: #3a8f3a; color: #2e732e; font-weight: 700; }
+  .quiz-opt.bad { background: #f7e3e3; border-color: #b23b3b; color: #933; }
+  .quiz-fb { font-size: .9rem; font-weight: 600; margin-top: .5rem !important; min-height: 1.2em; }
+
   /* ===== Constructeur de page ===== */
   .builder { display: flex; gap: 1.4rem; align-items: flex-start; }
   .mb-palette { width: 225px; flex: none; display: flex; flex-direction: column; gap: .35rem; }
@@ -531,6 +563,19 @@
 <div class="wiki-body">
 
   <aside class="sidebar">
+    <h3>🎓 Débuter</h3>
+    <ul>
+      <li><a href="#parcours">Crée ton premier site</a></li>
+    </ul>
+    <h3>📝 Exercices</h3>
+    <ul>
+      <li><a href="#exo-1">1. Ta première page</a></li>
+      <li><a href="#exo-2">2. Enrichis ta page</a></li>
+      <li><a href="#exo-3">3. Un peu de style</a></li>
+      <li><a href="#exo-4">4. Bouton compteur</a></li>
+      <li><a href="#exo-5">5. Mini formulaire</a></li>
+      <li><a href="#quiz">Quiz rapide</a></li>
+    </ul>
     <h3>🛠️ Outil</h3>
     <ul>
       <li><a href="#constructeur">Constructeur de page</a></li>
@@ -607,9 +652,35 @@
   <main class="content">
 
     <h1 class="page-title">Bienvenue dans la documentation HtmlHelper</h1>
-    <p class="page-intro">Trois façons d'apprendre et de créer ici : le <a href="#constructeur"><strong>constructeur</strong></a> pour assembler votre page en glisser-déposer, les <a href="#g-structure"><strong>guides</strong></a> qui expliquent le HTML, le CSS et le JavaScript, et <strong>42 blocs</strong> prêts à copier, classés par catégories. Utilisez le menu à gauche (en haut sur mobile) ou la recherche en haut à droite.</p>
+    <p class="page-intro">Commencez par le <a href="#parcours"><strong>parcours débutant</strong></a> : 5 étapes pour créer votre premier site, avec des exercices corrigés. Vous pouvez aussi explorer les <a href="#exo-1"><strong>exercices</strong></a>, le <a href="#constructeur"><strong>constructeur</strong></a> en glisser-déposer, les <a href="#g-structure"><strong>guides</strong></a> et les <strong>42 blocs</strong> prêts à copier. Le menu à gauche (en haut sur mobile) et la recherche sont là pour vous orienter.</p>
 
     <p class="no-result" id="no-result">Aucun bloc ne correspond à votre recherche.</p>
+
+    <article class="bloc" id="parcours">
+      <header><h2>🎓 Crée ton premier site en 5 étapes</h2><span class="cat">Parcours</span></header>
+      <p class="desc">Le chemin à suivre, dans l'ordre. Compte environ une heure pour un premier site complet et en ligne.</p>
+      <ol class="path">
+        <li>
+          <strong>Comprends la structure</strong> — Lis le <a href="#g-structure">guide « structure d'une page HTML »</a> : tu vas comprendre ce qu'est une balise et à quoi servent <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>.
+        </li>
+        <li>
+          <strong>Entraîne-toi</strong> — Fais les <a href="#exo-1">exercices 1 et 2</a> : tu écris ta première page, puis tu y ajoutes titre, texte et image. Les solutions sont là si tu bloques.
+        </li>
+        <li>
+          <strong>Apporte du style</strong> — Lis le <a href="#g-css">guide CSS</a>, puis fais l'<a href="#exo-3">exercice 3</a> : couleurs, tailles, centrage.
+        </li>
+        <li>
+          <strong>Rends la page vivante</strong> — Lis le <a href="#g-js">guide JavaScript</a>, puis fais les <a href="#exo-4">exercices 4 et 5</a> : un compteur de clics et un formulaire. Vérifie tes acquis avec le <a href="#quiz">quiz</a>.
+        </li>
+        <li>
+          <strong>Assemble et publie</strong> — Ouvre le <a href="#constructeur">constructeur</a>, glisse-y les blocs de ta page, copie le code généré… puis publie-le gratuitement en suivant le <a href="#g-publier">guide de publication</a>. 🎉
+        </li>
+      </ol>
+      <aside class="tip-box">
+        💡 <strong>Le plus important :</strong> tape le code toi-même au lieu de copier-coller. C'est comme ça qu'on retient.
+      </aside>
+      <p class="doc-info">parcours/debutant.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
 
     <article class="bloc" id="constructeur">
       <header><h2>🛠️ Constructeur de page</h2><span class="cat">Outil</span></header>
@@ -848,6 +919,159 @@ p {
       </div>
       <p>Les balises sémantiques (<code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) aident aussi : elles donnent une structure que les lecteurs d'écran reconnaissent. Cette page les utilise partout, et ses blocs en tiennent compte.</p>
       <p class="doc-info">guide/accessibilite.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="exo-1">
+      <header><h2>Exercice 1 : ta première page</h2><span class="cat">Exercice</span></header>
+      <p class="desc"><strong>Objectif :</strong> écrire le squelette complet d'une page HTML, de mémoire.</p>
+      <p>Ouvre un éditeur de texte (Bloc-notes, VS Code…) ou le constructeur. Écris le squelette minimal : doctype, html en français, head avec encodage et titre, body avec un paragraphe. <em>Indice : reprends le <a href="#g-structure">guide structure</a> section par section.</em></p>
+      <details class="demo-details">
+        <summary>✅ Voir la solution</summary>
+        <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html</span><button class="copy-btn">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Ma première page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Bonjour le monde !&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <p style="font-size:.9rem; color:var(--muted);">Enregistre le fichier sous <code>index.html</code> et double-clique dessus : il s'ouvre dans ton navigateur.</p>
+      </details>
+      <p class="doc-info">exercice/1-premiere-page.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="exo-2">
+      <header><h2>Exercice 2 : enrichis ta page</h2><span class="cat">Exercice</span></header>
+      <p class="desc"><strong>Objectif :</strong> ajouter un titre, un paragraphe, une image et un lien dans le body.</p>
+      <p>Dans la page de l'exercice 1, ajoute : un titre principal « Mon site », un paragraphe de présentation, une image (tu peux utiliser <code>https://placehold.co/400x200</code>), et un lien vers ton site préféré. <em>Indice : h1, p, img avec un alt, a avec un href.</em></p>
+      <details class="demo-details">
+        <summary>✅ Voir la solution</summary>
+        <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html</span><button class="copy-btn">Copier</button>
+          <pre><code>&lt;body&gt;
+  &lt;h1&gt;Mon site&lt;/h1&gt;
+  &lt;p&gt;Bienvenue sur mon premier site. Je découvre le HTML !&lt;/p&gt;
+  &lt;img src="https://placehold.co/400x200" alt="Une image d'exemple"&gt;
+  &lt;p&gt;Mon moteur de recherche préféré :
+     &lt;a href="https://duckduckgo.com"&gt;DuckDuckGo&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+      </details>
+      <p class="doc-info">exercice/2-enrichir.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="exo-3">
+      <header><h2>Exercice 3 : un peu de style</h2><span class="cat">Exercice</span></header>
+      <p class="desc"><strong>Objectif :</strong> créer un bouton et le styliser avec du CSS intégré.</p>
+      <p>Ajoute un <code>&lt;button&gt;Clique-moi&lt;/button&gt;</code> dans ta page, puis un bloc <code>&lt;style&gt;</code> dans le head qui : centre le texte de la page, donne au bouton un fond bleu (<code>#2b6da0</code>), du texte blanc, et des coins arrondis. <em>Indice : revois le <a href="#g-css">guide CSS</a> — sélecteur de balise, background, color, border-radius, text-align.</em></p>
+      <details class="demo-details">
+        <summary>✅ Voir la solution</summary>
+        <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html + css</span><button class="copy-btn">Copier</button>
+          <pre><code>&lt;head&gt;
+  …
+  &lt;style&gt;
+    body {
+      text-align: center;
+      font-family: sans-serif;
+    }
+    button {
+      background: #2b6da0;
+      color: #fff;
+      border: none;
+      padding: .6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  …
+  &lt;button&gt;Clique-moi&lt;/button&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+      </details>
+      <p class="doc-info">exercice/3-style.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="exo-4">
+      <header><h2>Exercice 4 : bouton compteur</h2><span class="cat">Exercice</span></header>
+      <p class="desc"><strong>Objectif :</strong> rendre le bouton interactif — chaque clic augmente un compteur affiché.</p>
+      <p>Ajoute un script à la fin du body : à chaque clic sur le bouton, le texte du bouton doit afficher « Cliqué X fois ». <em>Indice : revois le <a href="#g-js">guide JavaScript</a> — querySelector, addEventListener, une variable compteur, textContent.</em></p>
+      <details class="demo-details">
+        <summary>✅ Voir la solution</summary>
+        <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html + js</span><button class="copy-btn">Copier</button>
+          <pre><code>&lt;button id="mon-bouton"&gt;Cliqué 0 fois&lt;/button&gt;
+
+&lt;script&gt;
+  var bouton = document.getElementById('mon-bouton');
+  var compteur = 0;
+
+  bouton.addEventListener('click', function () {
+    compteur = compteur + 1;
+    bouton.textContent = 'Cliqué ' + compteur + ' fois';
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+      </details>
+      <p class="doc-info">exercice/4-compteur.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="exo-5">
+      <header><h2>Exercice 5 : mini formulaire</h2><span class="cat">Exercice</span></header>
+      <p class="desc"><strong>Objectif :</strong> créer un formulaire de contact avec des labels bien reliés.</p>
+      <p>Crée un formulaire : champ « Nom », champ « E-mail », zone de message, et bouton « Envoyer ». Chaque champ doit avoir un <code>&lt;label&gt;</code> relié par un <code>for</code> et un <code>id</code> identiques. <em>Indice : reprends le bloc <a href="#formulaires">Formulaire</a> comme modèle, et souviens-toi du <a href="#g-accessibilite">guide accessibilité</a>.</em></p>
+      <details class="demo-details">
+        <summary>✅ Voir la solution</summary>
+        <div class="code-wrap" style="margin-top:.7rem;"><span class="lang">html</span><button class="copy-btn">Copier</button>
+          <pre><code>&lt;form&gt;
+  &lt;label for="nom"&gt;Nom&lt;/label&gt;
+  &lt;input type="text" id="nom"&gt;
+
+  &lt;label for="email"&gt;E-mail&lt;/label&gt;
+  &lt;input type="email" id="email"&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" rows="3"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+      </details>
+      <p class="doc-info">exercice/5-formulaire.txt · Dernière modification : 2025/01/01 par valoww</p>
+    </article>
+
+    <article class="bloc" id="quiz">
+      <header><h2>Quiz rapide : teste tes connaissances</h2><span class="cat">Exercice</span></header>
+      <p class="desc">Trois questions, une seule bonne réponse à chaque fois. Clique pour vérifier instantanément.</p>
+      <div class="demo">
+        <div class="quiz" data-answer="b">
+          <p><strong>1.</strong> Quelle balise contient le titre affiché dans l'onglet du navigateur ?</p>
+          <button class="quiz-opt" data-val="a">&lt;head&gt;</button>
+          <button class="quiz-opt" data-val="b">&lt;title&gt;</button>
+          <button class="quiz-opt" data-val="c">&lt;body&gt;</button>
+          <p class="quiz-fb"></p>
+        </div>
+        <div class="quiz" data-answer="a">
+          <p><strong>2.</strong> En CSS, comment cibler <em>tous</em> les paragraphes ?</p>
+          <button class="quiz-opt" data-val="a">p { … }</button>
+          <button class="quiz-opt" data-val="b">.p { … }</button>
+          <button class="quiz-opt" data-val="c">#p { … }</button>
+          <p class="quiz-fb"></p>
+        </div>
+        <div class="quiz" data-answer="c">
+          <p><strong>3.</strong> En JavaScript, quelle méthode réagit à un clic ?</p>
+          <button class="quiz-opt" data-val="a">querySelector</button>
+          <button class="quiz-opt" data-val="b">textContent</button>
+          <button class="quiz-opt" data-val="c">addEventListener</button>
+          <p class="quiz-fb"></p>
+        </div>
+      </div>
+      <p class="doc-info">exercice/quiz.txt · Dernière modification : 2025/01/01 par valoww</p>
     </article>
 
     <article class="bloc" id="boutons">
@@ -1993,6 +2217,27 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
         tabs.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
         btn.classList.add('active');
         tabs.querySelector('[data-panel="' + btn.dataset.tab + '"]').classList.add('active');
+      });
+    });
+  });
+
+  // Quiz : vérification instantanée
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var answer = q.dataset.answer;
+    q.querySelectorAll('.quiz-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var fb = q.querySelector('.quiz-fb');
+        q.querySelectorAll('.quiz-opt').forEach(function (b) {
+          if (b.dataset.val === answer) b.classList.add('good');
+        });
+        if (btn.dataset.val === answer) {
+          fb.textContent = '✅ Bravo, bonne réponse !';
+        } else {
+          btn.classList.add('bad');
+          fb.textContent = '❌ Raté — la bonne réponse est en vert.';
+        }
       });
     });
   });

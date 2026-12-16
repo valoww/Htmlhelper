@@ -4,6 +4,8 @@ Une page HTML unique et autonome, présentée **comme un wiki** (style DokuWiki 
 
 ## Fonctionnalités
 
+- **🎓 Parcours débutant** : 5 étapes pour créer son premier site, de la structure à la mise en ligne
+- **📝 5 exercices corrigés** + un **quiz interactif** à vérification instantanée
 - **7 guides explicatifs** : structure d'une page HTML, le CSS, le JavaScript, l'organisation des fichiers, le responsive, la publication (GitHub Pages), l'accessibilité
 - **42 blocs** classés par catégories dans la sidebar : Composants, Contenu, Formulaires, Navigation, Mise en page
 - **🛠️ Constructeur de page** : glissez-déposez des éléments, réordonnez-les, puis copiez le code HTML+CSS complet généré
