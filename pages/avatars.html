@@ -168,6 +168,50 @@
           <li>Les couleurs de fond par personne.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Avatars&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 2rem; }
+  .avatar-row { display: flex; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: #7a9cc4;
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: .85rem; font-weight: bold; border: 2px solid #fff; }
+  .avatar + .avatar, .avatar + .avatar-more { margin-left: -.7rem; }
+  .avatar-more { width: 44px; height: 44px; border-radius: 50%; background: #e5e5e5;
+                 color: #333; display: flex; align-items: center; justify-content: center;
+                 font-size: .8rem; border: 2px solid #fff; cursor: pointer; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="avatar-row" id="rang"&gt;
+    &lt;span class="avatar"&gt;AL&lt;/span&gt;
+    &lt;span class="avatar"&gt;SD&lt;/span&gt;
+    &lt;button class="avatar-more" id="plus"&gt;+5&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    var restants = 5;
+    document.getElementById("plus").addEventListener("click", function () {
+      restants--;
+      var av = document.createElement("span");
+      av.className = "avatar";
+      av.textContent = "U" + (5 - restants);
+      this.before(av);
+      this.textContent = "+" + restants;
+      if (restants === 0) this.remove();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

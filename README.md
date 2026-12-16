@@ -22,7 +22,7 @@ Un **vrai site multi-pages** façon wiki (style DokuWiki / wiki Batocera) pour a
 - **📝 5 exercices interactifs** : éditeur de code intégré, exécution dans un aperçu live, vérification automatique + **quiz** à correction instantanée
 - **🛠️ Constructeur de page** : glissez-déposez des éléments, réordonnez-les, puis copiez le code HTML+CSS complet généré
 - **7 guides explicatifs** : structure d'une page HTML, le CSS, le JavaScript, l'organisation des fichiers, le responsive, la publication (GitHub Pages), l'accessibilité
-- **42 blocs**, chacun sur sa propre page avec : description, démo, code copiable, encadré **« Comment l'intégrer »** (HTML / CSS / JS), cas d'usage, bonnes pratiques, erreurs fréquentes et articles liés
+- **42 blocs**, chacun sur sa propre page avec : description, démo, code copiable, code expliqué balise par balise, variantes utiles, conseils d'accessibilité, personnalisation CSS, **exemple complet HTML+CSS+JS copiable en un clic** (fichier `essai.html` fonctionnel tel quel), encadré **« Comment l'intégrer »** (HTML / CSS / JS), cas d'usage, bonnes pratiques, erreurs fréquentes et articles liés
 
 ## Fonctionnalités
 

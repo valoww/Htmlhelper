@@ -190,6 +190,47 @@
           <li><code>padding-left</code> et la marge des <code>li</code> pour l'aération.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Liste&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 480px; margin: 2rem auto; }
+  ul { list-style: square; padding-left: 1.4rem; }
+  li { padding: .25rem 0; }
+  form { margin-top: 1rem; }
+  input, button { padding: .4rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Ma liste de courses&lt;/h2&gt;
+  &lt;ul id="liste"&gt;
+    &lt;li&gt;Pain&lt;/li&gt;
+    &lt;li&gt;Lait&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;form id="ajout"&gt;
+    &lt;input id="mot" placeholder="Nouvel élément…" required&gt;
+    &lt;button&gt;Ajouter&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;script&gt;
+    document.getElementById("ajout").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var li = document.createElement("li");
+      li.textContent = document.getElementById("mot").value;
+      document.getElementById("liste").appendChild(li);
+      this.reset();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

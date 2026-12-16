@@ -161,6 +161,42 @@
           <li>Le <code>border-radius</code> autour du lecteur.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Vidéo&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 560px; margin: 2rem auto; }
+  .cadre { position: relative; aspect-ratio: 16/9; background: #000;
+           border-radius: 8px; overflow: hidden; cursor: pointer; }
+  .cadre img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+  .cadre span { position: absolute; inset: 0; display: flex; align-items: center;
+                justify-content: center; color: #fff; font-size: 3rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="cadre" id="facade"&gt;
+    &lt;img src="https://picsum.photos/id/40/560/315" alt="Aperçu de la vidéo"&gt;
+    &lt;span&gt;▶&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Cliquer charge la vidéo seulement à ce moment (chargement différé).&lt;/p&gt;
+
+  &lt;script&gt;
+    document.getElementById("facade").addEventListener("click", function () {
+      this.outerHTML =
+        '&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ"' +
+        ' title="Vidéo" allowfullscreen style="aspect-ratio:16/9; border:0; border-radius:8px;"&gt;&lt;/iframe&gt;';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

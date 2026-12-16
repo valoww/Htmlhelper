@@ -687,3 +687,4 @@ pre code { line-height: 1.5; }
   .exp-list li { padding-left: 0; padding-top: .2rem; }
   .exp-list .tag { position: static; display: inline-block; margin-bottom: .25rem; }
 }
+.full-ex { margin-top: 1.3rem; }

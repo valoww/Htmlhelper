@@ -162,6 +162,47 @@
           <li>La largeur (les champs spéciaux n'ont pas besoin d'être larges).</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Champs spéciaux&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 420px; margin: 2rem auto; }
+  label { display: block; margin: .8rem 0 .25rem; font-weight: bold; }
+  input { padding: .45rem; border: 1px solid #ccc; border-radius: 4px; width: 100%;
+          box-sizing: border-box; }
+  p#resume { background: #f5f8fb; border-radius: 6px; padding: .8rem; margin-top: 1rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;label for="jour"&gt;Date de naissance&lt;/label&gt;
+  &lt;input type="date" id="jour"&gt;
+  &lt;label for="couleur"&gt;Couleur préférée&lt;/label&gt;
+  &lt;input type="color" id="couleur" value="#2b6da0"&gt;
+  &lt;label for="quantite"&gt;Quantité&lt;/label&gt;
+  &lt;input type="number" id="quantite" min="1" max="10" value="3"&gt;
+  &lt;p id="resume"&gt;Résumé apparaîtra ici.&lt;/p&gt;
+
+  &lt;script&gt;
+    function maj() {
+      document.getElementById("resume").textContent =
+        "Né(e) le " + document.getElementById("jour").value +
+        ", couleur " + document.getElementById("couleur").value +
+        ", quantité " + document.getElementById("quantite").value;
+    }
+    ["jour", "couleur", "quantite"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", maj);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

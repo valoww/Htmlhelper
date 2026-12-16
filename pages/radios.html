@@ -161,6 +161,45 @@ label { display: block; border: 1px solid #ccc; border-radius: 6px; padding: .5r
           <li>L'espacement entre les options (ou le style carte).</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Boutons radio&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 420px; margin: 2rem auto; }
+  fieldset { border: 1px solid #ddd; border-radius: 8px; }
+  label { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem;
+          margin: .3rem 0; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
+  label:has(input:checked) { border-color: #2b6da0; background: #eef5fb; }
+  input { accent-color: #2b6da0; }
+  p#choix { font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Taille de la pizza&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="taille" value="Petite" checked&gt; Petite&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="taille" value="Moyenne"&gt; Moyenne&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="taille" value="Grande"&gt; Grande&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p&gt;Choix : &lt;span id="choix"&gt;Petite&lt;/span&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    document.querySelectorAll('input[name="taille"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        document.getElementById("choix").textContent = this.value;
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -170,6 +170,39 @@ et un &lt;a href="https://exemple.com"&gt;lien&lt;/a&gt;.&lt;/p&gt;
           <li>La couleur des liens <code>a</code> : un seul bleu sur tout le site.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Texte&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: Georgia, serif; max-width: 640px; margin: 2rem auto; line-height: 1.6; }
+  h1 { font-size: 1.7rem; }
+  mark { background: #ffe9a8; }
+  button { padding: .4rem .8rem; cursor: pointer; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mon article&lt;/h1&gt;
+  &lt;p id="para"&gt;Voici un paragraphe avec du texte &lt;strong&gt;important&lt;/strong&gt;,
+     de l'&lt;em&gt;emphasis&lt;/em&gt; et un &lt;small&gt;détail secondaire&lt;/small&gt;.&lt;/p&gt;
+  &lt;button id="surline"&gt;Surligner les mots clés&lt;/button&gt;
+
+  &lt;script&gt;
+    document.getElementById("surline").addEventListener("click", function () {
+      var p = document.getElementById("para");
+      p.innerHTML = p.innerHTML.replace("important", "&lt;mark&gt;important&lt;/mark&gt;");
+      this.disabled = true;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

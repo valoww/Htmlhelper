@@ -159,6 +159,42 @@
           <li><code>border-radius</code> pour un effet pilule.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Progression&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 460px; margin: 2rem auto; }
+  .bar { height: 16px; background: #e5e5e5; border-radius: 999px; overflow: hidden; }
+  .bar &gt; span { display: block; height: 100%; width: 0;
+                background: linear-gradient(90deg, #2b6da0, #3a8f3a);
+                transition: width .4s ease; }
+  p { font-size: .9rem; }
+  button { margin-top: 1rem; padding: .4rem .8rem; cursor: pointer; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="bar"&gt;&lt;span id="barre"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;p&gt;&lt;span id="valeur"&gt;0&lt;/span&gt; % complété&lt;/p&gt;
+  &lt;button id="plus"&gt;Avancer de 10 %&lt;/button&gt;
+
+  &lt;script&gt;
+    var n = 0;
+    document.getElementById("plus").addEventListener("click", function () {
+      n = Math.min(n + 10, 100);
+      document.getElementById("barre").style.width = n + "%";
+      document.getElementById("valeur").textContent = n;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

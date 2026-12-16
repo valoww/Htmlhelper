@@ -170,6 +170,44 @@
           <li>L'icône chevron du <code>summary</code> si vous la personnalisez.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;FAQ&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; }
+  .faq-item { border-bottom: 1px dotted #ccc; padding: .5rem 0; }
+  details { border: none; }
+  summary { font-weight: bold; cursor: pointer; padding: .3rem 0; }
+  .outils { margin-bottom: .8rem; }
+  .outils button { padding: .35rem .7rem; margin-right: .4rem; cursor: pointer; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Questions fréquentes&lt;/h2&gt;
+  &lt;div class="outils"&gt;
+    &lt;button id="ouvrir"&gt;Tout ouvrir&lt;/button&gt;
+    &lt;button id="fermer"&gt;Tout fermer&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="faq-item"&gt;&lt;details&gt;&lt;summary&gt;Créer un compte est-il gratuit ?&lt;/summary&gt;&lt;p&gt;Oui, totalement.&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;
+  &lt;div class="faq-item"&gt;&lt;details&gt;&lt;summary&gt;Puis-je annuler à tout moment ?&lt;/summary&gt;&lt;p&gt;Oui, sans frais.&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    function tout(etat) {
+      document.querySelectorAll(".faq details").forEach(function (d) { d.open = etat; });
+    }
+    document.getElementById("ouvrir").addEventListener("click", function () { tout(true); });
+    document.getElementById("fermer").addEventListener("click", function () { tout(false); });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

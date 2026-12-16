@@ -159,6 +159,42 @@
           <li>Tronquez les chemins très longs (<code>text-overflow: ellipsis</code>).</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Fil d'Ariane&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 2rem; }
+  .breadcrumb { display: flex; gap: .5rem; list-style: none;
+                padding: 0; font-size: .9rem; }
+  .breadcrumb a { color: #2b6da0; text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb .sep::before { content: "/"; color: #bbb; }
+  .breadcrumb .ici { color: #666; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav aria-label="Fil d'Ariane"&gt;
+    &lt;ol class="breadcrumb"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="sep"&gt;&lt;a href="#"&gt;Catalogue&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="sep ici" aria-current="page"&gt;Clavier mécanique&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+
+  &lt;script&gt;
+    var dernier = document.querySelector(".breadcrumb .ici");
+    console.log("Page courante :", dernier.textContent.trim());
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

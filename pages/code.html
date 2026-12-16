@@ -159,6 +159,45 @@
           <li><code>font-size</code> du bloc : .85rem est un bon compromis.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Afficher du code&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 560px; margin: 2rem auto; }
+  .code-wrap { position: relative; }
+  pre { background: #1e2430; color: #e6e6e6; padding: 1rem; border-radius: 8px;
+        overflow-x: auto; font-size: .85rem; }
+  code inline { background: #eee; }
+  .copy-btn { position: absolute; top: .5rem; right: .5rem; padding: .25rem .6rem;
+              cursor: pointer; border: none; border-radius: 4px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;La balise &lt;code&gt;&amp;lt;strong&amp;gt;&lt;/code&gt; met en valeur un mot.&lt;/p&gt;
+  &lt;div class="code-wrap"&gt;
+    &lt;button class="copy-btn"&gt;Copier&lt;/button&gt;
+&lt;pre&gt;&lt;code&gt;&amp;lt;p&amp;gt;Bonjour &amp;lt;strong&amp;gt;monde&amp;lt;/strong&amp;gt;&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    document.querySelector(".copy-btn").addEventListener("click", function () {
+      var code = document.querySelector("pre code").textContent;
+      navigator.clipboard.writeText(code);
+      this.textContent = "Copié ✓";
+      var bouton = this;
+      setTimeout(function () { bouton.textContent = "Copier"; }, 1500);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

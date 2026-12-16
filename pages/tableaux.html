@@ -173,6 +173,47 @@
           <li><code>background</code> du thead et le zébrage <code>nth-child</code>.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Tableau&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; }
+  input { padding: .4rem; width: 220px; margin-bottom: .8rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .45rem .7rem; text-align: left; }
+  thead { background: #f0f4f8; }
+  tbody tr:nth-child(even) { background: #fafafa; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;input id="filtre" placeholder="Filtrer les lignes…"&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Ville&lt;/th&gt;&lt;th scope="col"&gt;Habitants&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody id="corps"&gt;
+      &lt;tr&gt;&lt;td&gt;Paris&lt;/td&gt;&lt;td&gt;2 100 000&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Lyon&lt;/td&gt;&lt;td&gt;520 000&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Marseille&lt;/td&gt;&lt;td&gt;870 000&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+
+  &lt;script&gt;
+    document.getElementById("filtre").addEventListener("input", function () {
+      var mot = this.value.toLowerCase();
+      document.querySelectorAll("#corps tr").forEach(function (tr) {
+        tr.style.display = tr.textContent.toLowerCase().indexOf(mot) &gt; -1 ? "" : "none";
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -159,6 +159,44 @@
           <li><code>::file-selector-button</code> pour styliser le bouton natif.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Envoi de fichier&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 460px; margin: 2rem auto; }
+  .dropzone { display: block; border: 2px dashed #b9d0e2; border-radius: 8px;
+              padding: 1.6rem; text-align: center; color: #1d507a; cursor: pointer; }
+  .dropzone:hover { background: #f5f8fb; }
+  .dropzone input { position: absolute; opacity: 0; }
+  #nom-fichier { margin-top: .6rem; font-size: .9rem; color: #333; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;label class="dropzone"&gt;
+    📁 Glissez un fichier ici ou cliquez pour choisir
+    &lt;input type="file" id="fichier" accept=".png,.jpg,.pdf"&gt;
+  &lt;/label&gt;
+  &lt;p id="nom-fichier"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    document.getElementById("fichier").addEventListener("change", function () {
+      if (this.files.length) {
+        var f = this.files[0];
+        document.getElementById("nom-fichier").textContent =
+          "Fichier choisi : " + f.name + " (" + Math.round(f.size / 1024) + " Ko)";
+      }
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -163,6 +163,48 @@
           <li><code>padding</code> et <code>border-radius</code> pour la taille et l'arrondi ; <code>:hover</code> pour l'effet au survol.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Boutons&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 2rem; }
+  .btn { padding: .5rem 1rem; border: none; border-radius: 6px;
+         cursor: pointer; font-size: 1rem; color: #fff; }
+  .btn-primary { background: #2b6da0; }
+  .btn-danger  { background: #b3423a; }
+  .btn:hover { opacity: .85; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button class="btn btn-primary" id="charge"&gt;Simuler un chargement&lt;/button&gt;
+  &lt;button class="btn btn-danger" id="compte"&gt;Cliques : 0&lt;/button&gt;
+
+  &lt;script&gt;
+    var n = 0;
+    document.getElementById("compte").addEventListener("click", function () {
+      n++;
+      this.textContent = "Cliques : " + n;
+    });
+    document.getElementById("charge").addEventListener("click", function () {
+      this.disabled = true;
+      this.textContent = "Chargement…";
+      setTimeout(function () {
+        bouton.disabled = false;
+        bouton.textContent = "Simuler un chargement";
+      }, 1500);
+      var bouton = this;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

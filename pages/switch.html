@@ -185,6 +185,47 @@
           <li>Les couleurs off (<code>#bbb</code>) et on (<code>var(--link)</code>).</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Interrupteur&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 420px; margin: 2rem auto; }
+  .ligne { display: flex; align-items: center; gap: .7rem; }
+  .switch-input { appearance: none; width: 44px; height: 24px; border-radius: 999px;
+                  background: #bbb; position: relative; cursor: pointer; transition: background .2s; }
+  .switch-input::after { content: ""; position: absolute; top: 3px; left: 3px;
+                         width: 18px; height: 18px; border-radius: 50%; background: #fff;
+                         transition: transform .2s; }
+  .switch-input:checked { background: #2b6da0; }
+  .switch-input:checked::after { transform: translateX(20px); }
+  p#etat { font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="ligne"&gt;
+    &lt;input type="checkbox" id="mode" class="switch-input"&gt;
+    &lt;label for="mode"&gt;Mode sombre&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;p&gt;État : &lt;span id="etat"&gt;désactivé&lt;/span&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    document.getElementById("mode").addEventListener("change", function () {
+      document.getElementById("etat").textContent =
+        this.checked ? "activé" : "désactivé";
+      document.body.style.background = this.checked ? "#1e2430" : "#fff";
+      document.body.style.color = this.checked ? "#fff" : "#000";
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

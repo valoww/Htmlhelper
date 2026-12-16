@@ -155,6 +155,49 @@
           <li><code>filter</code> (ex. <code>grayscale(1)</code>) pour un style rapide.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Galerie&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 560px; margin: 2rem auto; }
+  figure { margin: 0; }
+  img { max-width: 100%; border-radius: 8px; }
+  figcaption { font-size: .85rem; color: #666; margin-top: .3rem; }
+  .miniatures { display: flex; gap: .5rem; margin-top: .8rem; }
+  .miniatures img { width: 70px; height: 50px; object-fit: cover; cursor: pointer;
+                   border: 2px solid transparent; }
+  .miniatures img:hover { border-color: #2b6da0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;figure&gt;
+    &lt;img id="grande" src="https://picsum.photos/id/10/560/320" alt="Paysage"&gt;
+    &lt;figcaption id="legende"&gt;Forêt et montagne&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;div class="miniatures"&gt;
+    &lt;img src="https://picsum.photos/id/10/560/320" alt="" data-leg="Forêt et montagne"&gt;
+    &lt;img src="https://picsum.photos/id/20/560/320" alt="" data-leg="Bord de mer"&gt;
+    &lt;img src="https://picsum.photos/id/30/560/320" alt="" data-leg="Ville la nuit"&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    document.querySelectorAll(".miniatures img").forEach(function (mini) {
+      mini.addEventListener("click", function () {
+        document.getElementById("grande").src = this.src;
+        document.getElementById("legende").textContent = this.dataset.leg;
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

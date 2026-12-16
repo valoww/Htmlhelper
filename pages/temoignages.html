@@ -177,6 +177,50 @@ setInterval(function () { /* affiche le suivant */ }, 5000);</code></pre>
           <li>Le <code>gap</code> et le fond des cartes.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Témoignages&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 480px; margin: 2rem auto; }
+  .testimonial { display: none; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+  .testimonial.visible { display: block; }
+  .stars { color: #e2a53a; }
+  .author { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #b9d0e2;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .8rem; font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="testimonial visible"&gt;
+    &lt;p class="stars"&gt;★★★★★&lt;/p&gt;
+    &lt;p&gt;« Service impeccable, je recommande ! »&lt;/p&gt;
+    &lt;div class="author"&gt;&lt;span class="avatar"&gt;SL&lt;/span&gt;&lt;span&gt;Sophie L., cliente depuis 2023&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="testimonial"&gt;
+    &lt;p class="stars"&gt;★★★★☆&lt;/p&gt;
+    &lt;p&gt;« Livraison rapide, produit conforme. »&lt;/p&gt;
+    &lt;div class="author"&gt;&lt;span class="avatar"&gt;KM&lt;/span&gt;&lt;span&gt;Karim M., cliente depuis 2024&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    var liste = document.querySelectorAll(".testimonial"), i = 0;
+    setInterval(function () {
+      liste[i].classList.remove("visible");
+      i = (i + 1) % liste.length;
+      liste[i].classList.add("visible");
+    }, 4000);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

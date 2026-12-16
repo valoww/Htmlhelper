@@ -156,6 +156,44 @@
           <li><code>border-radius</code> et les marges entre alertes.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Alertes&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; }
+  .alert { display: flex; justify-content: space-between; align-items: center;
+           padding: .7rem 1rem; border-radius: 6px; margin-bottom: .7rem; }
+  .alert-info    { background: #eef5fb; border: 1px solid #b9d0e2; color: #1d507a; }
+  .alert-erreur  { background: #fbeeee; border: 1px solid #ddb9b9; color: #7a1d1d; }
+  .alert button  { border: none; background: none; cursor: pointer; font-size: 1rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="alert alert-info" role="alert"&gt;
+    &lt;span&gt;ℹ️ Votre compte a été créé.&lt;/span&gt;
+    &lt;button onclick="this.parentElement.remove()"&gt;✕&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="alert alert-erreur" role="alert"&gt;
+    &lt;span&gt;⚠️ Le fichier est trop volumineux.&lt;/span&gt;
+    &lt;button onclick="this.parentElement.remove()"&gt;✕&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    setTimeout(function () {
+      var info = document.querySelector(".alert-info");
+      if (info) info.remove();
+    }, 5000);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

@@ -165,6 +165,44 @@ io.observe(document.querySelector(".stat"));</code></pre>
           <li>Le fond et la bordure des cartes <code>.stat</code>.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Statistiques&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 2rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 1rem; max-width: 640px; }
+  .stat { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; text-align: center; }
+  .value { font-size: 1.8rem; font-weight: bold; color: #2b6da0; }
+  .label { font-size: .85rem; color: #666; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="stats-grid"&gt;
+    &lt;div class="stat"&gt;&lt;div class="value" data-cible="12000"&gt;0&lt;/div&gt;&lt;div class="label"&gt;téléchargements&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="stat"&gt;&lt;div class="value" data-cible="350"&gt;0&lt;/div&gt;&lt;div class="label"&gt;utilisateurs actifs&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    document.querySelectorAll(".value").forEach(function (v) {
+      var cible = parseInt(v.dataset.cible), pas = Math.ceil(cible / 60), n = 0;
+      var timer = setInterval(function () {
+        n = Math.min(n + pas, cible);
+        v.textContent = n.toLocaleString("fr-FR");
+        if (n &gt;= cible) clearInterval(timer);
+      }, 25);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

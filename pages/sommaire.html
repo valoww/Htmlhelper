@@ -166,6 +166,48 @@
           <li>Passer en 2 colonnes si le sommaire s'allonge.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Sommaire&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 560px; margin: 2rem auto; line-height: 1.6; }
+  .toc { background: #f5f8fb; border: 1px solid #d5e2ee; border-radius: 8px;
+         padding: .8rem 1.2rem; position: sticky; top: 1rem; }
+  .toc a { color: #2b6da0; text-decoration: none; display: block; padding: .15rem 0; }
+  .toc a.ici { font-weight: bold; text-decoration: underline; }
+  section { margin: 4rem 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class="toc" aria-label="Sommaire"&gt;
+    &lt;a href="#intro" class="ici"&gt;Introduction&lt;/a&gt;
+    &lt;a href="#milieu"&gt;Le milieu&lt;/a&gt;
+    &lt;a href="#fin"&gt;Conclusion&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;section id="intro"&gt;&lt;h2&gt;Introduction&lt;/h2&gt;&lt;p&gt;Première partie…&lt;/p&gt;&lt;/section&gt;
+  &lt;section id="milieu"&gt;&lt;h2&gt;Le milieu&lt;/h2&gt;&lt;p&gt;Deuxième partie…&lt;/p&gt;&lt;/section&gt;
+  &lt;section id="fin"&gt;&lt;h2&gt;Conclusion&lt;/h2&gt;&lt;p&gt;Dernière partie…&lt;/p&gt;&lt;/section&gt;
+
+  &lt;script&gt;
+    var liens = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", function () {
+      liens.forEach(function (a) {
+        var sec = document.querySelector(a.getAttribute("href"));
+        a.classList.toggle("ici",
+          sec.getBoundingClientRect().top &lt; 120 &amp;&amp; sec.getBoundingClientRect().bottom &gt; 120);
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

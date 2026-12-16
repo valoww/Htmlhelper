@@ -169,6 +169,39 @@
           <li><code>margin</code> entre les blocs.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Dépliables&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; }
+  details { border: 1px solid #ddd; border-radius: 6px; padding: .6rem .9rem;
+            margin-bottom: .5rem; }
+  summary { font-weight: bold; cursor: pointer; }
+  button { margin-bottom: 1rem; padding: .4rem .8rem; cursor: pointer; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id="tout"&gt;Tout ouvrir / fermer&lt;/button&gt;
+  &lt;details&gt;&lt;summary&gt;Quels sont les horaires ?&lt;/summary&gt;&lt;p&gt;Ouvert de 9h à 18h.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Livrez-vous à l'étranger ?&lt;/summary&gt;&lt;p&gt;Oui, sous 5 jours.&lt;/p&gt;&lt;/details&gt;
+
+  &lt;script&gt;
+    document.getElementById("tout").addEventListener("click", function () {
+      var liste = document.querySelectorAll("details");
+      var unOuvert = Array.from(liste).some(function (d) { return d.open; });
+      liste.forEach(function (d) { d.open = !unOuvert; });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

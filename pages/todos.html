@@ -166,6 +166,59 @@
           <li>La taille du texte et l'espacement des lignes.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Liste de tâches&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 440px; margin: 2rem auto; }
+  .todos { list-style: none; padding: 0; }
+  .todos li { border-bottom: 1px solid #eee; }
+  .todos label { display: flex; align-items: center; gap: .6rem; padding: .55rem 0; cursor: pointer; }
+  .todos input { accent-color: #2b6da0; }
+  .todos input:checked + span { text-decoration: line-through; color: #999; }
+  form { display: flex; gap: .4rem; margin-top: 1rem; }
+  form input { flex: 1; padding: .4rem; }
+  form button { padding: .4rem .8rem; cursor: pointer; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Mes tâches&lt;/h2&gt;
+  &lt;ul class="todos" id="liste"&gt;&lt;/ul&gt;
+  &lt;form id="ajout"&gt;
+    &lt;input id="mot" placeholder="Nouvelle tâche…" required&gt;
+    &lt;button&gt;Ajouter&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;script&gt;
+    var taches = ["Apprendre le HTML", "Faire un exercice"];
+    function dessiner() {
+      var ul = document.getElementById("liste");
+      ul.innerHTML = "";
+      taches.forEach(function (t) {
+        var li = document.createElement("li");
+        li.innerHTML = '&lt;label&gt;&lt;input type="checkbox"&gt;&lt;span&gt;&lt;/span&gt;&lt;/label&gt;';
+        li.querySelector("span").textContent = t;
+        ul.appendChild(li);
+      });
+    }
+    dessiner();
+    document.getElementById("ajout").addEventListener("submit", function (e) {
+      e.preventDefault();
+      taches.push(document.getElementById("mot").value);
+      this.reset();
+      dessiner();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

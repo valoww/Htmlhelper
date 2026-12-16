@@ -162,6 +162,47 @@ dl dd { margin: 0; }</code></pre>
           <li>Le style du terme (gras, couleur).</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Liste de définitions&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: .5rem 1rem; }
+  dt { font-weight: bold; color: #1d507a; }
+  dd { margin: 0; }
+  input { padding: .4rem; margin-bottom: 1rem; width: 240px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Glossaire&lt;/h2&gt;
+  &lt;input id="filtre" placeholder="Filtrer les termes…"&gt;
+  &lt;dl id="glossaire"&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;&lt;dd&gt;Le langage qui structure la page.&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;&lt;dd&gt;Le langage qui la met en forme.&lt;/dd&gt;
+    &lt;dt&gt;JS&lt;/dt&gt;&lt;dd&gt;Le langage qui la rend interactive.&lt;/dd&gt;
+  &lt;/dl&gt;
+
+  &lt;script&gt;
+    document.getElementById("filtre").addEventListener("input", function () {
+      var mot = this.value.toLowerCase();
+      var cles = document.querySelectorAll("#glossaire dt");
+      cles.forEach(function (dt) {
+        var visible = dt.textContent.toLowerCase().indexOf(mot) &gt; -1;
+        dt.style.display = visible ? "" : "none";
+        dt.nextElementSibling.style.display = visible ? "" : "none";
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

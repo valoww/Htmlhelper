@@ -175,6 +175,48 @@
           <li>L'effet au survol : <code>transform: translateY(-3px)</code>.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Cartes&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem; }
+  .card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+  .thumb { height: 90px; background: #b9d0e2; }
+  .card-body { padding: .8rem; }
+  .like { cursor: pointer; border: none; background: none; font-size: .95rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="grid"&gt;
+    &lt;div class="card"&gt;&lt;div class="thumb"&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;&lt;h3&gt;Projet A&lt;/h3&gt;
+        &lt;button class="like"&gt;♡ 0&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;div class="thumb" style="background:#e2c9b9;"&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;&lt;h3&gt;Projet B&lt;/h3&gt;
+        &lt;button class="like"&gt;♡ 0&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    document.querySelectorAll(".like").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var aime = this.textContent[0] === "♥";
+        var n = parseInt(this.textContent.slice(2)) || 0;
+        this.textContent = (aime ? "♡ " : "♥ ") + (n + (aime ? -1 : 1));
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

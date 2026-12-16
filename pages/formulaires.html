@@ -187,6 +187,48 @@
           <li><code>max-width</code> des champs : 380 px reste lisible.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Formulaire&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 420px; margin: 2rem auto; }
+  label { display: block; margin: .8rem 0 .25rem; font-weight: bold; }
+  input, button { padding: .5rem; font-size: 1rem; width: 100%;
+                  box-sizing: border-box; }
+  button { margin-top: 1rem; background: #2b6da0; color: #fff;
+           border: none; cursor: pointer; border-radius: 4px; }
+  input:focus { outline: 2px solid #7db2dd; }
+  p#message { color: #1d7a34; font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form id="mon-form"&gt;
+    &lt;label for="nom"&gt;Votre nom&lt;/label&gt;
+    &lt;input id="nom" required&gt;
+    &lt;label for="email"&gt;Votre e-mail&lt;/label&gt;
+    &lt;input id="email" type="email" required&gt;
+    &lt;button&gt;S'inscrire&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id="message"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    document.getElementById("mon-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nom = document.getElementById("nom").value;
+      document.getElementById("message").textContent =
+        "Bienvenue, " + nom + " ! Inscription simulée.";
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

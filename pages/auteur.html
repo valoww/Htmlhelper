@@ -161,6 +161,45 @@
           <li>La graisse du nom et la couleur du rôle.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Ligne auteur&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; }
+  .byline { display: flex; align-items: center; gap: .7rem; }
+  .byline .avatar { width: 40px; height: 40px; border-radius: 50%; background: #7a9cc4;
+                    color: #fff; display: flex; align-items: center; justify-content: center;
+                    font-weight: bold; font-size: .85rem; }
+  .nom { font-weight: bold; }
+  .role { font-size: .8rem; color: #888; }
+  time { margin-left: auto; font-size: .8rem; color: #888; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="byline"&gt;
+    &lt;span class="avatar"&gt;SM&lt;/span&gt;
+    &lt;div&gt;
+      &lt;span class="nom"&gt;Sophie Martin&lt;/span&gt;&lt;br&gt;
+      &lt;span class="role"&gt;Développeuse front-end&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;time datetime="2025-01-01"&gt;1er janvier 2025&lt;/time&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    var t = document.querySelector("time");
+    var jours = Math.floor((Date.now() - new Date(t.dateTime)) / 86400000);
+    t.title = "Publié il y a " + jours + " jour(s)";
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

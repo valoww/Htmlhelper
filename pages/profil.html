@@ -166,6 +166,49 @@
           <li>La couleur de fond de l'avatar et le rayon.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Profil&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 460px; margin: 2rem auto; }
+  .profile { display: flex; align-items: center; gap: 1rem; border: 1px solid #ddd;
+             border-radius: 10px; padding: 1rem; }
+  .avatar-big { width: 64px; height: 64px; border-radius: 50%; background: #7a9cc4;
+                color: #fff; display: flex; align-items: center; justify-content: center;
+                font-size: 1.2rem; font-weight: bold; }
+  .infos h3 { margin: 0; }
+  .infos p { margin: .15rem 0 0; color: #777; font-size: .85rem; }
+  #suivre { margin-left: auto; padding: .45rem 1rem; border-radius: 6px; border: 1px solid #2b6da0;
+            background: #2b6da0; color: #fff; cursor: pointer; }
+  #suivre.abonne { background: #fff; color: #2b6da0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="profile"&gt;
+    &lt;span class="avatar-big" aria-label="Sophie Martin"&gt;SM&lt;/span&gt;
+    &lt;div class="infos"&gt;
+      &lt;h3&gt;Sophie Martin&lt;/h3&gt;
+      &lt;p&gt;Développeuse front-end · 128 abonnés&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button id="suivre"&gt;Suivre&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    document.getElementById("suivre").addEventListener("click", function () {
+      var abonne = this.classList.toggle("abonne");
+      this.textContent = abonne ? "Abonné ✓" : "Suivre";
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

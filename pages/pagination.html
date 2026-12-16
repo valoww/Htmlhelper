@@ -163,6 +163,55 @@
           <li>Les couleurs de l'état actif.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Pagination&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 2rem; }
+  .pagination { display: flex; gap: .3rem; list-style: none; padding: 0; }
+  .pagination a, .pagination span {
+    min-width: 34px; height: 34px; display: flex; align-items: center;
+    justify-content: center; border: 1px solid #ccc; border-radius: 4px;
+    text-decoration: none; color: #2b6da0; cursor: pointer; }
+  .pagination .active { background: #2b6da0; color: #fff; border-color: #2b6da0; }
+  p#page { margin-top: 1rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;ul class="pagination" id="pagi"&gt;&lt;/ul&gt;
+  &lt;p id="page"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    var courante = 1, total = 5;
+    function dessiner() {
+      var ul = document.getElementById("pagi");
+      ul.innerHTML = "";
+      for (var i = 1; i &lt;= total; i++) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.textContent = i;
+        if (i === courante) { a.className = "active"; a.setAttribute("aria-current", "page"); }
+        a.addEventListener("click", function () {
+          courante = parseInt(this.textContent);
+          dessiner();
+        });
+        li.appendChild(a);
+        ul.appendChild(li);
+      }
+      document.getElementById("page").textContent = "Vous êtes à la page " + courante;
+    }
+    dessiner();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

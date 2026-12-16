@@ -156,6 +156,43 @@
           <li>Le <code>gap</code> des colonnes et le padding général.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Pied de page&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; margin: 0; min-height: 100vh;
+         display: flex; flex-direction: column; }
+  main { flex: 1; padding: 2rem; }
+  footer { background: #0f172a; color: #cbd5e1; padding: 2rem 1.5rem 1rem; }
+  .columns { display: flex; gap: 3rem; flex-wrap: wrap; }
+  footer a { color: #9fc3e0; text-decoration: none; display: block; margin: .25rem 0; }
+  .legal { border-top: 1px solid #33415c; margin-top: 1.5rem; padding-top: .8rem;
+           font-size: .8rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;Le contenu de la page…&lt;/main&gt;
+  &lt;footer&gt;
+    &lt;div class="columns"&gt;
+      &lt;div&gt;&lt;strong&gt;MonSite&lt;/strong&gt;&lt;a href="#"&gt;À propos&lt;/a&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;strong&gt;Ressources&lt;/strong&gt;&lt;a href="#"&gt;Guides&lt;/a&gt;&lt;a href="#"&gt;FAQ&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="legal"&gt;© &lt;span id="annee"&gt;&lt;/span&gt; MonSite — Mentions légales&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script&gt;
+    document.getElementById("annee").textContent = new Date().getFullYear();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>

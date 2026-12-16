@@ -164,6 +164,42 @@
           <li>Le <code>padding</code> : l'espace fait le premium.</li>
         </ul>
       </div>
+      <div class="full-ex">
+        <h3 class="detail-title">🧪 Exemple complet (HTML + CSS + JS)</h3>
+        <p class="var-txt">Copiez tout dans un fichier <code>essai.html</code> et ouvrez-le dans votre navigateur : il fonctionne tel quel.</p>
+        <div class="code-wrap"><span class="lang">html</span><button class="copy-btn" type="button">Copier</button>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Héros&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; margin: 0; }
+  .page-hero { background: linear-gradient(135deg, #1d507a, #2b6da0);
+               color: #fff; text-align: center; padding: 4rem 1.5rem; }
+  .page-hero h1 { font-size: 2rem; margin: 0 0 .6rem; }
+  .btn-white { background: #fff; color: #1d507a; border: none; padding: .6rem 1.2rem;
+               border-radius: 6px; cursor: pointer; font-size: 1rem; }
+  #suite { padding: 2rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;section class="page-hero"&gt;
+    &lt;h1&gt;Créez votre site en une heure&lt;/h1&gt;
+    &lt;p&gt;Des leçons courtes, des exercices corrigés, zéro installation.&lt;/p&gt;
+    &lt;button class="btn-white" id="cta"&gt;Commencer →&lt;/button&gt;
+  &lt;/section&gt;
+  &lt;div id="suite"&gt;Le contenu de la page…&lt;/div&gt;
+
+  &lt;script&gt;
+    document.getElementById("cta").addEventListener("click", function () {
+      document.getElementById("suite").scrollIntoView({ behavior: "smooth" });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
       <div class="integrate">
         <p class="demo-label">🔗 Comment l’intégrer dans votre site</p>
         <ol>
